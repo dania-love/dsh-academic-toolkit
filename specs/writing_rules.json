@@ -1,0 +1,2439 @@
+{
+  "schema_version": "1.0",
+  "name": "论文写作可执行规则：题目 / 摘要 / 关键词 / 引言 / 方法 / 实验 / 结论",
+  "author": "子智能体 E（题目逻辑与描述写法）",
+  "generated_at": "2026-12-15T18:10:00+08:00",
+  "version": "2.0",
+  "language": "zh",
+  "description": "面向任意 AI 的机读写作规则。字段 evidence.kind 只取三类：实测快照 / 规范条款 / 经验归纳；corroboration 可多标签。数值均来自 E_title_logic.md 的冻结样本实测（附录 B 可运行脚本）。",
+  "how_to_use": [
+    "先按 paper_type（survey / method / empirical / outlook）与 language（zh / en）筛 rules：只执行 applies_to 命中且 severity 为 must 或 should 的条目。",
+    "templates 是可直接套用的句式；limits 是数值约束；required_elements 必含；common_errors 写完逐条对照。",
+    "evidence.kind=规范条款 的条目为硬/半硬约束（源自国标或 IEEE 手册原文）；kind=实测快照 的是语料分布，是「安全区」不是规范上限；kind=经验归纳 的是写作建议，目标期刊有规定时以期刊为准。",
+    "规范与目标期刊冲突时：以目标期刊《作者指南》为准（G 已核的原文见 E_title_logic.md §9 来源）。",
+    "每条规则都有 id，可在自检报告里引用（如 self_check: [title.zh.length, abstract.en.length]）。"
+  ],
+  "evidence_tags": {
+    "实测快照": "在冻结语料样本上实测：主样本 18:50 快照 47 个 PDF（去重 46 篇：27 中文 + 19 英文）；扩展验证 18:50–18:55 新批 31 篇英文（30 篇有 Abstract）。复现脚本见 E_title_logic.md 附录 B；关键项已人工复核（Unifying / CAD 摘要边界等）。",
+    "规范条款": "GB/T 7713.2—2022、GB/T 6447—2025（1986 版已废止）、CY/T 173—2019、IEEE Editorial Style Manual for Authors（2024-07-29）、Preparation of Articles for IEEE TRANSACTIONS and JOURNALS（2022）原文；G 已核并给出 URL（E_title_logic.md §9）。标「搜索摘要级」的为官方页面但只读到搜索摘要。",
+    "经验归纳": "写作经验、期刊惯例、语料归纳或 CSDN 经验；不是规范原文。"
+  },
+  "snapshot": {
+    "main": {
+      "taken_at": "2026-12-14 18:50",
+      "pdf_total": 47,
+      "pdf_dedup": 46,
+      "zh": 27,
+      "en": 19,
+      "word": 26
+    },
+    "extension": {
+      "taken_at": "2026-12-14 18:50-18:55",
+      "en_sample": 31,
+      "en_with_abstract": 30
+    },
+    "corpus_at_round1_final": {
+      "taken_at": "2026-12-14 19:17",
+      "pdf": 119,
+      "zh": 28,
+      "en": 91,
+      "word": 42
+    },
+    "round2_recheck": {
+      "taken_at": "2026-12-14 19:34:05",
+      "pdf": 153,
+      "zh": 28,
+      "en": 125,
+      "word_at_1935": 114,
+      "en_unique_titles": 118,
+      "old_50": 50,
+      "new_68": 68,
+      "title_words_median": 9,
+      "title_words_iqr": [
+        7,
+        11
+      ],
+      "title_chars_median": 66.5,
+      "title_chars_iqr": [
+        52,
+        81
+      ],
+      "title_colon": "65/118=55.1%",
+      "old_colon": "39/50=78.0%",
+      "new_colon": "26/68=38.2%",
+      "survey_marked_45_colon": "29/45=64.4%",
+      "non_survey_73_colon": "36/73=49.3%",
+      "en_abstract_clean_n": 103,
+      "en_abstract_median_words": 188.5,
+      "en_abstract_mean": 193.2,
+      "en_abstract_iqr": [
+        154,
+        217
+      ],
+      "en_abstract_range": [
+        87,
+        543
+      ],
+      "en_abstract_lt150": 25,
+      "en_abstract_150_250": 75,
+      "en_abstract_gt250": 16,
+      "en_abstract_flagged": 0,
+      "en_abstract_noabs": 2,
+      "cn_titles": 28,
+      "cn_title_median_chars": 21,
+      "cn_title_mean": 21.14,
+      "cn_title_range": [
+        11,
+        35
+      ],
+      "cn_title_colon": "4/28",
+      "cn_abstracts": 26,
+      "cn_abstract_median_chars": 324.5,
+      "cn_abstract_mean": 345.5,
+      "cn_abstract_range": [
+        122,
+        634
+      ],
+      "drift": {
+        "title_words": "no (median 9)",
+        "title_chars": "-2.2% (within ±5%)",
+        "colon": "YES (78.9% -> 55.1%; sample composition)",
+        "abstract_words": "full repaired n=116 median 188.5: +5.3% vs main 179 (slightly above ±5%); -3.1% vs extension 194.5 (within ±5%); clean 103 median 184 (+2.8% vs main)",
+        "cn": "minor +1 sample"
+      },
+      "note": "详见 E_title_logic.md §12；13 篇原 flag 已按 G 判据全修（脚注后接回至 Index Terms/KEYWORDS），最终统计含 clean 103 + repaired 13 = 116；2 篇无 Abstract；修复表与行号范围见 §12.2bis。",
+      "en_abstract_flagged_sensitivity": {
+        "note": "historical sensitivity before full repair (13 flags as-is); superseded by full repair 20:15",
+        "clean_n": 103,
+        "clean_median": 184,
+        "clean_iqr": [
+          152,
+          214
+        ],
+        "all_flags_as_is_n": 116,
+        "all_flags_as_is_median": 181.5,
+        "all_flags_as_is_iqr": [
+          144,
+          214
+        ],
+        "diff_words": 2.5,
+        "diff_pct": 1.4,
+        "full_repaired_median": 188.5,
+        "full_vs_clean_diff_words": 4.5,
+        "full_vs_clean_diff_pct": 2.4,
+        "full_vs_main_diff_pct": 5.3,
+        "full_vs_extension_diff_pct": -3.1
+      },
+      "en_abstract_clean_median_words": 184,
+      "en_abstract_clean_mean": 186.96,
+      "en_abstract_clean_iqr": [
+        152,
+        214
+      ],
+      "en_abstract_clean_range": [
+        87,
+        307
+      ],
+      "en_abstract_clean_lt150": 24,
+      "en_abstract_clean_150_250": 66,
+      "en_abstract_clean_gt250": 13,
+      "en_abstract_extracted_n": 116,
+      "en_abstract_repaired_n": 13,
+      "en_abstract_repaired_median": 214,
+      "en_abstract_repaired_mean": 242.6,
+      "en_abstract_repaired_iqr": [
+        203,
+        245
+      ],
+      "en_abstract_repaired_range": [
+        113,
+        543
+      ],
+      "en_abstract_repaired_counts": {
+        "A Unifying Review of Deep and Shallow Anomaly Detection": 181,
+        "AI in Medical Imaging Informatics": 165,
+        "Large AI Models in Health Informatics": 209,
+        "Deep Learning for Classification and Localization of COVID-19 Markers": 209,
+        "Image quality assessment": 113,
+        "Interactive Medical Image Segmentation": 234,
+        "Review of AI Techniques in Imaging Data Acquisition": 203,
+        "6G Wireless Systems": 350,
+        "Integrated Sensing and Communications": 237,
+        "Vision-Language-Action Models for Robotics": 214,
+        "Deep CNNs for Computer-Aided Detection": 245,
+        "Fast Volume Reconstruction": 251,
+        "Less Data, More Knowledge": 543
+      },
+      "en_abstract_pre_repair_counts": {
+        "A Unifying Review": 26,
+        "AI in Medical Imaging Informatics": 49,
+        "Large AI Models in Health Informatics": 63,
+        "COVID-19 Markers": 68,
+        "Image quality assessment": 113,
+        "Interactive Medical Image Segmentation": 130,
+        "Review of AI Techniques": 132,
+        "6G Wireless Systems": 142,
+        "Integrated Sensing and Communications": 144,
+        "Vision-Language-Action Models for Robotics": 214,
+        "Deep CNNs for CAD": 223,
+        "Fast Volume Reconstruction": 234,
+        "Less Data, More Knowledge": 337
+      },
+      "en_abstract_full_n": 116
+    },
+    "round3_recheck": {
+      "taken_at": "2026-12-14 20:29:44（自 20:24:41 起计数稳定：PDF 321、CN 132、EN 189；Word 321、CN 132）",
+      "pdf_total": 321,
+      "zh_pdf": 132,
+      "en_pdf": 189,
+      "word_total": 321,
+      "zh_word": 132,
+      "zh_dedupe": "132 个中文 PDF → 128 个唯一题名（去掉 4 个 `_2` 重复副本：彩色内镜图像超分辨率重建_2、公安实战场景下图像超分辨率重建技术的应用现状与趋势_2、基于多尺度注意力的低分辨率参考图像人脸超分辨率重建_2、物联网多视角图像特征融合的深度图超分辨率重建技术_2；文件名末尾 `_作者名` 先剥离）",
+      "zh_title_sample_n": 113,
+      "zh_title_all_unique_n": 128,
+      "zh_abstract_sample_n": 113,
+      "zh_keyword_sample_n": 112,
+      "zh_excluded_docs": 15,
+      "zh_excluded_note": "15 篇未进入主样本：14 篇无中文摘要标记（8 篇资讯/专业介绍/科技成果/艺术作品等非论文文档 + 5 篇无摘要的教改/应用/杂志文章 + 1 篇学位论文摘要不在前 3 页），另 1 篇 `工程解耦控制系统的研究` 摘要抓取为 OCR 乱码（1582 字、无关键词）不纳入摘要/关键词统计；题名仅在 ALL128 对照中计入。1 篇 `基于无人机影像的土方作业场景三维语义重建` 摘要有效但 PDF 无中文关键词字段，故关键词 n=112。",
+      "zh_titles": {
+        "n": 113,
+        "median": 22,
+        "mean": 23.36,
+        "iqr": [
+          19,
+          27
+        ],
+        "range": [
+          4,
+          48
+        ],
+        "over25": "36/113=31.9%",
+        "colon": "6/113=5.3%",
+        "dash": "7/113=6.2%",
+        "colon_or_dash": "13/113=11.5%"
+      },
+      "zh_titles_all128": {
+        "n": 128,
+        "median": 22,
+        "mean": 23.05,
+        "iqr": [
+          18,
+          27
+        ],
+        "range": [
+          4,
+          48
+        ],
+        "over25": "39/128=30.5%",
+        "colon": "6/128=4.7%",
+        "dash": "7/128=5.5%"
+      },
+      "zh_abstracts": {
+        "n": 113,
+        "median": 288,
+        "mean": 320.0,
+        "iqr": [
+          220,
+          376
+        ],
+        "range": [
+          96,
+          1082
+        ],
+        "gt400": "24/113=21.2%",
+        "lt150": "5/113=4.4%",
+        "150_300": 55,
+        "300_400": 29,
+        "max_title": "基于图像超分辨率神经网络的CLDAS气温空间降尺度方法（去空白 1082；含空白 1178）",
+        "shortest": "电力系统及其自动化技术的安全控制问题及对策研究（96）",
+        "method": "去空白；第一/二/三轮同口径（旧25篇复算 min122/max631/median322/mean333.96）；CLDAS 含空白1178/去空白1082"
+      },
+      "zh_keywords": {
+        "n": 112,
+        "min": 3,
+        "max": 8,
+        "median": 5,
+        "mean": 4.96,
+        "dist": {
+          "3": 7,
+          "4": 28,
+          "5": 47,
+          "6": 24,
+          "7": 4,
+          "8": 2
+        }
+      },
+      "zh_structured": {
+        "n": 5,
+        "ratio": "5/113=4.4%",
+        "papers": [
+          "ChatGPT给语言大模型带来的启示和多模态大模型新的发展思路",
+          "智能门诊应用软件、药学导航机器人与智慧药房一体化协同模式的构建与应用效果评价",
+          "面向低剂量CT图像高分辨率重建的深度强化学习框架HRDRL-Net",
+          "面向道路安全检测的改进检测算法研究",
+          "鲜活扇贝对撑式机械剥壳装置设计"
+        ]
+      },
+      "zh_first_sentence": {
+        "n": 113,
+        "method": "人工单编码 v2（§14.4 优先级 + 4 处 override；逐篇表 §14.6）；G 抽20篇全部同类，全量一致率/kappa 待 G",
+        "background": 44,
+        "targeted": 44,
+        "definition": 6,
+        "content_decl": 12,
+        "structured": 5,
+        "example": 2,
+        "note": "B/T 并列44（38.9%）；背景48%→38.9%，针对/需求28%→38.9%；不能说 T>B"
+      },
+      "zh_person": {
+        "n": 113,
+        "women": 0,
+        "benwen": 21,
+        "wenzhong": 2,
+        "gaiwen": 4,
+        "bizhe": 1,
+        "any_self_ref": 28
+      },
+      "drift": {
+        "title_median": "no (22→22)",
+        "title_iqr": "17–25 → 19–27（上移）",
+        "title_over25": "22.2% → 31.9%",
+        "title_colon_dash": "冒号 4/27→6/113；破折号 0/27→7/113；合计 14.8%→11.5%",
+        "abstract_median": "322→288（−10.6%，分布下移，超出±5%；mean 334→320 −4.2% 在±5%内；IQR 258–417→220–376；>400 28.0%→21.2%；n=25 vs 113 的样本构成+分布差，非时间漂移）",
+        "abstract_gt400": "28.0%→24.8%",
+        "keywords": "3–7/median 5 → 3–8/median 5",
+        "first_sentence": "背景 12/25(48%)→44/113(38.9%)；针对/需求 7/25(28%)→44/113(38.9%)（B/T 并列44）；D 2→6；C 1→12；S 2→5；E 1→2（人工单编码 v2，待 G 全量复核）",
+        "structured": "2/25(8.0%)→5/113(4.4%)",
+        "person": "0/25 我们→0/113；本文/文中/该文 6/25→21/2/4 篇"
+      },
+      "note": "中文样本已扩到 n=113（题名/摘要；关键词 112），可对中文分布作描述性判断；仍是便利样本（非随机抽取），不能外推全网/全刊。'中文样本小'的限定解除，改为'便利样本、仅描述性'。字数统一去空白；首句 v2 逐篇表见 §14.6。",
+      "corrections": "2026-12-14 20:45–20:55 按 G 第六批审计：字符数口径由含空白改为去空白（原 306/1178 作废）；首句类型按 v2 判据重判并给逐篇表（§14.6），B/T 并列 44，原 B40/T44 作废。",
+      "g_audit": "G 第三轮审计通过（20:55–21:00）：字数去空白正确（CLDAS 1082/1178）；独立重抽 n=113、min96/max1082 一致（G 中位296/mean345/>400 29 因尾部边界差，不质疑 E 值）；20 篇标签 20/20 一致（kappa=1.0, n=20；全量未双编码）；#23 113 主/128 对照接受；322→288 分布差非时间漂移；B/T 并列44。无再改项。"
+    }
+  },
+  "sections": [
+    {
+      "id": "title",
+      "name_zh": "题目",
+      "purpose": "让读者与检索系统快速定位对象、方法、任务与贡献类型；题名里的承诺必须在摘要与正文兑现。",
+      "rules": [
+        {
+          "id": "title.en.length.empirical",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "should",
+          "rule": "英文题名的语料安全区：8–12 词（中位 9）、60–94 字符（中位 68）；第二轮扩样（118 唯一题名）词数中位仍 9、字符中位 66.5。不要把它当官方上限，IEEE 无词数上限。",
+          "templates": [
+            "<Name>: A <Adjective> <Architecture> for <Task>",
+            "<Topic>: A Survey on <Scope>",
+            "A Review on <Topic>: <Scope list>"
+          ],
+          "limits": {
+            "words_median": 9,
+            "words_iqr": [
+              8,
+              12
+            ],
+            "words_range": [
+              5,
+              21
+            ],
+            "chars_median": 68,
+            "chars_iqr": [
+              60,
+              94
+            ],
+            "chars_range": [
+              36,
+              149
+            ],
+            "n": 19,
+            "round2_words_median": 9,
+            "round2_chars_median": 66.5,
+            "round2_n": 118
+          },
+          "required_elements": [
+            "对象/方法",
+            "任务或贡献类型"
+          ],
+          "tense_person": "名词性短语；无完整句子、无问句",
+          "common_errors": [
+            "把 40–60 字符或 ≤20 词当 IEEE 硬规定（前者是 CSDN 经验，后者无官方原文）",
+            "题名堆公式/下标",
+            "全大写"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §3.1/§3.6（主样本 n=19；扩展 n=31 中位同为 9 词/68 字符）",
+            "detail": "主样本 n=19（5–21 词、36–149 字符）；扩展 n=31（中位 9 词/68 字符）；第二轮 118 唯一题名（中位 9 词/66.5 字符）。"
+          },
+          "corroboration": [
+            {
+              "kind": "规范条款",
+              "source": "IEEE Author Center: Structure Your Article（搜索摘要级）",
+              "detail": "要求 specific, concise, descriptive，as few words as possible，避免 new/novel；无词数上限。"
+            }
+          ]
+        },
+        {
+          "id": "title.en.capitalization",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "must",
+          "rule": "Title Case：名词/代词/形容词/动词/副词/从属连词（If, Because, That, Which）大写；冠词 a/an/the、并列连词 and/but/for/or/nor、大多数短介词小写（首/末词除外）；超过三个字母的介词大写（Before, From, Through, With, Versus, Among, Under, Between, Without）；缩写按原样大写（DC 不是 dc/Dc，单位缩写与 acronyms 例外）；不写带下标的长期公式；不写 (Invited)；不用全大写。",
+          "templates": [
+            "A Review on <Topic>: <Scope>",
+            "X-Based Y: A Comprehensive Survey on ..."
+          ],
+          "limits": null,
+          "required_elements": [],
+          "tense_person": null,
+          "common_errors": [
+            "把 with/from/through 等 4+ 字母介词写成小写（与手册冲突；语料里 Faster R-CNN 的 with 小写是已发表偏差）",
+            "冒号后首词不大写",
+            "全大写标题"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "IEEE Editorial Style Manual 2024-07-29 p4；IEEE-PREP 2022；CASRAI（二级指南）",
+            "detail": "手册 p4 原文给大小写规则；IEEE-PREP：uppercase and lowercase, not all uppercase；avoid long formulas, no (Invited)。冒号后首词大写为手册示例+CASRAI 通例，非手册明文。"
+          }
+        },
+        {
+          "id": "title.en.colon",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "should",
+          "rule": "冒号副标题常见但非普遍、非强制：第一轮主样本 15/19=78.9%、扩展 24/31=77.4%；第二轮全量 118 唯一英文题名 65/118=55.1%（旧 50 篇 78.0%、新 68 篇 38.2%；survey-marked 45 篇 64.4%、非 survey 73 篇 49.3%）。**本语料冒号率随样本构成在 38%–79% 间波动，仅为描述性统计，不是规范、也不作推荐比例**；是否用冒号按目标期刊与题名自然结构决定。冒号前给名称/主题，冒号后给定义、贡献类型或 3–5 项范围清单。",
+          "templates": [
+            "Name: A Deep ... Architecture for Task",
+            "X: A Survey on Y",
+            "X: A Review of Y",
+            "X: A Systematic Literature Review",
+            "X: A Roadmap",
+            "X: A Review and New Perspectives",
+            "X: Enabling Technologies, Challenges and Open Research",
+            "X: Taxonomy, Components, Applications, and Open Challenges",
+            "X: Vision, Requirements, Challenges, Insights, and Opportunities"
+          ],
+          "limits": {
+            "colon_ratio_main": "15/19",
+            "colon_ratio_extension": "24/31",
+            "colon_ratio_round2": "65/118=55.1%",
+            "colon_ratio_new68": "26/68=38.2%",
+            "survey_marked_45": "29/45=64.4%",
+            "non_survey_73": "36/73=49.3%"
+          },
+          "required_elements": [
+            "冒号后给读者能判断「是什么类型/覆盖什么」的词"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "冒号后只写空洞修饰（A Novel Approach）",
+            "范围清单超过 5 项导致题名过长"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §3.3/§3.6",
+            "detail": "英文冒号副标题 15/19；扩展 24/31；第二轮 65/118=55.1%（新批 38.2%；survey 64.4%/非 survey 49.3%）；为便利样本，不推时间漂移、不外推全网比例。"
+          }
+        },
+        {
+          "id": "title.en.survey_marker",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "should",
+          "rule": "综述/评述题名用 Survey/Review/Overview/Roadmap 等类型词（主样本含 Survey/Review 9/19、Roadmap 1/19；扩展含 Survey/Review 14/31 + Overview 1）；官方没有命名规定，但题名词必须与实际论文类型一致。",
+          "templates": [
+            "A Survey on X",
+            "A Review on X",
+            "A Review of X",
+            "A Comprehensive Survey on X",
+            "X: A Comprehensive Survey",
+            "X: A Systematic Literature Review",
+            "X: A Roadmap",
+            "X: A Brief Overview of ..."
+          ],
+          "limits": {
+            "survey_marker_main": "9/19",
+            "survey_marker_extension": "14+1/31"
+          },
+          "required_elements": [
+            "Survey/Review/Roadmap 等类型词与实际内容一致（综述应分类/整合/评估趋势，不只是罗列）"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "题名写 survey 却只做方法实验",
+            "把 Review 当 Survey 随便换用（无官方区分，但需内容匹配）"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §3.4/§3.6",
+            "detail": "主样本 9/19；扩展 15/31。"
+          },
+          "corroboration": [
+            {
+              "kind": "规范条款",
+              "source": "IEEE/ACM 检索无 survey/review 题名规定；ACM CSUR 只定义 Long Survey 内容（分类、整合、评估趋势，搜索摘要级）",
+              "detail": "无官方题名格式要求。"
+            }
+          ]
+        },
+        {
+          "id": "title.en.gerund",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "may",
+          "rule": "动名词开头（Peeking / Unifying / Taking）或冒号后动名词（Generating / Enabling）可用（主样本 3/19、2/19）；只是风格选择，不是规范要求；不要造成悬垂修饰。",
+          "templates": [
+            "Peeking Inside the Black-Box: A Survey on ...",
+            "Unifying X and Y: A Roadmap",
+            "Chat2VIS: Generating ... via ..."
+          ],
+          "limits": {
+            "gerund_start": "3/19",
+            "gerund_after_colon": "2/19"
+          },
+          "required_elements": [],
+          "tense_person": null,
+          "common_errors": [
+            "为用动名词而用导致题名啰嗦或悬垂"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "E_title_logic.md §3.4；IEEE 手册全文检索无禁令",
+            "detail": "3/19 以 -ing 开头，2/19 冒号后 -ing；新批 31 篇 0 篇动名词开头。"
+          }
+        },
+        {
+          "id": "title.en.abbreviation",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "must",
+          "rule": "题名尽量不用缩写，只有不可避开（本文命名的方法名/领域通用缩写）才用；缩写必须在摘要与正文各自首次出现时定义（全称+括号）。",
+          "templates": [
+            "Name: A ...",
+            "A Survey on Explainable Artificial Intelligence (XAI)"
+          ],
+          "limits": null,
+          "required_elements": [
+            "方法名在摘要首现处给定义（如 termed SegNet）",
+            "通用缩写首现给全称"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "题名用缩写但摘要无全称",
+            "为缩写缩写（帽子炫酷无方法支撑）"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "IEEE-PREP 2022：Do not use abbreviations in the title unless unavoidable；IEEE 手册 p20：Define acronyms the first time they appear in the Abstract as well as in the body",
+            "detail": "方法名（SegNet/Chat2VIS/HRDRL-Net）按不可避开处理，但摘要须定义。"
+          }
+        },
+        {
+          "id": "title.en.no_based_on",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "may",
+          "rule": "英文题名避免 based on（主样本 19 篇 0 次；扩展 31 篇仅 LLM-Based 复合词）；用 for / with / through / via 等更具体；属写作经验，不是规范。",
+          "templates": [
+            "A ... Architecture for Task",
+            "Deep Learning for X"
+          ],
+          "limits": null,
+          "required_elements": [],
+          "tense_person": null,
+          "common_errors": [
+            "标题里写 Based on Deep Learning 这类空泛介词"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "语料实测 0/19；CSDN《论文写作总结》称 based on 显简单（搜索摘要级）",
+            "detail": "非规范。"
+          }
+        },
+        {
+          "id": "title.cn.length",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "should",
+          "rule": "中文题名 GB/T 7713.2—2022 4.2.1：一般不宜超过 25 字（旧版 20 字已改为 25）。第三轮 n=113 有效论文：中位 22、IQR 19–27、均值 23.4、4–48 字，>25 字 36/113（31.9%）——中位不变，但上尾较第一轮更宽（第一轮 n=27 中位 22、IQR 17–25、>25 字 6/27=22.2%；第二轮 n=28 中位 21）。全 128 去重中文题名对照：中位 22、IQR 18–27、>25 字 39/128（30.5%）。期刊可更严（例：某刊严格 20 字内，搜索摘要级）。",
+          "templates": [
+            "基于<方法>的<对象><任务>研究/综述",
+            "<领域>的<问题>研究",
+            "<对象/领域>：<副标题>"
+          ],
+          "limits": {
+            "normative_max": 25,
+            "round1_n": 27,
+            "round1_median": 22,
+            "round1_iqr": [
+              17,
+              25
+            ],
+            "round1_over25": "6/27",
+            "round2_n": 28,
+            "round2_median": 21,
+            "round3_n": 113,
+            "round3_median": 22,
+            "round3_mean": 23.36,
+            "round3_iqr": [
+              19,
+              27
+            ],
+            "round3_range": [
+              4,
+              48
+            ],
+            "round3_over25": "36/113=31.9%",
+            "all128": {
+              "n": 128,
+              "median": 22,
+              "iqr": [
+                18,
+                27
+              ],
+              "over25": "39/128=30.5%"
+            }
+          },
+          "required_elements": [
+            "对象/方法/领域",
+            "任务或类型（研究/综述/方法/设计/系统…）"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "把 17–25 字当国标（国标是「一般不宜超过 25 字」）",
+            "超过 25 字却非副标题结构",
+            "无信息量的长定语"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "GB/T 7713.2—2022 4.2.1（G 全文已抓）；语料第三轮 n=113（E_title_logic §14，2026-12-14 20:29 冻结）",
+            "detail": "原文「题名应简明，一般不宜超过 25 字」；第三轮 n=113 中位 22、IQR 19–27、>25 字 31.9%；第一轮 22.2%。"
+          },
+          "corroboration": [
+            {
+              "kind": "实测快照",
+              "source": "E_title_logic.md §2.1",
+              "detail": "n=27 中位 22、IQR 17–25、11–35；>25 字 6/27。留「的研究」的 2 篇均为学位论文。"
+            }
+          ]
+        },
+        {
+          "id": "title.cn.structure",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "should",
+          "rule": "中文题名骨架 = 限定语在前（基于/面向/在…中/一种/一类）→ 对象 → 任务/方法 → 类型词（研究/综述/设计/方案/分析/比较/探索）；第一轮 n=27 语料中 25/27 含「的」、8/27 含「基于」（7 篇以基于开头）、1 篇面向开头、2 篇一种/一类开头、含「综述」7、含「研究」8。",
+          "templates": [
+            "基于<方法>的<对象><方法|分析|研究|综述>",
+            "面向<对象>的<任务><框架/方法>",
+            "一种/一类<问题限定>的<方法><设计/方案/策略>",
+            "<对象><任务>重建/检测/识别（对象+任务型）"
+          ],
+          "limits": {
+            "de_count_papers": "25/27",
+            "juyu_papers": "8/27",
+            "zongshu": 7,
+            "yanjiu": 8
+          },
+          "required_elements": [
+            "领域/对象词",
+            "方法或任务词"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "堆叠多个「的」",
+            "标题只有领域没有任务（过于宽泛）",
+            "把论文类型词写错（方法论文写成展望）"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §1.2/§2.2",
+            "detail": "27 篇中文题名词频与实例见 §2.2。"
+          }
+        },
+        {
+          "id": "title.cn.subtitle",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "should",
+          "rule": "流程建议：GB/T 7713.2—2022 只允许副题名、不规定分隔符；各刊自定（有的中文用「——」并在正标题下方，英文用冒号；有的用「：」）。写前必须查目标期刊；无刊规时同篇统一即可。第三轮 n=113：**冒号 6/113（5.3%）、破折号 7/113（6.2%），合计 13/113（11.5%）**；第一轮 27 篇时 4/27 冒号、0 破折号，第二轮 28 篇 4/28 冒号、0 破折号——**新的中文语料里「——」副标题比「：」更多，不能写「中文用冒号」或「破折号 0」**；两者都只代表所收期刊习惯，不是全国规则。",
+          "templates": [
+            "主标题：副标题（冒号同行）",
+            "主标题（正标题下另起行）——副标题"
+          ],
+          "limits": {
+            "round1": "colon 4/27, dash 0/27",
+            "round2": "colon 4/28, dash 0/28",
+            "round3": "colon 6/113, dash 7/113, either 13/113",
+            "n": 113
+          },
+          "required_elements": [
+            "副标题补充主标题未尽的方法/范围/问题"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "写「中文必须用：」",
+            "同一篇里冒号与破折号混用"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "GB/T 7713.2—2022 4.2.1（允许副标题、未定分隔符）；G 核各刊示例；第三轮语料 E_title_logic §14",
+            "detail": "第三轮 113 篇：冒号 6、破折号 7；第一轮 27 篇：冒号 4、破折号 0。"
+          }
+        },
+        {
+          "id": "title.cn.avoid",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "should",
+          "rule": "中文题名用标准术语/学名全称，不应使用广义术语、夸张词语（GB/T 7713.2 4.2.1）；「浅谈/浅析/试论/初探」属编辑界惯例性冗余词（期刊征稿/编辑文章，搜索摘要级），语料 0 例，写作时避免但非国标明文；「……的研究」未被任何规范禁止。",
+          "templates": [],
+          "limits": null,
+          "required_elements": [
+            "标准术语"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "题名里写「浅谈」「试论」",
+            "夸张词（重大突破/革命性）",
+            "未定义缩写"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "GB/T 7713.2—2022 4.2.1（不应使用广义术语、夸张词语等）",
+            "detail": "国标未点名浅谈/浅析；其为例行编辑惯例。"
+          }
+        },
+        {
+          "id": "title.cn.english_title",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "should",
+          "rule": "中文论文宜有外文（多用英文）题名：GB/T 7713.2 4.2.1 明文「为利于国际交流，论文宜有外文（多用英文）题名」。",
+          "templates": [
+            "与中文题名含义一致的英文题名（Title Case）"
+          ],
+          "limits": null,
+          "required_elements": [
+            "英文题名"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "只写中文题名",
+            "英文题名与中文意思不一致"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "GB/T 7713.2—2022 4.2.1",
+            "detail": "原文见上。"
+          }
+        },
+        {
+          "id": "title.both.no_question",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "should",
+          "rule": "语料观察/写作建议：题名用名词性短语（可含动名词短语），不用完整陈述句、不用问句；中文语料 27/27、英文 19/19 均如此（IEEE/国标无明文禁止问句，故为写作建议）。",
+          "templates": [],
+          "limits": null,
+          "required_elements": [],
+          "tense_person": "名词性短语",
+          "common_errors": [
+            "Do We Need X? 式问句",
+            "把摘要结论写成完整句当题名"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §3.4",
+            "detail": "中文 27 篇、英文 19 篇无问句/陈述句题名。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "abstract",
+      "name_zh": "摘要",
+      "purpose": "独立、自明地交付题名承诺：目的/方法/结果/结论；让读者不读全文也能获得必要信息。",
+      "rules": [
+        {
+          "id": "abstract.en.length",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "must",
+          "rule": "IEEE 摘要必须单段、150–250 词（IEEE Editorial Style Manual 2024 p5/p10；IEEE Access 模板同样要求 150–250）。语料第一轮 n=19：中位 179、均值 196.6、IQR 140–241、101–307；第二轮全量 n=116（103 clean + 13 已修）：中位 188.5、均值 193.2、IQR 154–217、87–543；<150 25/116、150–250 75/116、>250 16/116（clean 103 子集：中位 184、IQR 152–214、24/66/13）。已发表论文有真实偏差（如 ML Cybersecurity 约 104 词），不推翻规范。",
+          "templates": [
+            "one paragraph: <field/problem> ... However, ... This paper/survey/article ... Finally, ..."
+          ],
+          "limits": {
+            "normative_min": 150,
+            "normative_max": 250,
+            "corpus_median": 179,
+            "corpus_mean": 196.6,
+            "corpus_iqr": [
+              140,
+              241
+            ],
+            "corpus_range": [
+              101,
+              307
+            ],
+            "n": 19,
+            "extension_median": 194.5,
+            "extension_range": [
+              87,
+              350
+            ],
+            "round2_clean_n": 103,
+            "round2_median": 188.5,
+            "round2_iqr": [
+              154,
+              217
+            ],
+            "round2_range": [
+              87,
+              543
+            ],
+            "round2_noabs": 2,
+            "round2_clean_median": 184,
+            "round2_clean_iqr": [
+              152,
+              214
+            ],
+            "round2_clean_range": [
+              87,
+              307
+            ],
+            "round2_repaired_n": 13,
+            "round2_full_n": 116,
+            "round2_full_median": 188.5,
+            "round2_full_iqr": [
+              154,
+              217
+            ],
+            "round2_full_range": [
+              87,
+              543
+            ],
+            "round2_full_lt150": 25,
+            "round2_full_150_250": 75,
+            "round2_full_gt250": 16,
+            "round2_repaired": 13,
+            "round2_flagged_remaining": 0
+          },
+          "required_elements": [
+            "单段",
+            "目的/问题",
+            "方法或范围",
+            "结果/贡献",
+            "结论/展望（可选）"
+          ],
+          "tense_person": "时态/人称无官方规定；惯例：事实与本文动作用现在时，具体实验用过去时；we 可用（语料 12/19）",
+          "common_errors": [
+            "分成多段",
+            "超过250词（官方规定）",
+            "把 Manuscript received/DOI 脚注算入摘要长度",
+            "摘要出现编号公式/编号引文/脚注"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "IEEE Editorial Style Manual 2024-07-29 p5/p10；IEEE-PREP 2022；IEEE Access 模板（搜索摘要级）",
+            "detail": "第一轮 n=19 中位 179/IQR 140–241；第二轮 13 篇原 flag 全修后全量 n=116 中位 188.5/IQR 154–217/87–543（<150 25、150–250 75、>250 16）；clean 103 子集 184/152–214/24/66/13；2 篇无 Abstract。"
+          },
+          "corroboration": [
+            {
+              "kind": "实测快照",
+              "source": "E_title_logic.md §4.1/§4.7",
+              "detail": "语料 n=19 与扩展 30 篇分布见上；边界已剔除脚注（Unifying 241、CAD 245）。"
+            }
+          ]
+        },
+        {
+          "id": "abstract.en.structure",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "should",
+          "rule": "英文综述：field/背景 → However/gap → This survey/we 做什么 → 分类/范围 → Finally（challenges/future）；英文方法：We present/This paper presents → 组成/新颖点 → 对比 → 结果 → 开源/结论。首句不是必须背景（语料首句：背景/趋势 14/19、定义/假设 3、与前作对比 1、We present 1）。",
+          "templates": [
+            "<Field> has shown ... However, ... This survey provides ... We ... Finally, we ...",
+            "We present a novel ... termed <Name>. It consists of ... The novelty lies in ... We compare ... Finally, ..."
+          ],
+          "limits": {
+            "first_sentence_bg": 14,
+            "first_sentence_def": 3,
+            "first_sentence_contrast": 1,
+            "first_sentence_method": 1,
+            "n": 19
+          },
+          "required_elements": [
+            "问题/背景",
+            "gap 或本文动机",
+            "本文工作",
+            "结果/贡献",
+            "结尾（challenges/future）"
+          ],
+          "tense_person": "现在时为主；具体实验/历史动作用过去时",
+          "common_errors": [
+            "首句空话 With the rapid development of AI…（可用但缺具体对象时显空泛）",
+            "只写本文做了什么而不写 gap"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §4.2/§4.3（含扩展 §4.8）",
+            "detail": "英文首句类型计数见 §4.3；扩展 30 篇：背景/趋势 22、定义 5、内容/方法声明 3。"
+          }
+        },
+        {
+          "id": "abstract.en.tense_person",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "may",
+          "rule": "IEEE 现行手册与 IEEE-PREP 均无时态/人称规定；旧版模板允许第一人称/主动语态；语料 we 12/19（7/19 完全不用）、This paper 8/19、This article 4/19、This survey 4/19。",
+          "templates": [
+            "This paper presents ...",
+            "We present ...",
+            "This survey reviews ..."
+          ],
+          "limits": {
+            "we_papers": "12/19",
+            "this_paper": "8/19",
+            "this_article": "4/19",
+            "this_survey": "4/19"
+          },
+          "required_elements": [],
+          "tense_person": "通用事实/本文动作用现在时；具体实验用过去时；现在完成时谈已有工作；we/第三人称都可用",
+          "common_errors": [
+            "把时态/人称当硬规（官方没有）",
+            "通篇被动"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "E_title_logic.md §4.4；旧版 IEEE 模板镜像（搜索摘要级）",
+            "detail": "无官方规定；写作建议按惯例。"
+          }
+        },
+        {
+          "id": "abstract.en.no_citations",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "must",
+          "rule": "IEEE 摘要不得含编号数学公式、编号文献引用、脚注；不出现图表编号。",
+          "templates": [],
+          "limits": null,
+          "required_elements": [
+            "standalone, accurate reflection of the article"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "摘要里放 [1] 引用或 Fig. 1",
+            "摘要里放编号公式/脚注"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "IEEE Editorial Style Manual 2024 p10；IEEE-PREP 2022",
+            "detail": "原文：shall not contain numbered mathematical equations, numbered reference citations, nor footnotes."
+          }
+        },
+        {
+          "id": "abstract.en.quantified",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "may",
+          "rule": "没有规范强制摘要给量化结果；语料主样本 19 篇 0 篇给性能百分比（有数字的多为文献数/层数/参数），扩展批亦然以定性/综述为主。若论文是方法/实证且有数字：给 1–2 组「指标 + 数值 + 对比对象/数据集」（如 +1.3% PSNR、-17.36% NIQE）；不编数字。",
+          "templates": [
+            "Experiments on <dataset> show <metric> improves by <x> over <baseline>.",
+            "Compared with <baseline>, our method achieves <metric> of <value>."
+          ],
+          "limits": {
+            "corpus_percent_in_abstract": "0/19"
+          },
+          "required_elements": [],
+          "tense_person": null,
+          "common_errors": [
+            "编造 SOTA 数字",
+            "有数字不写清数据集/基线"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "E_title_logic.md §4.5（GB/T 6447 结果要素含数据但未强制数值；IEEE 无强制）",
+            "detail": "质量建议非合规项。"
+          }
+        },
+        {
+          "id": "abstract.en.acronyms",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "must",
+          "rule": "缩写在摘要首次出现时给全称/定义（全称+括号）；正文首次出现再定义一次（IEEE 手册 p20）；摘要之后 Index Terms 单独成段。",
+          "templates": [
+            "Large Language Models (LLMs)",
+            "Explainable Artificial Intelligence (XAI)"
+          ],
+          "limits": null,
+          "required_elements": [
+            "摘要首现全称",
+            "正文首现全称"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "摘要用缩写但没全称",
+            "正文首现不定义（虽然摘要定义过）"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "IEEE Editorial Style Manual 2024 p20",
+            "detail": "Define acronyms the first time they appear in the Abstract as well as the first time they appear in the body of the article."
+          }
+        },
+        {
+          "id": "abstract.en.keywords_after",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "must",
+          "rule": "Abstract 之后必须跟 Index Terms（关键词）段：按字母顺序、作为 Abstract 部分的最后一段、逗号分隔；IEEE-PREP 建议 3–4 个；首词大写，其余除非原文大写则小写；缩写定义放括号中。",
+          "templates": [
+            "Index Terms—<term1>, <term2>, <term3>."
+          ],
+          "limits": {
+            "recommended_count": "3-4"
+          },
+          "required_elements": [
+            "alphabetical order",
+            "final paragraph of Abstract section"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "关键词乱序",
+            "关键词数量按中文 3–8 套用到 IEEE",
+            "关键词与摘要分开成节"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "IEEE Editorial Style Manual 2024 p10；IEEE-PREP 2022",
+            "detail": "Index Terms appear in alphabetical order and as a final paragraph of the Abstract section；Enter keywords or phrases in alphabetical order, separated by commas；模板建议 3–4 个。"
+          }
+        },
+        {
+          "id": "abstract.cn.length",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "should",
+          "rule": "中文摘要字数按 GB/T 7713.2—2022 4.2.3 与 GB/T 6447—2025 4.1/4.2 分档：报道性 400 字左右、报道/指示性 300 字左右、指示性 150 字左右「为宜」——这是推荐档位，不是硬上限（2025 版 4.1：文献内容是决定性因素）。字符数统一**去空白**（第一/二/三轮同口径；旧 25 篇复算 min122/max631/median322/mean333.96 与第一轮一致）。第三轮 n=113：中位 288、均值 320.0、IQR 220–376、96–1082 字；>400 24/113（21.2%）、<150 5/113（4.4%）、150–300 55、300–400 29。第一轮 n=25：中位 322、IQR 258–417、>400 7/25（28.0%）；第二轮 n=26：中位 324.5、122–634。→ **中位 322→288 = −10.6%（分布下移，超出 ±5%；n=25 vs 113 的样本构成+分布差，非时间漂移）；均值 334→320 = −4.2%（±5% 内）；IQR 下移；>400 28.0%→21.2%**；第三轮中位 288 更接近 300 字推荐档。400/300/150 推荐档位不变。最长 CLDAS 去空白 1082（含空白 1178；报告用 1082）。结构式只对报道性/报道-指示性摘要可选（2025 版 6.2；第三轮 5/113，见 structured）。硬上限只来自目标刊明文（如「不超过 X 字」）；目标刊要求「400 字以上」是下限。",
+          "templates": [
+            "目的→方法→结果→结论（可按结构式或纯段落）",
+            "综述：背景→现有综述不足→本文分类（首先/其次/然后/最后）→展望"
+          ],
+          "limits": {
+            "reporting_target": 400,
+            "reporting_indicator_target": 300,
+            "indicator_target": 150,
+            "is_hard_cap": false,
+            "method": "去空白；三轮同口径",
+            "round1_n": 25,
+            "round1_median": 322,
+            "round1_mean": 334.0,
+            "round1_iqr": [
+              258,
+              417
+            ],
+            "round1_gt400": "7/25=28.0%",
+            "round2_n": 26,
+            "round2_median": 324.5,
+            "round2_range": [
+              122,
+              634
+            ],
+            "round3_n": 113,
+            "round3_median": 288,
+            "round3_mean": 320.0,
+            "round3_iqr": [
+              220,
+              376
+            ],
+            "round3_range": [
+              96,
+              1082
+            ],
+            "round3_gt400": "24/113=21.2%",
+            "round3_lt150": "5/113=4.4%",
+            "round3_150_300": 55,
+            "round3_300_400": 29,
+            "cladas": "含空白1178/去空白1082"
+          },
+          "required_elements": [
+            "单段（一般不分段）",
+            "目的/问题",
+            "方法或范围",
+            "结果/发现",
+            "结论/意义（可选）"
+          ],
+          "tense_person": "GB/T 6447—2025 6.1.3：一次文献作者自撰摘要第一/第三人称均可（可用「我们」「笔者」「本文」等）；由第三方编写的二次文献摘要应采用第三人称；目标刊明文要求第三人称时从刊（如《环境与健康杂志》2025、《山西医药杂志》2025，搜索摘要级）；不要用第二人称。语料第一轮 25 篇：0 篇用「我们」、6 篇用「本文/文中/该文」；第三轮 113 篇：0 篇用「我们」、21 篇用「本文」、2 篇用「文中」、4 篇用「该文」、1 篇用「笔者」（自称类合计 28/113=24.8%）——仍是惯例分布，不是国标禁令。旧 1986 版 6.7 已废止，仅历史。",
+          "common_errors": [
+            "分段（一段式摘要应不分段，2025 版 6.1.2）",
+            "使用第二人称",
+            "二次文献摘要用第一人称（2025 版 6.1.3 要求第三人称）",
+            "把 400 字当硬上限、为凑字删结果（2025 版 4.1/4.2 是推荐）",
+            "沿用旧 1986 版「不用我们」「不用本文」当作现行禁令"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "GB/T 7713.2—2022 4.2.3；GB/T 6447—2025 4.1/4.2/6.1.3（G 回传 + 2025 摘编/摘登核对）",
+            "detail": "字数分档为「为宜」；内容为决定性因素；一次文献摘要第一/第三人称均可、二次文献须第三人称。第三轮 n=113 去空白：中位 288/IQR 220–376/>400 24/113（21.2%）/最长 1082；第一轮 322（同口径复算）。"
+          },
+          "corroboration": [
+            {
+              "kind": "实测快照",
+              "source": "E_title_logic.md §4.1/§12（第一轮 n=25、第二轮 n=26）",
+              "detail": "中位 322→324.5 稳定；新 1 篇 634 字 >400。"
+            }
+          ]
+        },
+        {
+          "id": "abstract.cn.structure",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "should",
+          "rule": "按类型选摘要模板：综述 = 背景/问题→现有综述不足→本文范围与分类（首先/其次/然后/最后）→展望；方法/工程 = 针对…问题→提出/设计（首先/随后/此外）→实验/仿真结果→结论/价值；实证 = 共识/分歧→原因→方法→发现（第一/第二/第三）→意义；展望 = 背景→探索/展望→首先…；然后…；最后…→价值。",
+          "templates": [
+            "针对<问题>，提出<方法>。首先，<模块1>；随后，<模块2>；实验结果表明：<指标/结果>。",
+            "随着<背景>，<问题>日益重要。然而，<不足>。为此，本文<工作>。首先……；其次……；然后……；最后……",
+            "社会各界对<主题>已形成共识，但在<问题>上存在分歧。本文运用<方法>……研究发现：第一……第二……第三……"
+          ],
+          "limits": {
+            "connective_juyu": "12/25",
+            "connective_tichu": "8/25",
+            "connective_sheji": "10/25",
+            "connective_goujian": "9/25",
+            "connective_zuihou": "11/25"
+          },
+          "required_elements": [
+            "背景/问题",
+            "方法/范围",
+            "结果/发现",
+            "结论/意义"
+          ],
+          "tense_person": "用「提出/设计了/构建了/进行了」表已完成；用「将/未来」表展望",
+          "common_errors": [
+            "只写背景不写结果",
+            "综述写成本文方法实验",
+            "「大量实验表明」无信息"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §4.2/§4.3",
+            "detail": "各型模板均摘自语料摘要原句；连接词频次见 §5.9。"
+          }
+        },
+        {
+          "id": "abstract.cn.first_sentence",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "may",
+          "rule": "没有「首句必须背景」的规定：GB/T 7713.2—2022 与现行 GB/T 6447—2025 均未规定首句类型；旧 1986 版附录 A.1.2 的「要素倒置型」示例已废止（仅历史）。第三轮 113 篇按 v2 判据（§14.4；逐篇表 §14.6）人工单编码：**针对/需求 44/113（38.9%）、背景/趋势/价值 44/113（38.9%）**、定义/概念界定 6/113（5.3%）、内容声明/工作表述 12/113（10.6%）、结构化标签 5/113（4.4%）、示例 2/113（1.8%）。→ 第一轮 n=25：背景 12/25（48%）、针对 7/25（28%）、定义 2、结构化 2、示例 1、内容声明 1。**B 与 T 并列 44，不能说 T>B；首句类型单编码初版，全量一致率待 G 复核（G 抽 20 篇与 G 粗略计数同类）**；规范上仍无首句类型要求。",
+          "templates": [
+            "针对<问题>，提出<方法>……（问题起手）",
+            "<领域/技术>是<定位>……（定义起手）",
+            "以<案例>为例……（示例起手）",
+            "【目的】……（结构式）"
+          ],
+          "limits": {
+            "round1": {
+              "n": 25,
+              "background": 12,
+              "targeted": 7,
+              "definition": 2,
+              "structured": 2,
+              "example": 1,
+              "content_decl": 1
+            },
+            "round3": {
+              "n": 113,
+              "background": 44,
+              "targeted": 44,
+              "definition": 6,
+              "structured": 5,
+              "example": 2,
+              "content_decl": 12,
+              "coding": "manual single-coder v2; 4 overrides; table in §14.6"
+            }
+          },
+          "required_elements": [],
+          "tense_person": null,
+          "common_errors": [
+            "一律以「随着……的快速发展」开头（可用但非必须）"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "GB/T 7713.2—2022、GB/T 6447—2025（未规定首句类型）；第三轮语料 n=113 人工分类 v2（E_title_logic §14.4/§14.6）",
+            "detail": "首句类型无强制规定；语料分类见 limits。"
+          },
+          "corroboration": [
+            {
+              "kind": "实测快照",
+              "source": "E_title_logic.md §4.3",
+              "detail": "25 篇首句精确分类见上。"
+            }
+          ]
+        },
+        {
+          "id": "abstract.cn.quantified",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "may",
+          "rule": "无规范强制量化；GB/T 6447—2025 5.3 结果要素包含「数据」但未强制数值。语料第一轮 25 篇仅 3 篇（12%）给具体性能数字（彩色内镜 417 字、物联网多视角、HRDRL 631 字）；第二轮新增 1 篇 634 字；其余为定性结论。有数据时给 1–2 组「指标 + 数值 + 对比对象/数据集」，如实注明仿真/主观/实测。",
+          "templates": [
+            "与<baseline>相比，<指标1>和<指标2>分别提升<x>和<y>；<指标3>降低<z>。",
+            "实验结果表明：<指标>均值最低为<x>、最高为<y>，<另一指标>控制在<z>以内。"
+          ],
+          "limits": {
+            "quantified_papers": "3/25"
+          },
+          "required_elements": [],
+          "tense_person": null,
+          "common_errors": [
+            "编数字",
+            "把仿真验证写成实验证明",
+            "一堆没有基线/数据集的数字"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "E_title_logic.md §4.5；GB/T 6447—2025 5.3（只含数据要素，未强制数值）",
+            "detail": "3 个正面例子见 §4.5。"
+          }
+        },
+        {
+          "id": "abstract.cn.no_citation",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "must",
+          "rule": "现行 GB/T 6447—2025 正式版：7.7 摘要中可有数学式、化学式、插图、表格、参考文献等，但不应含有其编号；插图符合 CY/T 171、表格符合 CY/T 170；6.1.2 一段式摘要不分段、段首有「摘要」2 字；7.3 不简单重复题名；7.6 缩略语/简称/代号首现给全称/中文翻译或解释（科技名词符合 CY/T 119）；7.8 摘要置于题名(页)后正文(页)前；学位论文/科技报告既可分段也可不分段；学术论文除非须另行居中排的数学式/化学式/插图/表格，否则不宜分段；7.1 二次文献摘要遇一次文献明显原则性/科学性错误应加「摘者注」。旧 1986 版 6.8「除证实/否定他人著作外不用引文」已废止、在 2025 版不存在；不要写「摘要一律不能引文献」。",
+          "templates": [],
+          "limits": null,
+          "required_elements": [
+            "单段",
+            "缩略语首现说明"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "摘要出现编号式(1)/图1/参考文献[1] 的编号",
+            "沿用旧 1986 版 6.8 说『一律不能引文献』",
+            "摘要分多段（学术论文除非须另行居中排的数学式等）",
+            "摘要简单重复题名",
+            "一段式摘要漏掉段首『摘要』2字"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "GB/T 6447—2025 正式版 6.1.2/7.1/7.3/7.6/7.7/7.8（G_src\\gbt6447_2025_full.txt）",
+            "detail": "旧 1986 版 6.4/6.6/6.8/6.11 已废止，仅历史；正式版 7.7 允许含参考文献内容但禁止带编号。"
+          }
+        },
+        {
+          "id": "abstract.cn.structured",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "may",
+          "rule": "结构式摘要（目的/方法/结果/结论）只对报道性、报道-指示性摘要「可采用」、非强制；GB/T 6447—2025 正式版 6.2.1/6.2.2/6.2.3：4 要素按固定格式依先后顺序连续编排；段首有「摘要」2 字，「摘要」与四要素可用黑体或【】/[] 标识；第三轮 5/113（4.4%）：ChatGPT给语言大模型带来的启示…、智能门诊应用软件…、HRDRL-Net、面向道路安全检测的改进检测算法研究、鲜活扇贝对撑式机械剥壳装置设计；第一轮 2/25。医学/部分期刊才强制。",
+          "templates": [
+            "目的：…… 方法：…… 结果：…… 结论：……"
+          ],
+          "limits": {
+            "round1": "2/25",
+            "round3": "5/113=4.4%"
+          },
+          "required_elements": [],
+          "tense_person": null,
+          "common_errors": [
+            "非医学期刊照搬结构式标签显得生硬",
+            "把结构式当国标强制"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "GB/T 7713.2—2022 4.2.3；GB/T 6447—2025 正式版 6.2.1–6.2.3；第三轮语料 E_title_logic §14",
+            "detail": "结构式仅「可采用」，非强制；第三轮 5/113。"
+          }
+        },
+        {
+          "id": "abstract.cn.label",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "should",
+          "rule": "GB/T 6447—2025 正式版 6.1.2：一段式摘要写作时，无论包含几个要素都写成一篇不分自然段的短文，短文的段首应有「摘要」2 字；6.2.3：结构式摘要段首同样有「摘要」2 字，「摘要」与目的/方法/结果/结论 4 词可用黑体或方头括号「【】」/方括号「[]」标识。",
+          "templates": [
+            "摘要：……",
+            "摘要：目的……方法……结果……结论……",
+            "【摘要】目的……【方法】……【结果】……【结论】……"
+          ],
+          "limits": null,
+          "required_elements": [
+            "段首「摘要」2 字"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "一段式摘要写成多段",
+            "漏写段首「摘要」2 字",
+            "结构式四要素顺序错乱"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "GB/T 6447—2025 正式版 6.1.2、6.2.3（G_src\\gbt6447_2025_full.txt）",
+            "detail": "正式版新增/明确：段首摘要2字；结构式标识方式。语料中摘要一般以「摘要：」开头（中文期刊惯例）。"
+          }
+        },
+        {
+          "id": "abstract.cn.foreign",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "must",
+          "rule": "GB/T 6447—2025 正式版 7.9：学术论文编写外文摘要时，应同时将论文题名、作者姓名、作者单位、关键词等信息翻译成外文，并与摘要作为一个整体连续编排；中文学术论文中，外文摘要宜置于中文摘要之后，也可置于论文末尾；外文学术论文中，中文摘要宜置于外文摘要之后，也可置于论文末尾。",
+          "templates": [
+            "Title: <English title>; Authors: ...; Affiliations: ...; Key words: ...; Abstract: ..."
+          ],
+          "limits": null,
+          "required_elements": [
+            "外文题名",
+            "外文作者姓名",
+            "外文作者单位",
+            "外文关键词",
+            "外文摘要"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "只写英文摘要、不译题名/作者/单位/关键词",
+            "外文摘要与中文摘要分开编排不成整体",
+            "英文摘要与中文摘要内容不对应"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "GB/T 6447—2025 正式版 7.9、4.3（G_src\\gbt6447_2025_full.txt）",
+            "detail": "4.3 中文文献外文摘要内容宜与中文摘要内容对应，若有需要可比中文摘要更长。"
+          }
+        },
+        {
+          "id": "abstract.secondary_note",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "should",
+          "rule": "GB/T 6447—2025 7.1/7.10–7.12：做二次文献摘要（数据库/文摘期刊）单独呈现时应标明一次文献题名、作者姓名、作者单位、关键词，并提供获取完整版本的方法和路径；7.1 若一次文献有明显原则性、科学性错误，做二次文献摘要时应加「摘者注」予以指出；7.11 摘要页上集中刊登的摘要逐条附加必要著录事项。",
+          "templates": [
+            "摘者注：……"
+          ],
+          "limits": null,
+          "required_elements": [],
+          "tense_person": null,
+          "common_errors": [
+            "二次文献摘要缺一次文献著录信息",
+            "二次摘要遇到原则性错误不加说明"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "GB/T 6447—2025 正式版 7.1、7.10–7.12（G_src\\gbt6447_2025_full.txt）",
+            "detail": "本条主要供二次文献/数据库用；一次文献作者写论文摘要时一般不需摘者注。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "keywords",
+      "name_zh": "关键词",
+      "purpose": "为检索提供主题词；位于摘要之后。",
+      "rules": [
+        {
+          "id": "keywords.cn.count",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "should",
+          "rule": "关键词 3–8 个为宜（GB/T 7713.2 4.2.4 + CY/T 173 4.3）；第三轮 n=112（1 篇 `基于无人机影像的土方作业场景三维语义重建` 摘要有效但 PDF 无中文关键词字段，不计入）：3–8 个、中位 5、均值 4.96，分布 3:7、4:28、5:47、6:24、7:4、8:2；第一轮 n=25：3–7 个、中位 5（3:2、4:7、5:10、6:5、7:1）。→ 数量分布稳定，第三轮首次出现 8 个。",
+          "templates": [
+            "关键词：<对象词>；<方法词>；<问题/技术词>；<应用/场景词>"
+          ],
+          "limits": {
+            "norm_min": 3,
+            "norm_max": 8,
+            "round1_n": 25,
+            "round1_median": 5,
+            "round1_range": [
+              3,
+              7
+            ],
+            "round3_n": 112,
+            "round3_median": 5,
+            "round3_mean": 4.96,
+            "round3_range": [
+              3,
+              8
+            ],
+            "round3_dist": {
+              "3": 7,
+              "4": 28,
+              "5": 47,
+              "6": 24,
+              "7": 4,
+              "8": 2
+            }
+          },
+          "required_elements": [],
+          "tense_person": null,
+          "common_errors": [
+            "少于 3 或多于 8",
+            "关键词太泛（方法/理论/分析）"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "GB/T 7713.2—2022 4.2.4；CY/T 173—2019 4.3；第三轮语料 n=112（E_title_logic §14）",
+            "detail": "每篇论文以选取 3~8 个关键词为宜。"
+          }
+        },
+        {
+          "id": "keywords.cn.rules",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "must",
+          "rule": "按重要性排序（核心主题因素在前）；分号分隔；最后一个关键词后不加标点；应写英文关键词；不应使用太泛指的词（如方法/理论/分析）；不应仅依据题名进行主题分析。",
+          "templates": [
+            "关键词：<核心主题词>；<次核心>；<方法>；<对象>"
+          ],
+          "limits": null,
+          "required_elements": [
+            "中文关键词",
+            "英文关键词",
+            "分号分隔"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "用逗号分隔",
+            "末尾加句号",
+            "只照题名抄",
+            "缺英文关键词"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "GB/T 7713.2—2022 4.2.4；CY/T 173—2019 4.4/5.2/8.1/8.2.3",
+            "detail": "排序、分隔、英文关键词、题名不足以做主题分析。"
+          }
+        },
+        {
+          "id": "keywords.cn.no_repeat_title",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "may",
+          "rule": "「避免与题名重复」没有针对关键词的国标原文；现行相近条款是 GB/T 6447—2025 7.3「摘要不应简单重复一次文献题名中已有的信息」（对象是摘要；旧 1986 版 6.4 已废止），以及 CY/T 173 5.2「不应仅依据题名」。语料题名词常进入关键词，所以只当经验：不要整份照抄题名。",
+          "templates": [],
+          "limits": null,
+          "required_elements": [],
+          "tense_person": null,
+          "common_errors": [
+            "把题名逐词拆成关键词"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "E_title_logic.md §2.4/§4.6；GB/T 6447—2025 7.3（摘要不重复题名）",
+            "detail": "G 检索未找到关键词层面的国标原文；旧 1986 版 6.4 已废止。"
+          }
+        },
+        {
+          "id": "keywords.en.index_terms",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "must",
+          "rule": "IEEE 文章必须有 Index Terms：按字母顺序、作为 Abstract 部分的最后一段、逗号分隔；首词大写，其余除非原文大写则小写；缩写按「definition (acronym)」放进括号；IEEE-PREP 建议 3–4 个（不是中文 3–8）。",
+          "templates": [
+            "Index Terms—<alphabetical term>, <term>, <term>."
+          ],
+          "limits": {
+            "recommended_count": "3-4"
+          },
+          "required_elements": [
+            "alphabetical",
+            "final paragraph of Abstract section",
+            "comma separated"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "数量用中文 3–8",
+            "顺序非字母序",
+            "与摘要分节"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "IEEE Editorial Style Manual 2024 p10；IEEE-PREP 2022",
+            "detail": "原文见上。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "introduction",
+      "name_zh": "引言",
+      "purpose": "从领域问题收窄到具体 gap，说明本文如何补位，预告贡献与结构。",
+      "rules": [
+        {
+          "id": "intro.four_moves",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "should",
+          "rule": "四步：① 领域/任务背景（由大到小，落到具体对象/问题）→ ② 已有工作与具体不足（However/Yet/然而/但是）→ ③ 本文工作（本文/文中/This paper/survey/We）→ ④ 贡献列表或章节组织（可选）。",
+          "templates": [
+            "<领域/技术>是<重要性>。<然而/但是><具体问题>。为此，本文<工作>。本文主要贡献如下：……",
+            "<Field> has ... However, ... In this paper/survey, we ... The main contributions are ..."
+          ],
+          "limits": null,
+          "required_elements": [
+            "背景",
+            "gap",
+            "本文工作"
+          ],
+          "tense_person": "英文现在时为主；中文「本文/该文/文中」可用；不要空泛批评",
+          "common_errors": [
+            "背景写得过宽，离具体问题太远",
+            "gap 只说仍存在挑战",
+            "先抛贡献再解释问题"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §5.1/§5.2（各论文引言实例）",
+            "detail": "中文引言 4–8 段（含分点），英文 3–6 段 + 组织段为主。"
+          }
+        },
+        {
+          "id": "intro.gap_specific",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "should",
+          "rule": "gap 必须具体到已有方法的缺陷（未考虑…、仅从…角度、缺乏…覆盖）并给依据；综述要有「相关综述工作」专段：列前作 → 逐条缺陷(1)(2) → 本文补位（参考邹慧琪 §2）。",
+          "templates": [
+            "已有综述存在以下不足：(1)……；(2)……。综上所述，缺乏……。为此，本文……",
+            "However, existing methods ... (i) ... (ii) ... To address these, we ..."
+          ],
+          "limits": null,
+          "required_elements": [
+            "具体缺陷",
+            "引用/依据"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "空泛「效果不好」",
+            "只罗列文献不批评"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §5.3（邹慧琪 §2 实例）",
+            "detail": "邹慧琪：先列 4 篇前综述，再列 (1)(2) 缺陷，再「为此，本文…」。"
+          }
+        },
+        {
+          "id": "intro.related_work",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "should",
+          "rule": "相关工作按主题/方法聚类（2–4 组），每组结尾指出局限，末段收束到 gap；综述另设「相关综述工作/相关工作」；英文综述 Related Works 与 Background 分开。",
+          "templates": [
+            "X 等[n]提出……；然而，该工作未考虑……。",
+            "Existing approaches fall into three categories: ... However, ..."
+          ],
+          "limits": null,
+          "required_elements": [
+            "分组",
+            "引用",
+            "局限"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "按时间流水账",
+            "一段一篇不分组",
+            "只在方法节引用"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §5.1/§5.3",
+            "detail": "张鹤译 §1 相关工作、邹慧琪 §2、任海玉 §1 文献筛选；英文 Chat2VIS/LLM-Based Edge/Peeking 均有相关节。"
+          }
+        },
+        {
+          "id": "intro.contributions",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "may",
+          "rule": "贡献列表可选（IEEE/ACM 无强制；语料中文 3/27 显式、英文 9/19 列表 + 2 句声明）。若列：2–5 条，每条=动作+对象+价值/差异；与题名承诺、摘要一致（本任务自设可检查规则）。",
+          "templates": [
+            "本文的主要贡献如下：（1）……；（2）……",
+            "The main contributions of this paper are summarized as follows: (1) ... (2) ...",
+            "The key contributions are threefold. First, ... Second, ... Third, ..."
+          ],
+          "limits": {
+            "cn_explicit": "3/27",
+            "en_list": "9/19",
+            "en_statement": "2/19"
+          },
+          "required_elements": [
+            "动作动词（提出/构建/系统综述/开源基准）",
+            "对象",
+            "价值/差异"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "「我们做了大量实验」当贡献",
+            "列了摘要没提的创新点",
+            "贡献与研究背景混写"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "E_title_logic.md §5.7；G 查 IEEE/ACM 无贡献清单规定",
+            "detail": "可选；若列须对应题名/摘要。"
+          }
+        },
+        {
+          "id": "intro.organization",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "may",
+          "rule": "英文长文写组织段（主样本 11/19）：The rest/remainder of this paper/article is organized as follows. Section II…；中文 3/27 写「本文第X节…」，2 篇用「图1 本文架构图」代替。",
+          "templates": [
+            "The rest of this article is organized as follows. Section II ... Section III ...",
+            "本文第2节……；第3节……；第4节……"
+          ],
+          "limits": {
+            "en_org": "11/19",
+            "cn_org": "3/27",
+            "cn_figure": "2"
+          },
+          "required_elements": [],
+          "tense_person": null,
+          "common_errors": [
+            "组织段与章节标题不一致",
+            "写得太长"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §5.8",
+            "detail": "各篇原句见 §5.8。"
+          }
+        },
+        {
+          "id": "intro.innovation_must_value",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "must",
+          "rule": "任何开题报告或研究论文都必须明确指出创新点；创新点至少说明其价值类型——理论价值（新理论/新方法/新机制/新边界）或应用价值（新系统/新工具/新数据/新场景），并写清「新在何处、对谁/对什么问题有用」。只有工作量、没有创新点，或列了创新点却不说明价值的，不算学术贡献。",
+          "templates": [
+            "本文的创新点在于：①（理论价值）……；②（应用价值）……。",
+            "The innovations of this work are: (i) ... (theoretical value); (ii) ... (practical value)."
+          ],
+          "limits": null,
+          "required_elements": [
+            "创新点",
+            "价值类型（理论价值/应用价值）",
+            "新在何处"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "把「做了什么」直接当创新点",
+            "只列创新点不说价值",
+            "创新点没有本文方法或结果支撑"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "导师指导（2026-12-15）",
+            "detail": "关于开题/研究型论文/综述论文的创新点与研究逻辑的当面指导，经整理写入。"
+          }
+        },
+        {
+          "id": "intro.innovation_must_value_en",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "must",
+          "rule": "Every research paper or proposal must state its innovations explicitly: at least indicate whether the value is theoretical (new theory/method/mechanism/boundary) or practical (new system/tool/data/scenario), and state what is new and for whom/what it matters. Workload alone is not an innovation.",
+          "templates": [
+            "The innovations of this work are: (i) ... (theoretical value); (ii) ... (practical value)."
+          ],
+          "limits": null,
+          "required_elements": [
+            "innovation",
+            "value type (theoretical/practical)",
+            "what is new"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "listing tasks as innovations",
+            "claiming novelty without value",
+            "no evidence in method/results"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "导师指导（2026-12-15）",
+            "detail": "关于开题/研究型论文/综述论文的创新点与研究逻辑的当面指导，经整理写入。"
+          }
+        },
+        {
+          "id": "intro.background_foundation_first",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "must",
+          "rule": "研究型论文必须先梳理研究背景与理论基础/基础支撑，再由问题进入方法；任何研究（包括从零开始的超级创新）都必须有既有基础理论支撑，不能架空而谈。背景要由大到小落到具体研究问题，理论基础要说明它与本文问题的关系，不是文献堆砌。",
+          "templates": [
+            "<领域>是……，其理论基础为……；然而在……中仍存在……问题，因此本文……。"
+          ],
+          "limits": null,
+          "required_elements": [
+            "研究背景",
+            "理论基础/基础支撑",
+            "与本文问题的联系"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "直接抛方法，没有背景",
+            "从零开始的创新却不说明理论依据",
+            "把背景写成教科书式综述"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "导师指导（2026-12-15）",
+            "detail": "关于开题/研究型论文/综述论文的创新点与研究逻辑的当面指导，经整理写入。"
+          }
+        },
+        {
+          "id": "intro.survey_foundation_data_summary",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "should",
+          "rule": "综述型论文同理：先交代基础理论/基本概念，再交代研究数据的收集与证据支持（检索来源、筛选标准、样本与数据），最后做综述总结或提出创新点/展望；「基础—数据收集—总结（或创新点）」的顺序不可倒置或缺失。",
+          "templates": [
+            "本文首先梳理……的基础理论；其次说明文献检索与数据收集方法（来源、检索式、筛选标准、样本量）；最后总结……并提出……。"
+          ],
+          "limits": null,
+          "required_elements": [
+            "基础理论",
+            "数据收集与证据支持",
+            "综述总结或创新点"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "没有数据来源与筛选标准",
+            "只罗列文献没有总结与创新点",
+            "先下结论后补基础"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "导师指导（2026-12-15）",
+            "detail": "关于开题/研究型论文/综述论文的创新点与研究逻辑的当面指导，经整理写入。"
+          }
+        },
+        {
+          "id": "intro.research_question_chain",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "must",
+          "rule": "研究型论文必须按论证链组织并写进文章：① 研究问题是否是当前社会或学术中真实存在的问题；② 目前研究中存在哪些新问题或不足（gap）；③ 本文解决了什么问题；④ 方法是什么、怎么实现并解决问题；⑤ 创新点是什么（理论价值或应用价值）。五个环节要有逻辑地梳理出来，不能缺环或倒置。",
+          "templates": [
+            "针对当前……这一真实问题，现有研究仍存在……等不足；本文面向……，提出……方法，通过……实现，解决了……问题；创新点在于（理论价值）……与（应用价值）……。"
+          ],
+          "limits": null,
+          "required_elements": [
+            "真实问题",
+            "现有研究不足/新问题",
+            "本文解决的问题",
+            "方法与实现",
+            "创新点"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "问题是虚构或没有现实/学术依据",
+            "gap 与本文方法不对应",
+            "方法写了但没说怎么解决问题",
+            "创新点与前面链条脱节"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "导师指导（2026-12-15）",
+            "detail": "关于开题/研究型论文/综述论文的创新点与研究逻辑的当面指导，经整理写入。"
+          }
+        },
+        {
+          "id": "intro.research_question_chain_en",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "must",
+          "rule": "A research paper should present a logical chain: (1) is the research question a real current social or academic problem; (2) what new problems or gaps remain in existing research; (3) what problem this paper solves; (4) what method is proposed and how it is implemented to solve the problem; (5) what the innovations are (theoretical or practical value). No missing or reversed links.",
+          "templates": [
+            "To address the real problem of ..., existing research still suffers from ...; this paper proposes ... implemented via ...; the innovations are ..."
+          ],
+          "limits": null,
+          "required_elements": [
+            "real problem",
+            "gap",
+            "problem solved",
+            "method and implementation",
+            "innovations"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "fabricated/unsupported problem",
+            "gap unrelated to method",
+            "no link from method to innovation"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "导师指导（2026-12-15）",
+            "detail": "关于开题/研究型论文/综述论文的创新点与研究逻辑的当面指导，经整理写入。"
+          }
+        },
+        {
+          "id": "intro.innovation_grounded_in_chain",
+          "applies_to": [
+            "zh"
+          ],
+          "severity": "should",
+          "rule": "创新点必须由前文「问题—背景—方法—实现与结果」的链条收束而来，不能凭空出现；每一条创新点都要能在方法或结果中找到对应落点（理论价值落到机制/方法，应用价值落到系统/数据/场景）。",
+          "templates": [
+            "如第 X 节所述，本文通过……（方法），在……上实现了……，这是本文的（理论/应用）创新点。"
+          ],
+          "limits": null,
+          "required_elements": [
+            "创新点→方法/结果对应"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "创新点只出现在结论，前文无铺垫",
+            "方法与创新点不对应"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "导师指导（2026-12-15）",
+            "detail": "关于开题/研究型论文/综述论文的创新点与研究逻辑的当面指导，经整理写入。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "methods",
+      "name_zh": "方法",
+      "purpose": "先总后分说清方法，使读者可复现；每个模块对应一个贡献。",
+      "rules": [
+        {
+          "id": "method.structure",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "should",
+          "rule": "先总体框架/概述，再逐模块（首先/随后/此外 或 1.1/1.2），每个模块说明设计理由（「以解决…」「从而…」）；方法节可带优势分析。",
+          "templates": [
+            "该方法采用两阶段处理框架：首先……；随后……。",
+            "The framework consists of ... Specifically, ... Then, ... In addition, ...",
+            "2.1 关系模型与控制模型 / 2.2 策略实现 / 2.3 优势分析"
+          ],
+          "limits": null,
+          "required_elements": [
+            "总体框架",
+            "模块分解",
+            "设计理由"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "直接甩公式无总体说明",
+            "模块与贡献不对应"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §5.4",
+            "detail": "彩色内镜两阶段、张鹤译 3.1–3.4、刘建帮 2.1–2.3、SegNet 架构节。"
+          }
+        },
+        {
+          "id": "method.notation",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "should",
+          "rule": "定义变量/符号/输入输出，公式连续编号；给出假设、参数设置与可复现细节。",
+          "templates": [
+            "模型输入变量：uB 为……，uT 为……；输出变量：NE 为……，pt 为……。",
+            "We denote ... where ..."
+          ],
+          "limits": null,
+          "required_elements": [
+            "符号定义",
+            "编号公式",
+            "关键参数"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "符号未定义",
+            "公式不编号/断号",
+            "关键超参缺失"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §5.4（刘鑫屏对象模型、刘建帮公式）",
+            "detail": "语料中方法与实验节均给变量含义。"
+          }
+        },
+        {
+          "id": "method.rationale",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "should",
+          "rule": "每个「提出/设计」后面写「为了…从而…」的理由；避免只贴结构图。",
+          "templates": [
+            "为了消除控制系统中耦合的成分，……从而……",
+            "To address ..., we design ... so that ..."
+          ],
+          "limits": null,
+          "required_elements": [
+            "动机句",
+            "设计句"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "只报模块名不给理由"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "E_title_logic.md §5.4（李会军摘要/方法原句）",
+            "detail": "写作建议。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "experiments",
+      "name_zh": "实验",
+      "purpose": "用数据验证方法：数据、基线、指标、设置、结果、消融、定性。",
+      "rules": [
+        {
+          "id": "experiment.elements",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "should",
+          "rule": "写作建议：实验按七要素写齐——数据集（名称/规模/划分/来源）→ 对比方法 → 指标 → 实验设置（硬件/超参）→ 结果（数字）→ 消融 → 定性/案例；可按论文类型裁剪，但裁剪/不适用要说明。",
+          "templates": [
+            "在<数据集>上，与<基线>相比，<指标>提升<x>……",
+            "消融实验证实了<模块A>、<模块B>的有效性。",
+            "Experiments are conducted on <datasets>. We compare with <baselines> using <metrics>."
+          ],
+          "limits": null,
+          "required_elements": [
+            "数据集",
+            "基线",
+            "指标",
+            "设置",
+            "结果",
+            "消融"
+          ],
+          "tense_person": "中文「实验结果表明/仿真结果表明」；英文过去时述动作、现在时述结论",
+          "common_errors": [
+            "没有基线/数据集描述",
+            "没有消融",
+            "只写「验证了有效性」而无数字",
+            "把仿真写成实验平台实测"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §5.5（HRDRL、彩色内镜、张鹤译、刘建帮实例）",
+            "detail": "HRDRL：Mayo/Piglet + PSNR/SSIM/GMSD + 消融；彩色内镜：定量/定性集 + PSNR/SSIM/NIQE/PI + 消融。"
+          }
+        },
+        {
+          "id": "experiment.results_sentence",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "should",
+          "rule": "结果句给指标名+数值+比较对象+数据集/单位；有负面结果如实写；不编造。",
+          "templates": [
+            "与<X>相比，<指标>在<数据集>上提升<数值>（单位）；<另一指标>降低<数值>。",
+            "Compared with <X>, our method improves <metric> by <value> on <dataset>."
+          ],
+          "limits": null,
+          "required_elements": [
+            "指标名",
+            "数值",
+            "比较对象/基线",
+            "数据集/单位"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "数字没有单位",
+            "不写数据集",
+            "把最好一次当平均"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "E_title_logic.md §4.5/§5.5",
+            "detail": "实证/方法论文写作质量建议；数字必须来自表格/日志。"
+          }
+        },
+        {
+          "id": "experiment.reproducibility",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "should",
+          "rule": "数据/代码可用则给公开来源或链接；随机种子/划分/硬件写清；对比方法来源可核。",
+          "templates": [
+            "Data/code available at <url>.",
+            "本文随机种子为……，划分比例为……。"
+          ],
+          "limits": null,
+          "required_elements": [
+            "可复现信息"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "无法复现的设置",
+            "数据来源不明"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "E_title_logic.md §5.5；语料中 SegNet 摘要给代码/演示、张鹤译给开源链接",
+            "detail": "质量建议。"
+          }
+        }
+      ]
+    },
+    {
+      "id": "conclusion",
+      "name_zh": "结论",
+      "purpose": "收束：方法+结果+局限/未来；不引入新信息。",
+      "rules": [
+        {
+          "id": "conclusion.three_part",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "should",
+          "rule": "三段：本文问题+方法 → 得到/验证的（关键）结果 → 局限/未来；可复述 1 个关键数字（若有）。",
+          "templates": [
+            "本文提出了<方法>，……结果验证了……。后续将<未来工作>。",
+            "We presented <method>. Results show <key result>. Future work will ..."
+          ],
+          "limits": null,
+          "required_elements": [
+            "方法回顾",
+            "结果",
+            "局限/未来"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "只重复摘要逐句",
+            "引入新数据/新结论",
+            "通篇泛泛展望"
+          ],
+          "evidence": {
+            "kind": "实测快照",
+            "source": "E_title_logic.md §5.6（刘建帮/张鹤译/邹慧琪实例）",
+            "detail": "张鹤译结论含局限+后续基准；邹慧琪 8.1 列在线性/可解释性/大模型三方向。"
+          }
+        },
+        {
+          "id": "conclusion.no_replicate_abstract",
+          "applies_to": [
+            "en"
+          ],
+          "severity": "must",
+          "rule": "IEEE-PREP：结论不是必须（A conclusion section is not required）；若有，不要复制 Abstract；可阐述重要性/应用/扩展。",
+          "templates": [],
+          "limits": null,
+          "required_elements": [],
+          "tense_person": null,
+          "common_errors": [
+            "把摘要原封不动当结论"
+          ],
+          "evidence": {
+            "kind": "规范条款",
+            "source": "IEEE-PREP 2022（G 全文已抓）",
+            "detail": "原文引用见 G_research §7.7。"
+          }
+        },
+        {
+          "id": "conclusion.no_new_info",
+          "applies_to": [
+            "zh",
+            "en"
+          ],
+          "severity": "should",
+          "rule": "结论不引入正文未出现的新信息（新实验/新数据/新引用）；局限写具体、未来写可执行。",
+          "templates": [
+            "局限：……；未来：……"
+          ],
+          "limits": null,
+          "required_elements": [
+            "局限/未来（若适用）"
+          ],
+          "tense_person": null,
+          "common_errors": [
+            "结论出现新实验数字",
+            "未来只写「进一步研究」"
+          ],
+          "evidence": {
+            "kind": "经验归纳",
+            "source": "E_title_logic.md §5.6；CSDN 写作指南（搜索摘要级）",
+            "detail": "写作建议，非规范原文。"
+          }
+        }
+      ]
+    }
+  ],
+  "consistency_check": [
+    {
+      "id": "check.title_each_noun",
+      "question": "题名的每个对象/方法/范围/类型词，摘要里是否有同义或同词落点？",
+      "fix": "缺则补摘要或改题名。",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "E_title_logic.md §6.3 第1问（本任务自设可检查规则）"
+      }
+    },
+    {
+      "id": "check.contrib_each_item",
+      "question": "摘要每句「我们做了什么」在贡献列表/章节标题有落点吗？贡献每条是否动作+对象+价值？",
+      "fix": "无落点则删或补。",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "E_title_logic.md §6.3 第2/3问"
+      }
+    },
+    {
+      "id": "check.metric_consistency",
+      "question": "题名承诺的指标口径（效率/精度/可解释性/鲁棒性）是否在摘要中同一口径出现？",
+      "fix": "统一指标名与方向（提升/降低）。",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "E_title_logic.md §6.3 第4问；G 引 CSDN「标题说效率、摘要说准确率」"
+      }
+    },
+    {
+      "id": "check.acronyms",
+      "question": "题名/摘要中的缩写在摘要首现处展开或定义了么？",
+      "fix": "补全称/定义。",
+      "evidence": {
+        "kind": "规范条款",
+        "source": "IEEE 手册 p20；GB/T 7713.2 4.2.3"
+      }
+    },
+    {
+      "id": "check.scope_sections",
+      "question": "题名副标题的范围词（Challenges/Applications…）在正文有对应章节吗？",
+      "fix": "补章节或改题名。",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "E_title_logic.md §6.3 第6问"
+      }
+    },
+    {
+      "id": "check.numbers",
+      "question": "摘要/结论里的数字与正文表格/日志一致吗？",
+      "fix": "逐项核对，保留来源。",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "E_title_logic.md §6.3 第7问"
+      }
+    },
+    {
+      "id": "check.contrib_count",
+      "question": "综述贡献 3–5 条、方法 2–4 条？有没有把背景写成贡献？",
+      "fix": "删背景当贡献。",
+      "evidence": {
+        "kind": "实测快照",
+        "source": "E_title_logic.md §5.7（英文 3–5 条为主、中文显式 2–4 条）"
+      }
+    },
+    {
+      "id": "check.abs_limits",
+      "question": "中文摘要按类型落在 400/300/150 档？英文摘要单段 150–250 词（含脚注边界）？",
+      "fix": "按档位删改；剔除 DOI 脚注。",
+      "evidence": {
+        "kind": "规范条款",
+        "source": "GB/T 7713.2 4.2.3；IEEE 手册 p5/p10"
+      }
+    },
+    {
+      "id": "check.keywords_format",
+      "question": "关键词顺序/分隔/末标点/英文关键词（中文）或字母序/3–4 个（IEEE）？",
+      "fix": "按 CY/T 173 或 IEEE 重排。",
+      "evidence": {
+        "kind": "规范条款",
+        "source": "GB/T 7713.2 4.2.4 + CY/T 173；IEEE 手册 p10；IEEE-PREP"
+      }
+    },
+    {
+      "id": "check.no_fabrication",
+      "question": "所有数字/引用/出处能指到正文数据或可验证来源吗？",
+      "fix": "不能指到的删除或标注待核。",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "任务硬规则：不许编造"
+      }
+    },
+    {
+      "id": "check.foreign_abstract",
+      "question": "中文学术论文若写外文摘要，是否同时译出题名/作者姓名/作者单位/关键词并与摘要整体连续编排？",
+      "fix": "补齐四项翻译并按 7.9 整体编排。",
+      "evidence": {
+        "kind": "规范条款",
+        "source": "GB/T 6447—2025 正式版 7.9"
+      }
+    },
+    {
+      "id": "check.innovation_value_type",
+      "question": "每条创新点是否写明理论价值或应用价值，并与方法/结果对应？",
+      "fix": "给每条创新点补价值类型与「新在何处」；无支撑的删或补证据。",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "导师指导（2026-12-15）",
+        "detail": "关于开题/研究型论文/综述论文的创新点与研究逻辑的当面指导，经整理写入。"
+      }
+    },
+    {
+      "id": "check.research_logic_chain",
+      "question": "研究型论文是否按「真实问题→现有研究新问题/不足→本文解决什么→方法与实现→创新点」完整梳理？综述是否「基础→数据收集支持→总结/创新点」？",
+      "fix": "缺哪一环补哪一环，且顺序不可倒置。",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "导师指导（2026-12-15）",
+        "detail": "关于开题/研究型论文/综述论文的创新点与研究逻辑的当面指导，经整理写入。"
+      }
+    }
+  ],
+  "anti_patterns": [
+    {
+      "id": "anti.title_overclaim",
+      "pattern": "题名写「首次」「填补空白」「革命性」",
+      "why": "无依据的新颖/夸张宣称",
+      "evidence": {
+        "kind": "规范条款",
+        "source": "GB/T 7713.2 4.2.1 不应使用夸张词语；IEEE Author Center 避免 new/novel（搜索摘要级）；Nature Comm Psych 禁止 hyperbole（搜索摘要级）"
+      }
+    },
+    {
+      "id": "anti.abstract_multi_paragraph",
+      "pattern": "英文摘要多段",
+      "why": "IEEE 要求单段（中文一般不分段）",
+      "evidence": {
+        "kind": "规范条款",
+        "source": "IEEE 手册 p5/p10；GB/T 6447—2025 6.1.2/7.8"
+      }
+    },
+    {
+      "id": "anti.abstract_numbers_fake",
+      "pattern": "无基线/无数据集的空洞数字或编造数字",
+      "why": "数据真实性底线",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "任务硬规则；E_title_logic §4.5"
+      }
+    },
+    {
+      "id": "anti.abstract_title_repeat",
+      "pattern": "摘要首句照抄题名",
+      "why": "GB/T 6447—2025 7.3 摘要不应简单重复题名",
+      "evidence": {
+        "kind": "规范条款",
+        "source": "GB/T 6447—2025 7.3"
+      }
+    },
+    {
+      "id": "anti.cn_person",
+      "pattern": "二次文献摘要用第一人称；目标刊明确要求第三人称时仍用「我们」/「本文」；摘要使用第二人称",
+      "why": "GB/T 6447—2025 6.1.3：一次文献作者自撰摘要第一/第三人称均可；第三方编写的二次文献摘要应采用第三人称；目标刊要求第三人称时从刊；不要用第二人称",
+      "evidence": {
+        "kind": "规范条款",
+        "source": "GB/T 6447—2025 6.1.3；《山西医药杂志》2025 要求第三人称（搜索摘要级）",
+        "detail": "旧 1986 版 6.7 的『不必用本文/作者』已废止，其曾被误读为禁令。"
+      }
+    },
+    {
+      "id": "anti.keywords_generic",
+      "pattern": "关键词写「方法」「理论」「分析」之类泛指词",
+      "why": "GB/T 7713.2 4.2.4 不应使用太泛指的词",
+      "evidence": {
+        "kind": "规范条款",
+        "source": "GB/T 7713.2 4.2.4"
+      }
+    },
+    {
+      "id": "anti.title_abbrev_undefined",
+      "pattern": "题名缩写未在摘要定义",
+      "why": "IEEE 手册 p20；GB/T 7713.2 4.2.3",
+      "evidence": {
+        "kind": "规范条款",
+        "source": "IEEE 手册 p20；GB/T 7713.2 4.2.3"
+      }
+    },
+    {
+      "id": "anti.contribution_padding",
+      "pattern": "贡献里写「做了大量实验」「研究背景很重要」",
+      "why": "贡献应是动作+对象+价值",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "E_title_logic §5.7；G 引 CSDN 经验"
+      }
+    },
+    {
+      "id": "anti.contradict_title_abstract",
+      "pattern": "题名说综述/效率，摘要说方法/准确率",
+      "why": "失焦；题名—摘要—引言应讲同一件事",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "G 引 CSDN 165244408（搜索摘要级）"
+      }
+    },
+    {
+      "id": "anti.methods_no_rationale",
+      "pattern": "方法节只列模块不写动机",
+      "why": "读者无法判断设计必要性",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "E_title_logic §5.4"
+      }
+    },
+    {
+      "id": "anti.experiment_simulation_as_real",
+      "pattern": "把仿真写成实验证明/实测",
+      "why": "夸大验证层级",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "E_title_logic §4.5/§5.5"
+      }
+    },
+    {
+      "id": "anti.no_limitations",
+      "pattern": "结论无局限/未来",
+      "why": "结论应写清适用边界",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "E_title_logic §5.6"
+      }
+    },
+    {
+      "id": "anti.innovation_missing_or_workload",
+      "pattern": "开题/研究论文不写创新点，或把工作量、做的事直接当创新点",
+      "why": "没有创新点的研究/开题立不住；做了什么不等于新在哪",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "导师指导（2026-12-15）",
+        "detail": "关于开题/研究型论文/综述论文的创新点与研究逻辑的当面指导，经整理写入。"
+      }
+    },
+    {
+      "id": "anti.innovation_no_value",
+      "pattern": "只列创新点，不说理论价值或应用价值",
+      "why": "无法判断创新的意义与贡献",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "导师指导（2026-12-15）",
+        "detail": "关于开题/研究型论文/综述论文的创新点与研究逻辑的当面指导，经整理写入。"
+      }
+    },
+    {
+      "id": "anti.research_without_foundation",
+      "pattern": "不梳理研究背景与理论基础就直接抛方法；从零开始的创新也不说明理论依据",
+      "why": "研究被架空，缺乏基础支撑",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "导师指导（2026-12-15）",
+        "detail": "关于开题/研究型论文/综述论文的创新点与研究逻辑的当面指导，经整理写入。"
+      }
+    },
+    {
+      "id": "anti.research_logic_chain_broken",
+      "pattern": "真问题→现有研究不足/新问题→本文解决什么→方法/实现→创新点，链条缺环或倒置",
+      "why": "逻辑梳理不完整，不是真正的学术写作",
+      "evidence": {
+        "kind": "经验归纳",
+        "source": "导师指导（2026-12-15）",
+        "detail": "关于开题/研究型论文/综述论文的创新点与研究逻辑的当面指导，经整理写入。"
+      }
+    }
+  ],
+  "standards_versions": {
+    "GB/T 7713.2": "2022（现行）",
+    "GB/T 6447": "2025（2025-08-01发布、2026-02-01实施，代替GB/T 6447—1986；1986版已废止，仅历史引用）",
+    "CY/T 173": "2019",
+    "GB/T 6447_2025_verified_clauses": {
+      "4.1": "篇幅长短宜根据内容、类型、学科领域、信息量、难易、实际需要确定，文献内容是决定性因素",
+      "4.2": "通常报道性摘要400字/报道-指示性300字/指示性150字左右为宜；视频摘要2~5min",
+      "4.3": "中文文献外文摘要内容宜与中文摘要对应，若有需要可比中文更长；外文文献中文摘要同理",
+      "5.1-5.4": "目的/方法/结果/结论四要素",
+      "6.1.1": "一段式摘要适用于报道性、报道-指示性、指示性摘要",
+      "6.1.2": "无论几个要素都写成一篇不分自然段的短文，段首应有「摘要」2字",
+      "6.1.3": "一次文献作者自撰摘要既可采用第三人称也可采用第一人称（如「我们」「笔者」「本文」等）；第三方编写的二次文献摘要应采用第三人称",
+      "6.2.1": "结构式摘要适用于报道性、报道-指示性摘要",
+      "6.2.2": "结构式摘要由目的/方法/结果/结论4要素构成，按固定格式依先后顺序连续编排",
+      "6.2.3": "摘要段首有「摘要」2字；「摘要」与四要素可用黑体或【】/[]标识",
+      "7.1": "摘要不加注释评论，宜客观/独立/自明；二次文献摘要遇一次文献明显原则性/科学性错误应加「摘者注」",
+      "7.2": "排除本学科已是常识的内容",
+      "7.3": "摘要不应简单重复文献题名中已有的信息，也不宜简单复制粘贴",
+      "7.4": "符合国家通用语言文字法、通用规范汉字表、GB/T 15834、GB/T 15835",
+      "7.5": "量和单位符合GB 3100、GB/T 3101、GB/T 3102",
+      "7.6": "科学技术名词符合CY/T 119；不宜用非公知公用符号/术语/简称/外文缩写词，必要时给全称/中文翻译/解释",
+      "7.7": "摘要中可有数学式、化学式、插图、表格、参考文献等，但不应含有其编号；插图符合CY/T 171、表格符合CY/T 170",
+      "7.8": "摘要置于题名(页)后、正文(页)前；学位论文/科技报告按GB/T 7713.1/7713.3另页编排、既可分段也可不分段；学术论文摘要按GB/T 7713.2，除非须另行居中排的数学式/化学式/插图/表格，否则不宜分段",
+      "7.9": "学术论文写外文摘要时，应同时将题名、作者姓名、作者单位、关键词等译成外文并与摘要整体连续编排；中文刊外文摘要宜在中文摘要后（或文末），外文刊中文摘要在外文摘要后（或文末）",
+      "7.10": "二次文献摘要单独呈现时应标明一次文献题名/作者/单位/关键词并提供获取完整版路径",
+      "7.11": "摘要页上集中刊登的摘要逐条附加必要著录事项",
+      "7.12": "视频摘要宜用二维码/网址链接等增强出版元素标注"
+    },
+    "GB/T 6447_verified_from": "E:\\academic-corpus\\_work\\learn\\G_src\\gbt6447_2025_full.pdf / .txt（正式版全文，11页，G 第五批 #22）"
+  }
+}

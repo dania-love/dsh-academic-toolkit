@@ -1,0 +1,141 @@
+% =====================================================================
+% paper-ieee.tex — IEEE Transactions 风格论文骨架（可编译；D 组实测参数）
+% ---------------------------------------------------------------------
+% 生成依据（实测快照：D_measure_all.json 2026-12-14 19:33:18，144 篇 PDF；对应
+%   D_format.md §11「第二轮扩展」；D_format.md §1–§10 为第一轮 118-PDF/49-DOCX 快照）：
+%   · 页面：letterpaper 612×792pt（实测 612×792 占 32/116 英文 PDF；另有 594×792、
+%     565×771 等）；双栏；栏间距 12pt（IEEEtran 默认 \columnsep 1pc，G_feedback_D §4）；
+%     版心宽约 516pt（IEEEtran \textwidth 43pc）。
+%   · 正文：9.96pt / 行距 12.0pt（1.20×；英文 116 篇中 1.20 出现 79 篇）；
+%     首行缩进 10pt（1em；IEEEtran \parindent=1em，G_feedback_D §2；
+%     实测 IEEE Access/TKDE 段首缩进 9.9–10.0pt，19.7/23.8pt 是列表续行悬挂）。
+%   · 题名：23.91pt 居中（TPAMI/TKDE 实测）；作者 10.96pt；摘要 8.97pt
+%     （TKDE 实测；Abstract— 与 Index Terms— 用破折号；各刊有 7.97–8.97pt 差异）。
+%   · 图题：图下方，Fig. 1. …（实测 TPAMI/TKDE 7.97pt）；表题：表上方，
+%     TABLE I（罗马数字，TKDE 实测；IEEE Access 用 TABLE 1，按目标刊改）。
+%   · 公式：居中，编号右对齐 (1)（实测 A Review p15 公式行右端与栏右缘对齐）。
+% ---------------------------------------------------------------------
+% ⚠ 本机 TeX Live 2026 未安装 IEEEtran.cls（kpsewhich IEEEtran.cls 无结果），
+%   因此本骨架用标准 article + geometry 复现「实测参数」，可编译；正式投稿请改用
+%   目标期刊官方模板（IEEEtran 等）并仅参考本文件测得的数值。
+%   编译：D:\texlive\2026\bin\windows\pdflatex.exe paper-ieee.tex
+% =====================================================================
+\documentclass[10pt,twocolumn,letterpaper]{article}
+
+% 页面几何：letter 612×792pt；左右 48pt，上下 54/42pt；两栏；栏距 12pt
+\usepackage[letterpaper,left=48pt,right=48pt,top=54pt,bottom=42pt,columnsep=12pt,headsep=10pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{times}        % 西文 Times（实测字体类别；PDF 中为 TimesLTStd/Times-Roman 等子集）
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}     % 三线表
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+% 题注：图 = Fig. 1. 图题（图下）；表 = TABLE I. 表题（表上）
+\DeclareCaptionFont{capfont}{\fontsize{7.97}{9.5}\selectfont}
+\renewcommand{\thetable}{\Roman{table}}
+\captionsetup[figure]{name=Fig.,labelsep=period,font=capfont,justification=centering,skip=4pt}
+% 表题：IEEE Editorial Style Manual p15 示例为「TABLE I」（题号后无句点），描述另起一行居中
+\captionsetup[table]{name=TABLE,labelsep=newline,font=capfont,justification=centering,skip=3pt}
+
+% 页眉：刊名/卷期（实测 6.97pt；示例，按目标刊改）
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\fontsize{6.97}{8}\selectfont IEEE TRANSACTIONS ON EXAMPLE, VOL. 1, NO. 1, JANUARY 2026}
+\fancyfoot[C]{\fontsize{7}{9}\selectfont 1}
+
+% 段首缩进 1em（10pt）；正文行距 12pt；两端对齐
+\setlength{\parindent}{10pt}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{12pt}
+\setlength{\emergencystretch}{1.5em}
+
+% 人工编号的 IEEE 风格标题宏（避免依赖 titlesec；IEEEtran 模板下可用 \section）
+\newcommand{\ieeesection}[1]{\par\vspace{9pt}\noindent{\normalsize\bfseries #1}\par\vspace{3pt}}
+\newcommand{\ieeesubsection}[1]{\par\vspace{6pt}\noindent{\normalsize\itshape #1}\par\vspace{2pt}}
+
+\begin{document}
+\thispagestyle{fancy}
+
+% ===================== 标题区（通栏，实测跨两栏） =====================
+\twocolumn[{%
+\begin{center}
+{\fontsize{23.91}{27.5}\selectfont\bfseries Paper Title: A Concise and Informative IEEE-Style Title\par}
+\vspace{10pt}
+{\fontsize{10.96}{13}\selectfont Author One, Author Two, and Author Three\par}
+\vspace{4pt}
+{\fontsize{8.97}{11}\selectfont Affiliation, City, Country\par}
+\vspace{2pt}
+{\fontsize{8.97}{11}\itshape Corresponding author: name@example.com\par}
+\end{center}
+\vspace{6pt}
+\begin{minipage}{\textwidth}
+{\fontsize{8.97}{11}\selectfont
+\noindent\textbf{Abstract—}This skeleton demonstrates the measured IEEE Transactions-style layout: two columns, 9.96\,pt body text with 12\,pt leading, a 10\,pt first-line indent, 23.91\,pt centered title, and 8.97\,pt abstract. The text here is placeholder only; replace it with a single-paragraph abstract.\par
+\vspace{4pt}
+\noindent\textbf{Index Terms—}Keyword one, keyword two, keyword three.\par}
+\end{minipage}
+\vspace{10pt}
+}]
+
+% ===================== 正文（9.96pt / 12pt 行距） =====================
+{\fontsize{9.96}{12}\selectfont
+\ieeesection{I. INTRODUCTION}
+This paragraph is the first body paragraph. In IEEE style the first paragraph after a heading is not indented; subsequent paragraphs use a one-em first-line indent (measured 9.9--10.0\,pt; set here to 10\,pt).
+
+A second paragraph demonstrates the first-line indent. Replace all placeholder content with your own verified text, citations, equations, figures, and tables. Do not fabricate numbers or references.
+
+\ieeesubsection{A. Subsection Example}
+Subsections in IEEE Transactions use a capital letter followed by a period (e.g., ``A. Subsection Example''), as seen in the measured corpus. The exact font (roman vs.\ italic) varies by journal; this skeleton follows the measured italic style of IEEE TKDE 2024.
+
+\ieeesection{II. METHOD}
+Inline math is written as $y = f(x)$; a numbered equation is centered with its number flush right:
+
+\begin{equation}
+  \mathcal{L}(\theta) = \frac{1}{N}\sum_{i=1}^{N} \ell\bigl(f_\theta(x_i), y_i\bigr)
+  \label{eq:loss}
+\end{equation}
+
+\ieeesection{III. RESULTS}
+Figure~\ref{fig:example} is placed with its caption \emph{below} the figure; Table~\ref{tab:example} has its caption \emph{above} the table and uses a three-line layout.
+
+\begin{figure}[t]
+  \centering
+  \fbox{\parbox[c][2.2cm][c]{0.92\columnwidth}{\centering Figure placeholder}}
+  \caption{Example figure with the caption placed below the image (measured style: Fig.~1.).}
+  \label{fig:example}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Example table with the caption placed above the table (measured style: TABLE I).}
+  \label{tab:example}
+  \centering
+  \begin{tabular}{lcc}
+    \toprule
+    Method & Metric A & Metric B \\
+    \midrule
+    Baseline & 0.00 & 0.00 \\
+    Proposed & 0.00 & 0.00 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\ieeesection{IV. CONCLUSION}
+This skeleton is a layout example only. For submission, replace it with the target journal's official template and keep the measured parameters as a checklist.
+
+% ===================== 参考文献（示例，IEEE 风格） =====================
+\ieeesection{REFERENCES}
+{\fontsize{7.58}{9.2}\selectfont
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}
+\bibitem{r1} A. Author and B. Author, ``A representative reference title,'' \emph{IEEE Trans. Example}, vol.~1, no.~1, pp.~1--10, 2026.
+\bibitem{r2} C. Author, \emph{Book Title}. City, Country: Publisher, 2025.
+\end{thebibliography}
+}
+}
+
+\end{document}

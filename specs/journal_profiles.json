@@ -1,0 +1,700 @@
+{
+ "meta": {
+  "generated_at": "2026-12-14 19:47:54",
+  "source_snapshot": {
+   "D_measure_all.json_entries": 144,
+   "D_measure_all_mtime": "2026-12-14 19:33:18",
+   "D_images_captions.json_entries": 152,
+   "D_images_mtime": "2026-12-14 19:37:06",
+   "D_tablecap.json_entries": 144,
+   "D_tablecap_mtime": "2026-12-14 19:40:28"
+  },
+  "threshold": "venue 在 144-PDF 快照中出现 >=3 篇（按 count_files 或 count_unique 任一 >=3 纳入；统计用去重后的 count_unique，另报 count_files）",
+  "dedupe": {
+   "pairs_total": 7,
+   "md5_identical_groups": 3,
+   "different_bytes_same_title_pairs": 4,
+   "removed_files": [
+    "A Brief Overview of ChatGPT_ The History, Status Quo and Potential Future Develo_2.pdf",
+    "A Survey on Vision Transformer_2.pdf",
+    "A_Review_on_Large_Language_Models_Architectures_Applications_Taxonomies_Open_Issues_and_Challenges.pdf",
+    "Big Data Deep Learning_ Challenges and Perspectives_2.pdf",
+    "Deep Learning Enabled Semantic Communication Systems_2.pdf",
+    "GPT (Generative Pre-Trained Transformer)— A Comprehensive Review on Enabling Tec_2.pdf",
+    "Unifying_Large_Language_Models_and_Knowledge_Graphs_A_Roadmap.pdf"
+   ],
+   "unique_papers": 137,
+   "source": "与 F_figures.md 的 dedup2.py 对账并集（3 组 md5 + 4 对异字节同题）；md5 实测：Big Data/Deep Learning Enabled/GPT 三组相同，A Brief/A Review/A Survey on Vision Transformer/Unifying 四对字节不同"
+  },
+  "methods": {
+   "columns": "D_measure.analyze_pdf 栏分类（页面中线片段占比）",
+   "body_size_pt": "正文页字符加权众数字号",
+   "leading": "同栏相邻正文行 ytop 差众数 / 字号",
+   "indent": "indent_candidates 中按语言取最接近 1em(英)/2em(中) 的候选；未击中则 null",
+   "figure_caption_position": "D_images_captions.json：位图 bbox 与图题注同页最近配对（below/above）",
+   "table_caption_position": "D_tablecap.json：表题下方/上方 80pt 内行字号 vs 正文主字号的启发式（above_table/below_table/uncertain）",
+   "margins": "D_measure_all.margins_body_pages 各页中位数再按刊取中位数（含页眉页脚口径，all）"
+  },
+  "cautions": [
+   "不同期刊模板参数差异大；本文件是语料实测聚合，不是官方模板规定。",
+   "figure/table caption position 为启发式/位图配对统计，可能存在多图同页误配；详见 D_format.md §5。",
+   "indent 选择规则是启发式；列表悬挂缩进不等于正文首行缩进。",
+   "期刊名识别由 D_journal_id.py 完成，少量无文本/异常 PDF 可能未识别（不计入画像）。"
+  ]
+ },
+ "venues": {
+  "IEEE Access": {
+   "display_name": "IEEE Access",
+   "language": "en",
+   "count_files": 37,
+   "count_unique": 34,
+   "duplicate_files_removed": [
+    "A_Review_on_Large_Language_Models_Architectures_Applications_Taxonomies_Open_Issues_and_Challenges.pdf",
+    "Big Data Deep Learning_ Challenges and Perspectives_2.pdf",
+    "GPT (Generative Pre-Trained Transformer)— A Comprehensive Review on Enabling Tec_2.pdf"
+   ],
+   "columns": {
+    "value": "2-col",
+    "distribution": {
+     "2-col": 34
+    },
+    "status": "实测"
+   },
+   "body_size_pt": {
+    "median": 9.96,
+    "min": 9.96,
+    "max": 9.96,
+    "values": {
+     "9.96": 34
+    },
+    "status": "实测"
+   },
+   "leading": {
+    "pt_median": 12.0,
+    "ratio_median": 1.2,
+    "status": "实测"
+   },
+   "first_line_indent": {
+    "pt_median": 9.9,
+    "em_median": 0.99,
+    "papers_selected": 34,
+    "papers_total": 34,
+    "selection_rule": "英: 最接近1em(0.6–1.5em)；中: 最接近2em(1.3–2.7em)；未击中为 null",
+    "status": "实测/启发式"
+   },
+   "page_margins_pt_median_all": {
+    "left_all": 36.2,
+    "right_all": 37.7,
+    "top_all": 31.2,
+    "bottom_all": 31.5,
+    "left_body": 36.2,
+    "right_body": 37.7
+   },
+   "page_size_pt": {
+    "w_median": 576.0,
+    "h_median": 782.93,
+    "status": "实测"
+   },
+   "figure_caption_position": {
+    "value": "below",
+    "evidence": "D_images_captions: papers_with_pairs=34, pairs_below=274, pairs_above=18",
+    "status": "实测"
+   },
+   "table_caption_position": {
+    "value": "above",
+    "status": "规范",
+    "evidence": "规范：GB/T 7713.2 §5.5.3 / CY/T 170 §7.2.1.1 表号表题在表格顶线上方居中；实测样本：王东清 p3 表1 y=351.7（表头/表体 y=364.0 在其下）、Unifying p5 TABLE I y=71.1（表头 y=80.1 在其下）；D_tablecap 启发式噪声大，不作判据"
+   },
+   "files": [
+    "A Comprehensive Review on Fake News Detection With Deep Learning.pdf",
+    "A Comprehensive Review on Generative AI for Education.pdf",
+    "A Metaverse_ Taxonomy, Components, Applications, and Open Challenges.pdf",
+    "A Review on Large Language Models_ Architectures, Applications, Taxonomies, Open.pdf",
+    "A Review on Machine Learning Styles in Computer Vision—Techniques and Future Dir.pdf",
+    "A Survey of Autonomous Driving_ Common Practices and Emerging Technologies.pdf",
+    "A Survey of Deep Learning-Based Object Detection.pdf",
+    "Agentic AI_ Autonomous Intelligence for Complex Goals—A Comprehensive Survey.pdf",
+    "Artificial Intelligence in the 21st Century.pdf",
+    "Big Data Deep Learning_ Challenges and Perspectives.pdf",
+    "Chat2VIS_Generating_Data_Visualizations_via_Natural_Language_Using_ChatGPT_Codex_and_GPT-3_Large_Language_Models.pdf",
+    "Communications in the 6G Era.pdf",
+    "Contrastive Representation Learning_ A Framework and Review.pdf",
+    "Deep Learning Applications in Medical Image Analysis.pdf",
+    "Deep Multimodal Representation Learning_ A Survey.pdf",
+    "Deepfake Detection_ A Systematic Literature Review.pdf",
+    "Detection of Depression-Related Posts in Reddit Social Media Forum.pdf",
+    "Digital Twin_ Enabling Technologies, Challenges and Open Research.pdf",
+    "Explainable AI for Healthcare 5.0_ Opportunities and Challenges.pdf",
+    "From ChatGPT to ThreatGPT_ Impact of Generative AI in Cybersecurity and Privacy.pdf",
+    "GHOST—A New Face Swap Approach for Image and Video Domains.pdf",
+    "GPT (Generative Pre-Trained Transformer)— A Comprehensive Review on Enabling Tec.pdf",
+    "Internet of Things (IoT) for Next-Generation Smart Systems_ A Review of Current .pdf",
+    "Machine Learning and Deep Learning Methods for Cybersecurity.pdf",
+    "Peeking Inside the Black-Box_ A Survey on Explainable Artificial Intelligence (X.pdf",
+    "Plant Disease Detection and Classification by Deep Learning—A Review.pdf",
+    "Review of Deep Learning Algorithms and Architectures.pdf",
+    "Salient Object Detection and Segmentation via Ultra-Contrast.pdf",
+    "SoCodeCNN_ Program Source Code for Visual CNN Classification Using Computer Visi.pdf",
+    "The Impact of Artificial Intelligence and Blockchain on the Accounting Professio.pdf",
+    "The Impact of Artificial Intelligence on Language Translation_ A Review.pdf",
+    "Threat of Adversarial Attacks on Deep Learning in Computer Vision_ A Survey.pdf",
+    "U-Net and Its Variants for Medical Image Segmentation_ A Review of Theory and Ap.pdf",
+    "Vision-Language-Action Models for Robotics_ A Review Towards Real-World Applicat.pdf"
+   ]
+  },
+  "IEEE TRANSACTIONS ON PATTERN ANALYSIS AND MACHINE INTELLIGENCE": {
+   "display_name": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+   "language": "en",
+   "count_files": 22,
+   "count_unique": 21,
+   "duplicate_files_removed": [
+    "A Survey on Vision Transformer_2.pdf"
+   ],
+   "columns": {
+    "value": "2-col",
+    "distribution": {
+     "2-col": 18,
+     "mixed/unknown": 3
+    },
+    "status": "实测"
+   },
+   "body_size_pt": {
+    "median": 9.46,
+    "min": 8.47,
+    "max": 9.96,
+    "values": {
+     "9.46": 19,
+     "8.47": 1,
+     "9.96": 1
+    },
+    "status": "实测"
+   },
+   "leading": {
+    "pt_median": 11.5,
+    "ratio_median": 1.22,
+    "status": "实测"
+   },
+   "first_line_indent": {
+    "pt_median": 12.0,
+    "em_median": 1.27,
+    "papers_selected": 21,
+    "papers_total": 21,
+    "selection_rule": "英: 最接近1em(0.6–1.5em)；中: 最接近2em(1.3–2.7em)；未击中为 null",
+    "status": "实测/启发式"
+   },
+   "page_margins_pt_median_all": {
+    "left_all": 26.2,
+    "right_all": 24.5,
+    "top_all": 30.9,
+    "bottom_all": 21.9,
+    "left_body": 26.2,
+    "right_body": 25.45
+   },
+   "page_size_pt": {
+    "w_median": 564.83,
+    "h_median": 771.08,
+    "status": "实测"
+   },
+   "figure_caption_position": {
+    "value": "below",
+    "evidence": "D_images_captions: papers_with_pairs=19, pairs_below=188, pairs_above=14",
+    "status": "实测"
+   },
+   "table_caption_position": {
+    "value": "above",
+    "status": "规范",
+    "evidence": "规范：GB/T 7713.2 §5.5.3 / CY/T 170 §7.2.1.1 表号表题在表格顶线上方居中；实测样本：王东清 p3 表1 y=351.7（表头/表体 y=364.0 在其下）、Unifying p5 TABLE I y=71.1（表头 y=80.1 在其下）；D_tablecap 启发式噪声大，不作判据"
+   },
+   "files": [
+    "A Survey on Vision Transformer.pdf",
+    "An efficient k-means clustering algorithm_ analysis and implementation.pdf",
+    "Contour Detection and Hierarchical Image Segmentation.pdf",
+    "Deep Learning for Image Super-Resolution_ A Survey.pdf",
+    "DeepLab_ Semantic Image Segmentation with Deep Convolutional Nets, Atrous Convol.pdf",
+    "Event-Based Vision_ A Survey.pdf",
+    "Faster R-CNN_ Towards Real-Time Object Detection with Region Proposal Networks.pdf",
+    "Fully Convolutional Networks for Semantic Segmentation.pdf",
+    "Image Segmentation Using Deep Learning_ A Survey.pdf",
+    "Image Super-Resolution Using Deep Convolutional Networks.pdf",
+    "Image Super-Resolution via Iterative Refinement.pdf",
+    "Mean shift_ a robust approach toward feature space analysis.pdf",
+    "Object Detection with Discriminatively Trained Part-Based Models.pdf",
+    "ProtTrans_ Toward Understanding the Language of Life Through Self-Supervised Lea.pdf",
+    "Region-Based Convolutional Networks for Accurate Object Detection and Segmentati.pdf",
+    "Representation Learning_ A Review and New Perspectives.pdf",
+    "SLIC Superpixels Compared to State-of-the-Art Superpixel Methods.pdf",
+    "SegNet_ A Deep Convolutional Encoder-Decoder Architecture for Image Segmentation.pdf",
+    "Spatial Pyramid Pooling in Deep Convolutional Networks for Visual Recognition.pdf",
+    "Stereo Processing by Semiglobal Matching and Mutual Information.pdf",
+    "Vision-Language Models for Vision Tasks_ A Survey.pdf"
+   ]
+  },
+  "IEEE TRANSACTIONS ON IMAGE PROCESSING": {
+   "display_name": "IEEE Transactions on Image Processing",
+   "language": "en",
+   "count_files": 8,
+   "count_unique": 8,
+   "duplicate_files_removed": [],
+   "columns": {
+    "value": "2-col",
+    "distribution": {
+     "2-col": 8
+    },
+    "status": "实测"
+   },
+   "body_size_pt": {
+    "median": 9.96,
+    "min": 9.96,
+    "max": 9.96,
+    "values": {
+     "9.96": 8
+    },
+    "status": "实测"
+   },
+   "leading": {
+    "pt_median": 12.0,
+    "ratio_median": 1.2,
+    "status": "实测"
+   },
+   "first_line_indent": {
+    "pt_median": 10.0,
+    "em_median": 1.0,
+    "papers_selected": 8,
+    "papers_total": 8,
+    "selection_rule": "英: 最接近1em(0.6–1.5em)；中: 最接近2em(1.3–2.7em)；未击中为 null",
+    "status": "实测/启发式"
+   },
+   "page_margins_pt_median_all": {
+    "left_all": 49.0,
+    "right_all": 48.85,
+    "top_all": 36.2,
+    "bottom_all": 21.9,
+    "left_body": 49.0,
+    "right_body": 53.725
+   },
+   "page_size_pt": {
+    "w_median": 612.0,
+    "h_median": 792.0,
+    "status": "实测"
+   },
+   "figure_caption_position": {
+    "value": "below",
+    "evidence": "D_images_captions: papers_with_pairs=8, pairs_below=94, pairs_above=6",
+    "status": "实测"
+   },
+   "table_caption_position": {
+    "value": "above",
+    "status": "规范",
+    "evidence": "规范：GB/T 7713.2 §5.5.3 / CY/T 170 §7.2.1.1 表号表题在表格顶线上方居中；实测样本：王东清 p3 表1 y=351.7（表头/表体 y=364.0 在其下）、Unifying p5 TABLE I y=71.1（表头 y=80.1 在其下）；D_tablecap 启发式噪声大，不作判据"
+   },
+   "files": [
+    "Active contours without edges.pdf",
+    "Beyond a Gaussian Denoiser_ Residual Learning of Deep CNN for Image Denoising.pdf",
+    "Color Balance and Fusion for Underwater Image Enhancement.pdf",
+    "Deep Convolutional Neural Network for Inverse Problems in Imaging.pdf",
+    "EnlightenGAN_ Deep Light Enhancement Without Paired Supervision.pdf",
+    "FFDNet_ Toward a Fast and Flexible Solution for CNN-Based Image Denoising.pdf",
+    "Image Super-Resolution Via Sparse Representation.pdf",
+    "Image quality assessment_ from error visibility to structural similarity.pdf"
+   ]
+  },
+  "IEEE TRANSACTIONS ON MEDICAL IMAGING": {
+   "display_name": "IEEE Transactions on Medical Imaging",
+   "language": "en",
+   "count_files": 7,
+   "count_unique": 7,
+   "duplicate_files_removed": [],
+   "columns": {
+    "value": "2-col",
+    "distribution": {
+     "2-col": 6,
+     "mixed/unknown": 1
+    },
+    "status": "实测"
+   },
+   "body_size_pt": {
+    "median": 9.96,
+    "min": 9.9,
+    "max": 9.96,
+    "values": {
+     "9.96": 4,
+     "9.9": 3
+    },
+    "status": "实测"
+   },
+   "leading": {
+    "pt_median": 12.0,
+    "ratio_median": 1.2,
+    "status": "实测"
+   },
+   "first_line_indent": {
+    "pt_median": 10.0,
+    "em_median": 1.0,
+    "papers_selected": 7,
+    "papers_total": 7,
+    "selection_rule": "英: 最接近1em(0.6–1.5em)；中: 最接近2em(1.3–2.7em)；未击中为 null",
+    "status": "实测/启发式"
+   },
+   "page_margins_pt_median_all": {
+    "left_all": 49.0,
+    "right_all": 48.8,
+    "top_all": 26.6,
+    "bottom_all": 32.7,
+    "left_body": 49.0,
+    "right_body": 48.8
+   },
+   "page_size_pt": {
+    "w_median": 612.0,
+    "h_median": 792.0,
+    "status": "实测"
+   },
+   "figure_caption_position": {
+    "value": "below",
+    "evidence": "D_images_captions: papers_with_pairs=7, pairs_below=67, pairs_above=1",
+    "status": "实测"
+   },
+   "table_caption_position": {
+    "value": "above",
+    "status": "规范",
+    "evidence": "规范：GB/T 7713.2 §5.5.3 / CY/T 170 §7.2.1.1 表号表题在表格顶线上方居中；实测样本：王东清 p3 表1 y=351.7（表头/表体 y=364.0 在其下）、Unifying p5 TABLE I y=71.1（表头 y=80.1 在其下）；D_tablecap 启发式噪声大，不作判据"
+   },
+   "files": [
+    "Anatomically Constrained Neural Networks (ACNNs)_ Application to Cardiac Image E.pdf",
+    "Brain Tumor Segmentation Using Convolutional Neural Networks in MRI Images.pdf",
+    "Deep Convolutional Neural Networks for Computer-Aided Detection_ CNN Architectur.pdf",
+    "Deep Learning for Classification and Localization of COVID-19 Markers in Point-o.pdf",
+    "Interactive Medical Image Segmentation Using Deep Learning With Image-Specific F.pdf",
+    "The Multimodal Brain Tumor Image Segmentation Benchmark (BRATS).pdf",
+    "UNETR++_ Delving Into Efficient and Accurate 3D Medical Image Segmentation.pdf"
+   ]
+  },
+  "PROCEEDINGS OF THE IEEE": {
+   "display_name": "Proceedings of the IEEE",
+   "language": "en",
+   "count_files": 5,
+   "count_unique": 5,
+   "duplicate_files_removed": [],
+   "columns": {
+    "value": "2-col",
+    "distribution": {
+     "2-col": 5
+    },
+    "status": "实测"
+   },
+   "body_size_pt": {
+    "median": 9.17,
+    "min": 9.17,
+    "max": 9.96,
+    "values": {
+     "9.17": 3,
+     "9.96": 2
+    },
+    "status": "实测"
+   },
+   "leading": {
+    "pt_median": 12.0,
+    "ratio_median": 1.31,
+    "status": "实测"
+   },
+   "first_line_indent": {
+    "pt_median": 9.9,
+    "em_median": 1.08,
+    "papers_selected": 5,
+    "papers_total": 5,
+    "selection_rule": "英: 最接近1em(0.6–1.5em)；中: 最接近2em(1.3–2.7em)；未击中为 null",
+    "status": "实测/启发式"
+   },
+   "page_margins_pt_median_all": {
+    "left_all": 47.8,
+    "right_all": 48.1,
+    "top_all": 33.5,
+    "bottom_all": 21.9,
+    "left_body": 49.0,
+    "right_body": 50.1
+   },
+   "page_size_pt": {
+    "w_median": 576.0,
+    "h_median": 782.64,
+    "status": "实测"
+   },
+   "figure_caption_position": {
+    "value": "below",
+    "evidence": "D_images_captions: papers_with_pairs=4, pairs_below=32, pairs_above=1",
+    "status": "实测"
+   },
+   "table_caption_position": {
+    "value": "above",
+    "status": "规范",
+    "evidence": "规范：GB/T 7713.2 §5.5.3 / CY/T 170 §7.2.1.1 表号表题在表格顶线上方居中；实测样本：王东清 p3 表1 y=351.7（表头/表体 y=364.0 在其下）、Unifying p5 TABLE I y=71.1（表头 y=80.1 在其下）；D_tablecap 启发式噪声大，不作判据"
+   },
+   "files": [
+    "6G Wireless Systems_ Vision, Requirements, Challenges, Insights, and Opportuniti.pdf",
+    "A Unifying Review of Deep and Shallow Anomaly Detection.pdf",
+    "Gradient-based learning applied to document recognition.pdf",
+    "Object Detection in 20 Years_ A Survey.pdf",
+    "Taking the Human Out of the Loop_ A Review of Bayesian Optimization.pdf"
+   ]
+  },
+  "IEEE TRANSACTIONS ON NEURAL NETWORKS AND LEARNING SYSTEMS": {
+   "display_name": "IEEE Transactions on Neural Networks and Learning Systems",
+   "language": "en",
+   "count_files": 5,
+   "count_unique": 5,
+   "duplicate_files_removed": [],
+   "columns": {
+    "value": "2-col",
+    "distribution": {
+     "2-col": 5
+    },
+    "status": "实测"
+   },
+   "body_size_pt": {
+    "median": 9.96,
+    "min": 9.96,
+    "max": 9.96,
+    "values": {
+     "9.96": 5
+    },
+    "status": "实测"
+   },
+   "leading": {
+    "pt_median": 12.0,
+    "ratio_median": 1.2,
+    "status": "实测"
+   },
+   "first_line_indent": {
+    "pt_median": 10.0,
+    "em_median": 1.0,
+    "papers_selected": 5,
+    "papers_total": 5,
+    "selection_rule": "英: 最接近1em(0.6–1.5em)；中: 最接近2em(1.3–2.7em)；未击中为 null",
+    "status": "实测/启发式"
+   },
+   "page_margins_pt_median_all": {
+    "left_all": 49.0,
+    "right_all": 48.9,
+    "top_all": 36.2,
+    "bottom_all": 21.9,
+    "left_body": 49.0,
+    "right_body": 50.25
+   },
+   "page_size_pt": {
+    "w_median": 612.0,
+    "h_median": 792.0,
+    "status": "实测"
+   },
+   "figure_caption_position": {
+    "value": "below",
+    "evidence": "D_images_captions: papers_with_pairs=5, pairs_below=41, pairs_above=2",
+    "status": "实测"
+   },
+   "table_caption_position": {
+    "value": "above",
+    "status": "规范",
+    "evidence": "规范：GB/T 7713.2 §5.5.3 / CY/T 170 §7.2.1.1 表号表题在表格顶线上方居中；实测样本：王东清 p3 表1 y=351.7（表头/表体 y=364.0 在其下）、Unifying p5 TABLE I y=71.1（表头 y=80.1 在其下）；D_tablecap 启发式噪声大，不作判据"
+   },
+   "files": [
+    "A Comprehensive Survey on Graph Neural Networks.pdf",
+    "A Survey of Convolutional Neural Networks_ Analysis, Applications, and Prospects.pdf",
+    "A Survey on Explainable Artificial Intelligence (XAI)_ Toward Medical XAI.pdf",
+    "LSTM_ A Search Space Odyssey.pdf",
+    "Object Detection With Deep Learning_ A Review.pdf"
+   ]
+  },
+  "IEEE COMMUNICATIONS SURVEYS & TUTORIALS": {
+   "display_name": "IEEE Communications Surveys & Tutorials",
+   "language": "en",
+   "count_files": 4,
+   "count_unique": 4,
+   "duplicate_files_removed": [],
+   "columns": {
+    "value": "2-col",
+    "distribution": {
+     "2-col": 4
+    },
+    "status": "实测"
+   },
+   "body_size_pt": {
+    "median": 9.96,
+    "min": 9.96,
+    "max": 9.96,
+    "values": {
+     "9.96": 4
+    },
+    "status": "实测"
+   },
+   "leading": {
+    "pt_median": 12.0,
+    "ratio_median": 1.2,
+    "status": "实测"
+   },
+   "first_line_indent": {
+    "pt_median": 9.95,
+    "em_median": 0.995,
+    "papers_selected": 4,
+    "papers_total": 4,
+    "selection_rule": "英: 最接近1em(0.6–1.5em)；中: 最接近2em(1.3–2.7em)；未击中为 null",
+    "status": "实测/启发式"
+   },
+   "page_margins_pt_median_all": {
+    "left_all": 45.45,
+    "right_all": 44.9,
+    "top_all": 38.95,
+    "bottom_all": 21.9,
+    "left_body": 45.6,
+    "right_body": 46.45
+   },
+   "page_size_pt": {
+    "w_median": 603.0,
+    "h_median": 792.0,
+    "status": "实测"
+   },
+   "figure_caption_position": {
+    "value": "below",
+    "evidence": "D_images_captions: papers_with_pairs=4, pairs_below=45, pairs_above=6",
+    "status": "实测"
+   },
+   "table_caption_position": {
+    "value": "above",
+    "status": "规范",
+    "evidence": "规范：GB/T 7713.2 §5.5.3 / CY/T 170 §7.2.1.1 表号表题在表格顶线上方居中；实测样本：王东清 p3 表1 y=351.7（表头/表体 y=364.0 在其下）、Unifying p5 TABLE I y=71.1（表头 y=80.1 在其下）；D_tablecap 启发式噪声大，不作判据"
+   },
+   "files": [
+    "A Survey on Mobile Edge Computing_ The Communication Perspective.pdf",
+    "Internet of Things_ A Survey on Enabling Technologies, Protocols, and Applicatio.pdf",
+    "Less Data, More Knowledge_ Building Next-Generation Semantic Communication Netwo.pdf",
+    "Next Generation 5G Wireless Networks_ A Comprehensive Survey.pdf"
+   ]
+  },
+  "IEEE TRANSACTIONS ON KNOWLEDGE AND DATA ENGINEERING": {
+   "display_name": "IEEE Transactions on Knowledge and Data Engineering",
+   "language": "en",
+   "count_files": 3,
+   "count_unique": 2,
+   "duplicate_files_removed": [
+    "Unifying_Large_Language_Models_and_Knowledge_Graphs_A_Roadmap.pdf"
+   ],
+   "columns": {
+    "value": "2-col",
+    "distribution": {
+     "2-col": 2
+    },
+    "status": "实测"
+   },
+   "body_size_pt": {
+    "median": 9.71,
+    "min": 9.46,
+    "max": 9.96,
+    "values": {
+     "9.46": 1,
+     "9.96": 1
+    },
+    "status": "实测"
+   },
+   "leading": {
+    "pt_median": 11.75,
+    "ratio_median": 1.21,
+    "status": "实测"
+   },
+   "first_line_indent": {
+    "pt_median": 9.85,
+    "em_median": 1.015,
+    "papers_selected": 2,
+    "papers_total": 2,
+    "selection_rule": "英: 最接近1em(0.6–1.5em)；中: 最接近2em(1.3–2.7em)；未击中为 null",
+    "status": "实测/启发式"
+   },
+   "page_margins_pt_median_all": {
+    "left_all": 34.15,
+    "right_all": 20.05,
+    "top_all": 34.85,
+    "bottom_all": 21.9,
+    "left_body": 33.1,
+    "right_body": 26.075
+   },
+   "page_size_pt": {
+    "w_median": 579.415,
+    "h_median": 781.54,
+    "status": "实测"
+   },
+   "figure_caption_position": {
+    "value": "below",
+    "evidence": "D_images_captions: papers_with_pairs=2, pairs_below=8, pairs_above=0",
+    "status": "实测"
+   },
+   "table_caption_position": {
+    "value": "above",
+    "status": "规范",
+    "evidence": "规范：GB/T 7713.2 §5.5.3 / CY/T 170 §7.2.1.1 表号表题在表格顶线上方居中；实测样本：王东清 p3 表1 y=351.7（表头/表体 y=364.0 在其下）、Unifying p5 TABLE I y=71.1（表头 y=80.1 在其下）；D_tablecap 启发式噪声大，不作判据"
+   },
+   "files": [
+    "A Survey on Multi-Task Learning.pdf",
+    "Unifying Large Language Models and Knowledge Graphs_ A Roadmap.pdf"
+   ]
+  },
+  "IEEE JOURNAL OF BIOMEDICAL AND HEALTH INFORMATICS": {
+   "display_name": "IEEE Journal of Biomedical and Health Informatics",
+   "language": "en",
+   "count_files": 3,
+   "count_unique": 3,
+   "duplicate_files_removed": [],
+   "columns": {
+    "value": "2-col",
+    "distribution": {
+     "2-col": 3
+    },
+    "status": "实测"
+   },
+   "body_size_pt": {
+    "median": 9.96,
+    "min": 9.96,
+    "max": 9.96,
+    "values": {
+     "9.96": 3
+    },
+    "status": "实测"
+   },
+   "leading": {
+    "pt_median": 12.0,
+    "ratio_median": 1.2,
+    "status": "实测"
+   },
+   "first_line_indent": {
+    "pt_median": 10.0,
+    "em_median": 1.0,
+    "papers_selected": 3,
+    "papers_total": 3,
+    "selection_rule": "英: 最接近1em(0.6–1.5em)；中: 最接近2em(1.3–2.7em)；未击中为 null",
+    "status": "实测/启发式"
+   },
+   "page_margins_pt_median_all": {
+    "left_all": 37.9,
+    "right_all": 42.0,
+    "top_all": 38.9,
+    "bottom_all": 49.6,
+    "left_body": 37.9,
+    "right_body": 42.0
+   },
+   "page_size_pt": {
+    "w_median": 594.0,
+    "h_median": 792.0,
+    "status": "实测"
+   },
+   "figure_caption_position": {
+    "value": "below",
+    "evidence": "D_images_captions: papers_with_pairs=3, pairs_below=9, pairs_above=0",
+    "status": "实测"
+   },
+   "table_caption_position": {
+    "value": "above",
+    "status": "规范",
+    "evidence": "规范：GB/T 7713.2 §5.5.3 / CY/T 170 §7.2.1.1 表号表题在表格顶线上方居中；实测样本：王东清 p3 表1 y=351.7（表头/表体 y=364.0 在其下）、Unifying p5 TABLE I y=71.1（表头 y=80.1 在其下）；D_tablecap 启发式噪声大，不作判据"
+   },
+   "files": [
+    "AI in Medical Imaging Informatics_ Current Challenges and Future Directions.pdf",
+    "Deep Learning for Health Informatics.pdf",
+    "Large AI Models in Health Informatics_ Applications, Challenges, and the Future.pdf"
+   ]
+  }
+ }
+}

@@ -1,0 +1,927 @@
+{
+  "meta": {
+    "name": "format_presets",
+    "version": "1.0",
+    "generated_at": "2026-12-14 19:40 (Asia/Shanghai)",
+    "author": "子智能体 D（论文文字排布与期刊格式学习员）",
+    "usage_rule": "先问目标期刊 VENUE/模板；未给出时按语言选预设并在交付物开头声明「已用预设 X，投稿前须按目标期刊模板替换」。默认中文不写单栏；zh-journal 默认双栏并声明实测依据。",
+    "status_levels": {
+      "实测": "来自本组 PDF/Word 语料测量（D_measure_all.json / D_journal_profiles.json / D_images_captions.json 等）或样本实例。",
+      "规范": "来自标准/官方模板文档或 G 抓取的原文（GB/T 7713.2—2022、GB/T 6447—2025、CY/T 170/171/173—2019、IEEE Editorial Style Manual、IEEEtran.cls 等）。",
+      "未验证": "未实测、未取到官方原件、或需在目标环境/目标期刊模板确认（不能当已确定规则用）。"
+    },
+    "source_snapshot": {
+      "D_measure_all.json": {
+        "entries": 144,
+        "all_ok": true,
+        "mtime": "2026-12-14 19:33:18"
+      },
+      "D_journal_profiles.json": "同包 ../specs/journal_profiles.json（按期刊 ≥3 篇画像；源证据在本机 _work/learn）",
+      "note": "语料扫描期间仍在增长（19:37 已达 157 PDF）；本预设所有全量统计以 144-PDF 快照为准。",
+      "external_sources": [
+        "G_feedback_D.md（G 对 10 条疑惑的规范原文回传，2026-12-14）",
+        "G_research.md（GB/T 7713.2—2022、GB/T 6447、CY/T 170/171/173、IEEE Editorial Style Manual 等）",
+        "G_src/（规范原件 PDF/文本）"
+      ]
+    },
+    "disclaimers": [
+      "每套预设是「可执行起点」，不是任何特定期刊的投稿保证；目标期刊《作者指南》/官方模板是最高准则。",
+      "中文期刊实测差异大（正文 7.28–10.5pt、行距比 1.40–1.84/另 2.10、首行缩进 18–21pt、题名左/居中都有）；zh-journal 用众数/典型值。",
+      "PDF 嵌入字体多为子集名（FormataOTF-*、TimesLTStd-*、SimSun/SimHei、FZ*/华光*_CNKI）；字体不可复现时按类别替代（宋体/黑体/楷体/仿宋；Times New Roman/Arial/Symbol）并声明，保留字号/行距/缩进参数不擅改字号。",
+      "行距在 PDF 中是基线距，不等于 Word「1.5 倍行距」；Word 需按目标字体实测校准（G_feedback_D §3）。",
+      "Word 版语料只作文字结构语料；PDF 是版面真值（lead 裁定 + G 独立核实）。"
+    ],
+    "parameter_leaf_count": {
+      "value": 130,
+      "rule": "递归统计 presets 下所有同时含 value 与 status 的参数对象（不含 meta 与各 preset 顶层说明键）",
+      "status_breakdown": {
+        "实测": 60,
+        "规范": 59,
+        "未验证": 11
+      },
+      "note": "此前 G 数到 129 是因为 ieee-access.authors.affiliation 节点缺 value 键；现已移至 ieee-access.parameters.affiliation.size_pt（带 value+status），计数统一为 130"
+    },
+    "snapshot_consistency": "统一第二轮主快照 = D_measure_all.json 144 个 PDF，2026-12-14 19:33:18（D_format §11；§1–§10 保留第一轮 118-PDF/49-DOCX 口径并已标注）。本预设、D_journal_profiles.json、templates/paper-ieee.tex、paper-zh.md、D_format §11 均使用同一 144 快照时间。"
+  },
+  "presets": {
+    "zh-journal": {
+      "label": "中文科技期刊通用（zh-journal）",
+      "description": "默认 2 栏中文期刊通用预设；依据 144-PDF 快照中 28 个中文名 PDF：24 篇双栏、2 篇单栏（软件学报_刘泽垣、企业数字化转型_金星晔）、2 篇 mixed（黄昌勤、邹慧琪），以及 GB/T 7713.2—2022 附录 B（资料性）与实测中位值。",
+      "parameters": {
+        "columns": {
+          "body": {
+            "value": 2,
+            "status": "实测",
+            "evidence": "中文名 28 篇中 24 篇双栏；单栏仅 2 篇（软件学报、经济类刊物）；另 2 篇 mixed/unknown。G_feedback_D §1：中文科技期刊双栏常见，分栏是期刊/模板参数"
+          },
+          "front_matter": {
+            "value": 1,
+            "status": "实测",
+            "evidence": "题名/作者/摘要/关键词区通栏：王东清摘要行 x0=52.3→542.9 通栏（正文双栏 x0=52.3/309.7）；刘建帮摘要通栏 76.4→518.8"
+          },
+          "column_gap_pt": {
+            "value": 22.0,
+            "status": "实测",
+            "evidence": "实测双栏样本：控制与决策≈21.0pt、计算机系统应用≈24.1pt；取 22pt（Word w:space=440 twips）"
+          }
+        },
+        "page": {
+          "size": {
+            "value": {
+              "name": "A4",
+              "width_mm": 210.0,
+              "height_mm": 297.0,
+              "width_pt": 595.28,
+              "height_pt": 841.89
+            },
+            "status": "实测",
+            "evidence": "144-PDF 快照中文名 28 篇中 595×842pt 11 篇（最多），另 595×808×5、612×825×3 等"
+          },
+          "margins": {
+            "value": {
+              "left_pt": 56.7,
+              "right_pt": 56.7,
+              "top_pt": 64.5,
+              "bottom_pt": 56.7,
+              "left_cm": 2.0,
+              "right_cm": 2.0,
+              "top_cm": 2.27,
+              "bottom_cm": 2.0,
+              "note": "Word 版心边距建议值（与 templates/paper-zh.md 一致：左右 2.0cm=56.7pt、上 2.27cm≈64.5pt、下 2.0cm≈56.7pt）。语料含页眉页脚口径的 bottom 中位约 53.1pt（不同口径，不与此值混用）。"
+            },
+            "status": "实测",
+            "evidence": "左右 56.7pt 对应 2.0cm：控制与决策 56.7/56.7、计算机系统应用 52.3/52.3；top 64.5pt、bottom 53.1pt 为 D_measure_all 含页眉页脚 all 口径的语料典型值；Word 版心边距按 2.0/2.27/2.0cm 预设。"
+          }
+        },
+        "body": {
+          "font_cjk": {
+            "value": "SimSun（宋体）",
+            "status": "规范",
+            "evidence": "GB/T 7713.2—2022 附录B（资料性）：正文 5号宋体；实测中文各刊正文多为宋体（SimSun/FZSS/华光书宋等）",
+            "normativity": "GB/T 7713.2—2022 附录B（资料性，参考非强制）：正文5号宋体"
+          },
+          "font_latin": {
+            "value": "Times New Roman",
+            "status": "规范",
+            "evidence": "实测中文 PDF 中西文多为 TimesNewRomanPS/TimesLTStd 系列（王东清 BQYWWQ+TimesNewRomanPSMT 等）",
+            "normativity": "附录B 未直接规定；按实测西文多为 Times 类"
+          },
+          "size_pt": {
+            "value": 10.5,
+            "status": "规范",
+            "evidence": "GB/T 7713.2 附录B：正文 5号宋体=10.5pt（资料性参考）；实测中文正文 7.28–10.5pt（10.29×5、10.5×3、10.46×2、10.3×2 等）",
+            "normativity": "GB/T 7713.2—2022 附录B（资料性，参考非强制）：正文5号宋体=10.5pt",
+            "measured_hint": "144-PDF 中文样本正文众数 10.29pt（5篇）/10.5pt（3篇），范围 7.28–10.5pt"
+          },
+          "line_spacing": {
+            "value": {
+              "mode": "exact_pt",
+              "pt": 15.9,
+              "ratio_to_10.5pt": 1.51
+            },
+            "status": "实测",
+            "evidence": "144-PDF 中文样本行距/字号 1.40–1.84（另 2.10×1）；韩冰青 15.9pt/10.5pt=1.51、张钦彤 14.9/9.8=1.52、王东清 16.0/10.0=1.60。GB/T 未规定行距（G_feedback_D §3）"
+          },
+          "first_line_indent": {
+            "value": {
+              "pt": 21.0,
+              "em": 2.0
+            },
+            "status": "实测",
+            "evidence": "中文样本首行缩进候选常见 21.0pt×8、18.0pt×4、20.9×2、20.0×2；2 字符×10.5pt=21pt（如计算机教育 21.3、控制与决策 20.6）"
+          },
+          "align": {
+            "value": "justify（两端对齐）",
+            "status": "未验证",
+            "evidence": "中文 PDF 右缘对齐启发式受标点挤压/字体影响（英文样本呈双峰），本组未可靠逐篇确认；按中文期刊常规经验设两端对齐"
+          }
+        },
+        "title": {
+          "font_cjk": {
+            "value": "SimHei（黑体）",
+            "status": "规范",
+            "evidence": "GB/T 7713.2 附录B：中文题名小2号黑体（资料性）；实测王东清 20pt SimHei、刘建帮 17.8pt SimHei、韩冰青 22pt FZHTJW",
+            "normativity": "GB/T 7713.2—2022 附录B（资料性）：中文题名小2号黑体"
+          },
+          "size_pt": {
+            "value": 18.0,
+            "status": "规范",
+            "evidence": "GB/T 7713.2 附录B 小2号=18pt；实测中文题名 14–22pt",
+            "normativity": "GB/T 7713.2—2022 附录B（资料性）：小2号=18pt",
+            "measured_hint": "实测中文题名 14–22pt（版式不同）"
+          },
+          "align": {
+            "value": "center",
+            "status": "实测",
+            "evidence": "预设默认居中；实测两种都有：居中（控制与决策/计算机教育/自动化学报/控制工程），左对齐（计算机系统应用/计算机工程与应用/数据分析与知识发现/软件学报）"
+          }
+        },
+        "authors": {
+          "font_cjk": {
+            "value": "KaiTi（楷体）",
+            "status": "规范",
+            "evidence": "GB/T 7713.2 附录B：作者姓名小4号楷体（资料性）；实测多刊 KaiTi/华光楷体/FZFS",
+            "normativity": "GB/T 7713.2—2022 附录B（资料性）：作者小4号楷体"
+          },
+          "size_pt": {
+            "value": 12.0,
+            "status": "规范",
+            "evidence": "GB/T 7713.2 附录B 小4号=12pt；实测 10.3–12.2pt",
+            "normativity": "GB/T 7713.2—2022 附录B（资料性）：小4号=12pt",
+            "measured_hint": "实测作者 10.3–12.2pt"
+          }
+        },
+        "affiliation": {
+          "font_cjk": {
+            "value": "SimSun（宋体）",
+            "status": "规范",
+            "evidence": "GB/T 7713.2 附录B：单位及通信方式小5号宋体；实测 9pt 常见",
+            "normativity": "GB/T 7713.2—2022 附录B（资料性）：单位小5号宋体"
+          },
+          "size_pt": {
+            "value": 9.0,
+            "status": "规范",
+            "evidence": "GB/T 7713.2 附录B 小5号=9pt；实测 7.72–10.78pt",
+            "normativity": "GB/T 7713.2—2022 附录B（资料性）：小5号=9pt",
+            "measured_hint": "实测 7.72–10.78pt"
+          }
+        },
+        "abstract": {
+          "size_pt": {
+            "value": 9.0,
+            "status": "规范",
+            "evidence": "GB/T 7713.2 附录B：中文摘要「引题小5号黑体、内容小5号仿宋」=9pt（资料性）；实测摘要 8.7–10.5pt",
+            "normativity": "GB/T 7713.2—2022 附录B（资料性）：摘要引题小5黑体+内容小5仿宋=9pt",
+            "measured_hint": "实测摘要 8.7–10.5pt"
+          },
+          "label_format": {
+            "value": "摘　要：",
+            "status": "实测",
+            "evidence": "王东清「摘　要:」10.0pt（「摘」「要」间全角空）；李会军「摘要：」8.72pt；韩冰青「摘　要：」10.5pt；赵朝阳「摘要:」10.29pt"
+          },
+          "length_chars": {
+            "value": {
+              "report": 400,
+              "report_indicator": 300,
+              "indicator": 150,
+              "unit": "字左右"
+            },
+            "status": "规范",
+            "evidence": "GB/T 7713.2—2022 §4.2.3：报道性摘要约400字、报道/指示性约300字、指示性约150字；报道性摘要可采用结构式"
+          },
+          "structure": {
+            "value": "可结构式（报道性）；是否强制按目标刊",
+            "status": "规范",
+            "evidence": "GB/T 7713.2 §4.2.3「报道性摘要可采用结构式」；赵朝阳实测结构式【目的】【方法】【结论】；王文晟摘要目的/方法/结果结构"
+          },
+          "person": {
+            "value": "第一/第三人称均可（一次文献作者自撰摘要）",
+            "status": "规范",
+            "evidence": "GB/T 6447—2025《文献摘要编写规则》（2026-02-01 实施，替代 1986 版；G 第二轮审计）：一次文献作者自撰摘要第一/第三人称均可（我们/笔者/本文允许），第三方二次文献摘要才须第三人称"
+          }
+        },
+        "keywords": {
+          "count": {
+            "value": "3–8",
+            "status": "规范",
+            "evidence": "GB/T 7713.2 §4.2.4；CY/T 173—2019 §4.3；实测 王东清4个、刘建帮6个、张钦彤4个、赵朝阳4个、王文晟5个"
+          },
+          "separator": {
+            "value": "；",
+            "status": "规范",
+            "evidence": "CY/T 173—2019 §8.2.3 关键词之间宜用分号隔开、最后不加标点；实测多数中文刊分号（王东清/刘建帮/张钦彤/刘泽垣），例外：王文晟逗号、赵朝阳空格"
+          },
+          "size_pt": {
+            "value": 9.0,
+            "status": "规范",
+            "evidence": "GB/T 附录B 关键词内容小5号（9pt）；实测 9.0–10.5pt",
+            "normativity": "GB/T 7713.2—2022 附录B（资料性）：关键词内容小5号=9pt",
+            "measured_hint": "实测 9.0–10.5pt"
+          }
+        },
+        "headings": {
+          "numbering": {
+            "value": "阿拉伯数字分级，下圆点相隔，末位不加点（1 / 1.1 / 1.1.1）；引言可不编号或 0",
+            "status": "规范",
+            "evidence": "GB/T 7713.2 §5.2.2（章节编号）；实测王东清 1/1.1、刘建帮 0 引言/1/1.1/4.1.1、张钦彤 1/1.1"
+          },
+          "level1": {
+            "value": {
+              "font_cjk": "SimHei（黑体）",
+              "size_pt": 12.0
+            },
+            "status": "规范",
+            "evidence": "GB/T 附录B：章编号和标题小4号黑体=12pt（资料性）；实测 11–12.7pt",
+            "normativity": "GB/T 7713.2—2022 附录B（资料性）：章编号和标题小4号黑体=12pt",
+            "measured_hint": "实测 11–12.7pt"
+          },
+          "level2": {
+            "value": {
+              "font_cjk": "SimHei（黑体）",
+              "size_pt": 10.5
+            },
+            "status": "规范",
+            "evidence": "GB/T 附录B：节编号和标题5号黑体=10.5pt；实测 10–11pt",
+            "normativity": "GB/T 7713.2—2022 附录B（资料性）：节编号和标题5号黑体=10.5pt",
+            "measured_hint": "实测 10–11pt"
+          },
+          "level3": {
+            "value": {
+              "font_cjk": "SimHei（黑体）",
+              "size_pt": 10.5
+            },
+            "status": "规范",
+            "evidence": "GB/T 附录B（5号黑体）；实测控制与决策有 4.1.1 三级标题（10.3pt）",
+            "normativity": "GB/T 7713.2—2022 附录B（资料性）：5号黑体",
+            "measured_hint": "实测控制与决策三级 10.3pt"
+          },
+          "number_title_space": {
+            "value": "按目标刊；预设默认编号后空一格",
+            "status": "未验证",
+            "evidence": "实测两种都有：王东清/张钦彤/李会军/赵俊华无空格（1.1基本概念介绍/1引言）；刘建帮/韩冰青有空格（1 背景/3.1以…）"
+          }
+        },
+        "captions": {
+          "figure": {
+            "position": {
+              "value": "below（图下方）",
+              "status": "规范",
+              "evidence": "GB/T 7713.2 §5.4.3 图题置于图下方并居中；CY/T 171—2019 §7.2.1.1 图号图题置于图正下方；实测 D_images_captions 1014 对图题-位图中 939 对题注在图像下方（92.6%）"
+            },
+            "format": {
+              "value": "图1 标题（编号在图题前，空 1 个汉字，居中）",
+              "status": "规范",
+              "evidence": "GB/T §5.4.3；CY/T 171 §7.2.1.2；实测王东清「图1 提示词工程…」9.0pt 居中、韩冰青「图 1 MVVM 架构示意图」9.0pt"
+            },
+            "size_pt": {
+              "value": 9.0,
+              "status": "实测",
+              "evidence": "王东清 9.0pt、韩冰青 9.0pt、张钦彤 8.82pt；GB/T 附录B 图编号标题小5号黑体（9pt，资料性）"
+            }
+          },
+          "table": {
+            "position": {
+              "value": "above（表顶线上方）",
+              "status": "规范",
+              "evidence": "GB/T 7713.2 §5.5.3 表号表题置于表格顶线上方、宜居中排；CY/T 170—2019 §7.2.1.1 同；实测王东清 p3 表1 y=351.7、表头/表体 y=364.0 在其下"
+            },
+            "format": {
+              "value": "表1 标题（编号在表题前，空 1 个汉字，居中）",
+              "status": "规范",
+              "evidence": "GB/T §5.5.3；CY/T 170 §7.2.1.2；实测王东清「表1    提示词工程技术的描述…」9.0pt、刘建帮「表1关系模型与控制模型计算复杂度对比」9.2pt"
+            },
+            "size_pt": {
+              "value": 9.0,
+              "status": "规范",
+              "evidence": "GB/T 附录B 表编号和标题小5号黑体=9pt（资料性）；实测 9.0–9.2pt，表体 8–9pt"
+            }
+          },
+          "three_line_table": {
+            "value": true,
+            "status": "规范",
+            "evidence": "CY/T 170—2019 §5.2 三线表=只保留顶线、横表头线和底线的省线表；§7.3.1 表框线用粗线、其他用细线（标准未给数值）"
+          },
+          "three_line_border_pt": {
+            "value": {
+              "top": 1.5,
+              "header": 0.5,
+              "bottom": 1.5
+            },
+            "status": "未验证",
+            "evidence": "1.5/0.5pt 是常见高校/期刊规范（G_feedback_D §5），非国标且本组未测 PDF 线宽；用前按目标刊确认"
+          }
+        },
+        "numbering": {
+          "figure": {
+            "value": "阿拉伯数字全文依序连续（图1、图2…）",
+            "status": "规范",
+            "evidence": "GB/T 7713.2 §5.2.4 插图、表格、数学式一律用阿拉伯数字分别依序连续编号（图编号方法 §5.4.2）；CY/T 171 §5.2.2.3 期刊宜全文依序"
+          },
+          "table": {
+            "value": "阿拉伯数字全文依序连续（表1、表2…）",
+            "status": "规范",
+            "evidence": "GB/T 7713.2 §5.2.4 / §5.5.2；实测王东清 表1、刘建帮 表1、张钦彤 表1"
+          },
+          "equation": {
+            "value": "阿拉伯数字全文连续，全角/半角括号按刊（预设 （1））",
+            "status": "规范",
+            "evidence": "GB/T 7713.2 §5.2.4；实测张钦彤 p4/p7/p8 「（1）」「（2）」「（5）」「（8）」全角括号，行右端 x1≈547.6 与右缘对齐"
+          },
+          "heading": {
+            "value": "1 / 1.1 / 1.1.1（末位无点）；引言可用 0",
+            "status": "规范",
+            "evidence": "GB/T 7713.2 §5.2.2（章节编号）；实测控制与决策 0 引言、4.1.1；刘泽垣 1、1.1"
+          }
+        },
+        "equations": {
+          "number_position": {
+            "value": "右对齐到栏/版心右缘",
+            "status": "实测",
+            "evidence": "张钦彤 p4/p7/p8 公式行 x1≈547.6 与右缘 544–547 一致；A Review（IEEE）p15 x1=538.3 与栏右缘 538.3 一致"
+          },
+          "body_centering": {
+            "value": "居中（按版心）",
+            "status": "未验证",
+            "evidence": "本组只测了编号行右缘，未逐一测公式体居中/垂直间距；Word 需用制表位法实操验证"
+          }
+        },
+        "references": {
+          "style": {
+            "value": "GB/T 7714-2015 顺序编码制",
+            "status": "规范",
+            "evidence": "G_feedback_D §5；GB/T 7714-2015（官方全文为扫描版，G 二次来源：BNU/JSCB/SSTX）；>3 责任者前3+等/et al.（8.1.2，二次来源）"
+          },
+          "entry_size_pt": {
+            "value": 9.0,
+            "status": "实测",
+            "evidence": "王东清 p8 参考文献条目 9.0pt TimesNewRomanPSMT（正文 10.0pt）"
+          },
+          "entry_hanging_indent": {
+            "value": true,
+            "status": "未验证",
+            "evidence": "按 GB/T 7714 期刊通行悬挂缩进；本组未逐刊测悬挂缩进值"
+          }
+        },
+        "figure_assets": {
+          "min_font_pt": {
+            "value": 7.5,
+            "status": "未验证",
+            "evidence": "未从语料实测；G_focus：中文期刊常见图内字≥6号（约7.5pt，个别约8磅），GB/T 7713.2/CY/T 171 未给数值"
+          },
+          "dpi": {
+            "value": 300,
+            "status": "未验证",
+            "evidence": "未从语料实测；常见中文期刊要求≥300dpi（按目标刊）"
+          }
+        }
+      }
+    },
+    "ieee-tran": {
+      "label": "IEEE Transactions（ieee-tran，IEEEtran 风格）",
+      "description": "IEEE Transactions 通用预设，依据 IEEEtran.cls v1.8b 官方参数（G_feedback_D §4）+ 144-PDF 英文样本实测（116 篇英文名中 112 篇双栏；正文主字号 9.96×88、9.46×21；行距比 1.20×79、1.22×16…）。注意：本机 TeX Live 2026 未安装 IEEEtran.cls（kpsewhich 无结果），templates/paper-ieee.tex 用 article 复现实测参数；正式投稿改官方模板。",
+      "parameters": {
+        "columns": {
+          "body": {
+            "value": 2,
+            "status": "规范",
+            "evidence": "IEEEtran.cls 默认选项 twocolumn（G_feedback_D §4 引 cls 第374行）；HOWTO：IEEE always uses two column text"
+          },
+          "front_matter": {
+            "value": 1,
+            "status": "实测",
+            "evidence": "SegNet/Unifying 首页题名/摘要区通栏，正文双栏（PDF 行坐标）；IEEEtran 标题跨栏"
+          },
+          "column_gap_pt": {
+            "value": 12.0,
+            "status": "规范",
+            "evidence": "IEEEtran.cls \\columnsep 1pc = 12pt（G_feedback_D §4）"
+          }
+        },
+        "page": {
+          "size": {
+            "value": {
+              "name": "letter",
+              "width_pt": 612.0,
+              "height_pt": 792.0,
+              "width_mm": 215.9,
+              "height_mm": 279.4
+            },
+            "status": "规范",
+            "evidence": "IEEEtran.cls 默认 letterpaper（G_feedback_D §4）；实测 612×792 为英文 PDF 第二大类（32/116 篇）"
+          },
+          "margins": {
+            "value": {
+              "left_pt": 42.1,
+              "right_pt": 37.2,
+              "top_pt": 38.8,
+              "bottom_pt": 21.9,
+              "note": "取自 TKDE 2024 Unifying 正文页中位数（含页眉页脚）；TPAMI SegNet 为 26.2/25.9/30.9/29.7，逐刊不同"
+            },
+            "status": "实测",
+            "evidence": "D_measure_all 精读样本：Unifying 42.1/37.2/38.8/21.9pt；SegNet 26.2/25.9/30.9/29.7pt"
+          },
+          "class_geometry": {
+            "value": {
+              "textwidth_pt": 516.0,
+              "textheight_pt": 696.0,
+              "columnsep_pt": 12.0,
+              "note": "\\textwidth 43pc、\\textheight 58pc、\\columnsep 1pc（G_feedback_D §4）；作者不手改 margins/paper size"
+            },
+            "status": "规范",
+            "evidence": "IEEEtran.cls v1.8b 原文（G_src/IEEEtran.cls；G_feedback_D §4）"
+          }
+        },
+        "body": {
+          "font": {
+            "value": "Times New Roman / TeX Times（IEEEtran 默认 Times 类）",
+            "status": "规范",
+            "evidence": "IEEE TQE 模板允许 Times New Roman/Helvetica/Arial/Cambria/Symbol（G_feedback_D §7）；实测 PDF 嵌入 Times-Roman/TimesLTStd/Times-Bold 等"
+          },
+          "size_pt": {
+            "value": 10.0,
+            "status": "规范",
+            "evidence": "IEEEtran.cls 默认 10pt；实测英文 PDF 9.96×88 / 9.46×21（TPAMI 约 9.46，TKDE 9.96），逐刊按模板",
+            "measured_hint": "实测英文 PDF 正文众数 9.96pt（88/116 篇）；templates/paper-ieee.tex 正文按实测用 9.96/12pt；若用 IEEEtran 官方模板则默认 10pt 由 cls 控制（投稿优先官方模板）。"
+          },
+          "line_spacing": {
+            "value": {
+              "mode": "exact_pt",
+              "pt": 12.0,
+              "ratio_to_10pt": 1.2
+            },
+            "status": "实测",
+            "evidence": "D_measure_all 英文样本行距比 1.20×79、1.22×16、1.21×5…；Unifying/Chat2VIS/SegNet 等实测 11.5–12.0pt"
+          },
+          "first_line_indent": {
+            "value": {
+              "pt": 10.0,
+              "em": 1.0
+            },
+            "status": "规范",
+            "evidence": "IEEEtran.cls \\parindent 1.0em（compsoc 1.5em）；实测 IEEE Access/TKDE 段首 +9.9/+10.0pt（A Review p2 上下文核实；19.7/23.8pt 是列表续行悬挂，见 D_format §1.3）"
+          }
+        },
+        "title": {
+          "size_pt": {
+            "value": 23.91,
+            "status": "实测",
+            "evidence": "SegNet 23.91pt、Unifying 23.91pt（居中）"
+          },
+          "font": {
+            "value": "Times-Bold（按 IEEEtran/目标刊；实测嵌入 Times 类粗体）",
+            "status": "未验证",
+            "evidence": "PDF 字体子集名不同；未取目标刊官方字体表"
+          },
+          "align": {
+            "value": "center",
+            "status": "实测",
+            "evidence": "SegNet 两行 x0=27.2/90.5、Unifying 两行 x0=58.3/200.9（居中）"
+          }
+        },
+        "authors": {
+          "size_pt": {
+            "value": 10.96,
+            "status": "实测",
+            "evidence": "SegNet/Unifying 作者行 10.96pt（含 Senior Member, IEEE 等）"
+          }
+        },
+        "affiliation": {
+          "position": {
+            "value": "首页脚注/作者简介块（非题名下方）；按目标刊",
+            "status": "实测",
+            "evidence": "SegNet/Unifying 题名下无单位行，单位/作者信息在首页脚注或末尾简介；与 IEEE Access 不同，Access 单位在题名下 6.58pt"
+          }
+        },
+        "abstract": {
+          "length_words": {
+            "value": "150–250 英文词，单段",
+            "status": "规范",
+            "evidence": "IEEE Editorial Style Manual p5/p10（G_feedback_D §4）：Abstract must be one paragraph and between 150 to 250 words"
+          },
+          "constraints": {
+            "value": "不出现编号公式/编号参考文献/脚注",
+            "status": "规范",
+            "evidence": "IEEE Editorial Style Manual p10（G_feedback_D §4）；IEEE TRANSACTIONS/JOURNALS prep 2022 同"
+          },
+          "label_format": {
+            "value": "Abstract—（破折号后接正文）",
+            "status": "实测",
+            "evidence": "SegNet p1 y=158.8 7.97pt；Unifying p1 y=207.9 8.97pt Times-Bold"
+          },
+          "size_pt": {
+            "value": 8.97,
+            "status": "实测",
+            "evidence": "Unifying 8.97pt；SegNet 7.97pt；按目标刊（TKDE 与 TPAMI 不同）"
+          }
+        },
+        "keywords": {
+          "label_format": {
+            "value": "Index Terms—（破折号）；按字母序、逗号分隔，作摘要部分最后一段",
+            "status": "规范",
+            "evidence": "IEEE Editorial Style Manual p10；IEEE TRANSACTIONS/JOURNALS prep 2022：Index Terms 按字母序、逗号分隔（G_feedback_D §4）"
+          },
+          "size_pt": {
+            "value": 8.97,
+            "status": "实测",
+            "evidence": "Unifying 8.97pt Times-Bold；SegNet 7.97pt"
+          }
+        },
+        "headings": {
+          "numbering": {
+            "value": "I. / II. 顶级（Roman + 点）；A. / B. 二级（大写字母 + 点）；按 IEEEtran 默认",
+            "status": "规范",
+            "evidence": "IEEEtran.cls 风格；实测 Unifying：I. INTRODUCTION、A. Roadmap（p1/p5）；SegNet 实测为 1/2/5/6 顶级 + 3.1 二级（按刊差异，见 D_format §4.1）"
+          },
+          "font_style": {
+            "value": "一级粗体/小型大写、二级斜体（实测 TKDE A. Roadmap 9.96pt Times-Italic；SegNet 一级 9.17/11.46pt small caps）",
+            "status": "实测",
+            "evidence": "D_format §4.1 实测：Unifying p5 y=71.1 A. Roadmap；SegNet p3 2 LITERATURE REVIEW 等"
+          }
+        },
+        "captions": {
+          "figure": {
+            "position": {
+              "value": "below（图下方）",
+              "status": "规范",
+              "evidence": "GB/T 7713.2 §5.4.3（中文标准）与 IEEE 通行图题在图下；实测 D_images_captions 939/1014 题注在图像下方；SegNet Fig.1 p2 y=356.5 位于图像 y45.5–341.7 下方"
+            },
+            "format": {
+              "value": "Fig. 1. Caption（Fig. + 编号 + 点）",
+              "status": "实测",
+              "evidence": "SegNet p2 y=356.5「Fig. 1. SegNet predictions…」；Unifying p2 y=239.5「Fig. 1. …」"
+            },
+            "size_pt": {
+              "value": 7.97,
+              "status": "实测",
+              "evidence": "SegNet/Unifying 图题 7.97pt"
+            }
+          },
+          "table": {
+            "position": {
+              "value": "above（表上方）",
+              "status": "规范",
+              "evidence": "GB/T 7713.2 §5.5.3 / CY/T 170 §7.2.1.1（表题在顶线上方）；实测 Unifying p5 TABLE I y=71.1 下接表头 y=80.1"
+            },
+            "format": {
+              "value": "TABLE I（Roman，IEEE Transactions 实测；IEEE Access 用 TABLE 1）",
+              "status": "实测",
+              "evidence": "Unifying p5 TABLE I / p7 TABLE II（7.97pt）；SegNet 文本提取显示 TABLE 1 但该字体把 Roman 映射为数字（见 D_format §5.2 注）"
+            },
+            "size_pt": {
+              "value": 7.97,
+              "status": "实测",
+              "evidence": "Unifying TABLE I 7.97pt；表头 6.38pt"
+            }
+          },
+          "three_line_table": {
+            "value": true,
+            "status": "规范",
+            "evidence": "IEEE 论文表格通行三线表；英文样本表体字号更小（6.38–8pt，实测）"
+          }
+        },
+        "numbering": {
+          "figure": {
+            "value": "Fig. 1（阿拉伯连续）",
+            "status": "实测",
+            "evidence": "SegNet/Unifying 图号 Fig.1/Fig.2…"
+          },
+          "table": {
+            "value": "TABLE I（Roman，Trans 实测）",
+            "status": "实测",
+            "evidence": "Unifying TABLE I/II；按目标刊（部分刊用 TABLE 1）"
+          },
+          "equation": {
+            "value": "(1)（半角括号，全文连续，行末右对齐）",
+            "status": "实测",
+            "evidence": "A Review（IEEE Access）p15 公式 (1)-(4) 行右端 x1=538.3=栏右缘；IEEE 模板统计口径，未逐篇测 Trans 全部公式"
+          }
+        },
+        "equations": {
+          "number_position": {
+            "value": "right（右对齐到栏右缘）",
+            "status": "实测",
+            "evidence": "A Review p15 公式行 x1=538.3；中文样本张钦彤同法"
+          },
+          "body_centering": {
+            "value": "居中（按栏宽）",
+            "status": "未验证",
+            "evidence": "仅测编号行右缘；未逐篇测公式体居中/垂直间距"
+          }
+        },
+        "references": {
+          "style": {
+            "value": "IEEE Editorial Style Manual（References 章节）；Cornell CHEC 转述",
+            "status": "规范",
+            "evidence": "G_feedback_D §0/§5；IEEE Reference Guide 官方 PDF 当日 404，用 IEEE Editorial Style Manual + Cornell CHEC；具体条目格式按目标刊"
+          },
+          "entry_size_pt": {
+            "value": 7.5,
+            "status": "未验证",
+            "evidence": "未对 IEEE Trans 逐篇测参考文献字号；IEEE Access Chat2VIS 实测 7.58pt（见 ieee-access），Trans 未实测"
+          }
+        },
+        "figure_assets": {
+          "line_art_dpi": {
+            "value": 600,
+            "status": "规范",
+            "evidence": "IEEE TQE Template v4（G 全文抓）与 IEEE Graphics FAQ（G 搜索摘要）：线图/图表/表格 600dpi；TQE 原文"
+          },
+          "photo_dpi": {
+            "value": 300,
+            "status": "规范",
+            "evidence": "IEEE TQE Template v4：照片/彩色/灰度图 ≥300dpi"
+          },
+          "min_font_pt": {
+            "value": 8.0,
+            "status": "规范",
+            "evidence": "IEEE Graphics FAQ：按最终印刷缩放到 8pt（G 搜索摘要级）；TQE 允许字体 Times New Roman/Helvetica/Arial/Cambria/Symbol"
+          }
+        }
+      }
+    },
+    "ieee-access": {
+      "label": "IEEE Access（ieee-access，Access 专用模板参数）",
+      "description": "IEEE Access 预设，依据实测 Chat2VIS（2023）与 A_Review_on_Large_Language_Models（2024）等 37 篇 IEEE Access PDF；Access 不用 IEEEtran，官方模板 G 未取到（Cloudflare 403），故精确参数以实测为准、官方页边距/字体标注未验证。",
+      "parameters": {
+        "columns": {
+          "body": {
+            "value": 2,
+            "status": "规范",
+            "evidence": "G_feedback_D §1（搜索摘要级）转述 Access 页面称 double column, single-spaced；Access 官方模板原件未取到，未逐条核对官方要求；实测 37 篇 IEEE Access PDF 全为 2 栏（D_measure_all 144 快照）"
+          },
+          "front_matter": {
+            "value": 1,
+            "status": "实测",
+            "evidence": "Chat2VIS/A Review 首页题名、ABSTRACT、INDEX TERMS 通栏（x0=43.4，超过单栏宽），正文开始双栏（x0=36.2/297.1）"
+          },
+          "column_gap_pt": {
+            "value": 19.7,
+            "status": "实测",
+            "evidence": "Chat2VIS 左栏右缘 277.4→右栏 x0 297.1（差 19.7pt）；栏宽 241.2pt"
+          }
+        },
+        "page": {
+          "size": {
+            "value": {
+              "width_pt": 576.0,
+              "height_pt": 782.93,
+              "width_mm": 203.2,
+              "height_mm": 276.2
+            },
+            "status": "实测",
+            "evidence": "Chat2VIS/A Review PDF 页幅 576×782.93pt（pdffonts/pdfinfo 同）；144 快照中 576×783 共 41 篇（最多）"
+          },
+          "margins": {
+            "value": {
+              "left_pt": 36.2,
+              "right_pt": 37.7,
+              "top_pt": 31.2,
+              "bottom_pt": 31.5,
+              "note": "含页眉页脚口径；官方模板未取到"
+            },
+            "status": "实测",
+            "evidence": "D_measure_all Chat2VIS/A Review 正文页中位数 36.2/37.7/31.2/31.5pt；Access 官方模板未取到（G_feedback_D §11）"
+          }
+        },
+        "body": {
+          "font": {
+            "value": "TimesLTStd-Roman（实测嵌入名；本机可用 Times New Roman 同类别替代，替代后需重排）",
+            "status": "实测",
+            "evidence": "pdffonts Chat2VIS：QOIDDR+TimesLTStd-Roman；题名/标题 FormataOTFCond-Md、FormataOTF-Bold"
+          },
+          "size_pt": {
+            "value": 9.96,
+            "status": "实测",
+            "evidence": "Chat2VIS/A Review 正文字符众数 9.96pt（pdfplumber 交叉验证 9.96）"
+          },
+          "line_spacing": {
+            "value": {
+              "mode": "exact_pt",
+              "pt": 12.0,
+              "ratio": 1.2
+            },
+            "status": "实测",
+            "evidence": "Chat2VIS/A Review 行距众数 12.0pt（1.20×）"
+          },
+          "first_line_indent": {
+            "value": {
+              "pt": 9.9,
+              "em": 1.0
+            },
+            "status": "实测",
+            "evidence": "A Review p2 右栏段首 297.1→307.0（+9.9pt）上下文核实；19.7pt 为列表续行悬挂；Chat2VIS 同 9.9pt"
+          },
+          "align": {
+            "value": "justify（两端对齐）",
+            "status": "实测",
+            "evidence": "Chat2VIS/A Review 右缘齐边比例 0.913/0.939（D_measure_all 右缘指标≥0.7 判可确认）"
+          }
+        },
+        "title": {
+          "size_pt": {
+            "value": 21.92,
+            "status": "实测",
+            "evidence": "Chat2VIS/A Review 题名 21.92pt"
+          },
+          "font": {
+            "value": "FormataOTFCond-Md（实测嵌入名；无此字体时用同类别粗体替代需重排）",
+            "status": "实测",
+            "evidence": "pdffonts Chat2VIS：FLXKBA+FormataOTFCond-Md；G 未取到 Access 官方模板文件"
+          },
+          "align": {
+            "value": "left（左对齐到版心左边）",
+            "status": "实测",
+            "evidence": "Chat2VIS 三行 x0 均 36.2（版心左），非居中"
+          }
+        },
+        "authors": {
+          "size_pt": {
+            "value": 9.86,
+            "status": "实测",
+            "evidence": "Chat2VIS 作者行 9.86pt FormataOTFMd（全大写）"
+          }
+        },
+        "abstract": {
+          "label_format": {
+            "value": "ABSTRACT（全大写、与正文同一行同字号、无冒号/破折号）",
+            "status": "实测",
+            "evidence": "Chat2VIS p1 y=306.1、A Review p1 y=379.6：ABSTRACT 9.96pt TimesLTStd-Roman"
+          },
+          "size_pt": {
+            "value": 9.96,
+            "status": "实测",
+            "evidence": "Chat2VIS/A Review 摘要 9.96pt（单栏通栏块，x0=43.4）"
+          },
+          "length_words": {
+            "value": "150–250 英文词，单段",
+            "status": "规范",
+            "evidence": "IEEE Editorial Style Manual p5/p10（G_feedback_D §4）；Access 属 IEEE 期刊按此指导值；官方 Access 模板未取到，标注未逐条核对 Access 专有规定"
+          }
+        },
+        "keywords": {
+          "label_format": {
+            "value": "INDEX TERMS（全大写、同行接关键词、逗号分隔）",
+            "status": "实测",
+            "evidence": "Chat2VIS p1 y=551.4、A Review p1 y=636.9（INDEX TERMS 9.96pt）"
+          },
+          "order": {
+            "value": "字母序（IEEE 规范）",
+            "status": "规范",
+            "evidence": "IEEE Editorial Style Manual p10：Index Terms 字母序、逗号分隔"
+          }
+        },
+        "headings": {
+          "level1": {
+            "value": {
+              "format": "I. INTRODUCTION（Roman + 点）",
+              "size_pt": 8.97,
+              "font": "FormataOTF-Bold"
+            },
+            "status": "实测",
+            "evidence": "Chat2VIS p1 y=598.4 I. INTRODUCTION 8.97pt；A Review p1 y=671.6；II. RELATED WORK p2 y=436.9"
+          },
+          "level2": {
+            "value": {
+              "format": "B. PROMPT ENGINEERING（大写字母 + 点）",
+              "size_pt": 8.97,
+              "font": "FormataOTF-Bold"
+            },
+            "status": "实测",
+            "evidence": "Chat2VIS p5 y=145.5 B. PROMPT ENGINEERING 8.97pt"
+          }
+        },
+        "captions": {
+          "figure": {
+            "position": {
+              "value": "below（图下方）",
+              "status": "规范",
+              "evidence": "GB/T 7713.2 §5.4.3 / IEEE 图题常规；实测 D_images_captions 939/1014 图题在图像下方（含 Access 样本）"
+            },
+            "format": {
+              "value": "FIGURE 1. Caption（全大写 FIGURE、编号后接图题，6.97pt）",
+              "status": "实测",
+              "evidence": "Chat2VIS p4 y=328.3「FIGURE 2.The Chat2VIS architecture…」6.97pt；A Review p2 y=230.9「FIGURE 1.Pipeline…」"
+            },
+            "size_pt": {
+              "value": 6.97,
+              "status": "实测",
+              "evidence": "Chat2VIS/A Review 图题 6.97pt"
+            }
+          },
+          "table": {
+            "position": {
+              "value": "above（表上方）",
+              "status": "规范",
+              "evidence": "GB/T 7713.2 §5.5.3 / CY/T 170 §7.2.1.1（表题在顶线上方）；实测王东清、Unifying 等表题在表上方；A Review TABLE 1 y=71.3 位于表区顶部"
+            },
+            "format": {
+              "value": "TABLE 1. Caption（阿拉伯数字，前缀 TABLE 大写）",
+              "status": "实测",
+              "evidence": "Chat2VIS p5 y=71.3「TABLE 1.API parameters.」、A Review p4 y=71.3「TABLE 1.Comparison…」6.97pt；Access 用阿拉伯（非 Roman）"
+            },
+            "size_pt": {
+              "value": 6.97,
+              "status": "实测",
+              "evidence": "Chat2VIS/A Review 表题 6.97pt"
+            }
+          },
+          "three_line_table": {
+            "value": true,
+            "status": "规范",
+            "evidence": "IEEE 论文表格三线表通行；实测 Access 表题/表体在表上"
+          }
+        },
+        "numbering": {
+          "figure": {
+            "value": "FIGURE 1 / FIGURE 2…（阿拉伯连续）",
+            "status": "实测",
+            "evidence": "Chat2VIS p4/p6/p7/p8 FIGURE 2–7（D_structure_all 快照）"
+          },
+          "table": {
+            "value": "TABLE 1 / TABLE 2…（阿拉伯连续）",
+            "status": "实测",
+            "evidence": "A Review p4 TABLE 1、p8 TABLE 2/3、p9 TABLE 4；Chat2VIS p5 TABLE 1"
+          },
+          "equation": {
+            "value": "(1)（半角括号，全文连续，行末右对齐）",
+            "status": "实测",
+            "evidence": "A Review p15 公式 (1)–(4)，行右端 x1=538.3=右栏右缘"
+          }
+        },
+        "equations": {
+          "number_position": {
+            "value": "right（右对齐到栏右缘）",
+            "status": "实测",
+            "evidence": "A Review p15 公式行 x1=538.3；D_measure 右栏 x1_p90=538.3"
+          },
+          "body_centering": {
+            "value": "居中（按栏宽）",
+            "status": "未验证",
+            "evidence": "只测了编号行右缘；未逐篇测公式体居中/间距"
+          }
+        },
+        "references": {
+          "style": {
+            "value": "IEEE Editorial Style Manual（References 章节）",
+            "status": "规范",
+            "evidence": "G_feedback_D §0/§5；IEEE Reference Guide 官方 PDF 当日 404；用 Editorial Style Manual + Cornell CHEC"
+          },
+          "entry_size_pt": {
+            "value": 7.58,
+            "status": "实测",
+            "evidence": "Chat2VIS p13 REFERENCES 条目 7.58pt TimesLTStd-Roman（正文 9.96pt）；REFERENCES 标题 8.97pt FormataOTF-Bold"
+          },
+          "entry_hanging_indent": {
+            "value": true,
+            "status": "实测",
+            "evidence": "Chat2VIS p13 条目首行 x0=40.0、续行 x0=53.8（悬挂约 13.8pt）"
+          }
+        },
+        "figure_assets": {
+          "line_art_dpi": {
+            "value": 600,
+            "status": "规范",
+            "evidence": "IEEE TQE Template v4（G 全文抓）：线图/图表/表格≥600dpi；IEEE Graphics FAQ 搜索摘要同"
+          },
+          "photo_dpi": {
+            "value": 300,
+            "status": "规范",
+            "evidence": "IEEE TQE Template v4：照片/彩色/灰度≥300dpi"
+          },
+          "min_font_pt": {
+            "value": 8.0,
+            "status": "规范",
+            "evidence": "IEEE Graphics FAQ：最终印刷 8pt（G 搜索摘要级）"
+          }
+        },
+        "affiliation": {
+          "size_pt": {
+            "value": 6.58,
+            "status": "实测",
+            "evidence": "Chat2VIS 单位 6.58pt TimesLTStd-Roman；通讯作者行 7.67pt"
+          }
+        }
+      }
+    }
+  }
+}

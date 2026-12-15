@@ -1,0 +1,1689 @@
+{
+ "schema": "paper-figure-rules/v1",
+ "version": "2.0",
+ "generated_at": "2026-12-14",
+ "author": "agent-f (F)",
+ "description": "论文配图机读规则：图型选择、图题写法、字号/线宽/配色、误差棒与样本量、跨栏/单栏宽度、编号与正文引用、来源/许可/AI 标注。每条规则含 evidence_type（实测/规范/经验）与 basis。",
+ "corpus_snapshot": {
+  "pdf_dir": "E:\\academic-corpus\\论文材料PDF版",
+  "pdf_count_at_snapshot": 145,
+  "pdf_with_numbered_figures": 140,
+  "word_count": 26,
+  "unique_figures_dedup": 1386,
+  "caption_lines_zh": 188,
+  "caption_lines_en": 1302,
+  "bilingual_same_number_pairs": 80,
+  "table_captions_dedup": 465,
+  "tables_in_papers": 83,
+  "matched_raster_images": 1143,
+  "snapshot_note": "2026-12-14 19:34 快照（stats_master_r2.log / extras2.py / extras3.py；目录仍在被 A 新增，数字为快照不是动态终值）。唯一图 1386 按篇-图号去重（中英双语同号只算 1 个），图题行 188+1302=1490。matched_raster_images=1143 是能配到整块位图+图注清洗通过的图，矢量图未覆盖。 编辑时目录已增至 183 个 PDF（A 持续新增）；figure_rules 仍以 145 快照为准，F_figures.md 同步为 145 主口径。 2026-12-14 22:xx 工具链调研时目录仍 >183（数字为快照）。",
+  "script_dir": "E:\\academic-corpus\\_work\\learn\\F_tmp",
+  "current_dir_pdf_count_at_edit": "183+"
+ },
+ "evidence_levels": {
+  "实测": "F 用本机脚本对语料快照统计得到（analyze_pdf.py / stats_master.py / extras2.py / extras3.py / docx 扫描）；口径写在 basis；不可外推的地方已注明。",
+  "规范": "外部官方/标准/期刊规范或权威指南（经 G 联网核查，来源见 sources）。按 G 二轮建议细分 authority_kind：standard=国标/行业标准/期刊规范（GB/T、CY/T、IEEE Manual/Graphics FAQ 等，对应 E 的「规范条款」）；guideline=权威指南非强制（Nature figure guide、PLOS TSRS、UK AF）；policy=出版政策（Elsevier/Springer Nature/Nature Geoscience AI 与许可政策等）；mixed=标准与指南混用；local=本地备注。evidence_type 仍保持 lead 要求的三档（实测/规范/经验），细分放 authority_kind 字段。",
+  "经验": "本机技能规范、Origin 风格实践或本地默认参数（如默认字号/宽度、色板、脚本默认行为）；非强制，按目标刊作者指南可覆盖。"
+ },
+ "sources": [
+  {
+   "id": "nature-fig-guide",
+   "title": "Nature research figure guide (preparing figures / building and exporting panels)",
+   "url": "http://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/",
+   "authority": "guideline"
+  },
+  {
+   "id": "ieee-eic-guide",
+   "title": "IEEE Author-Supplied Electronic Text and Graphics (eic-guide)",
+   "url": "http://www.ieee.org/documents/eic-guide.pdf",
+   "authority": "publisher_rule"
+  },
+  {
+   "id": "ieee-graphics-faq",
+   "title": "IEEE Graphics FAQ",
+   "url": "http://www.ieee.org/portal/cms_docs_iportals/iportals/publications/journmag/transactions/graphicsfaq.pdf",
+   "authority": "publisher_rule"
+  },
+  {
+   "id": "ieee-style-manual",
+   "title": "IEEE Editorial Style Manual for Authors (2024)",
+   "url": "http://journals.ieeeauthorcenter.ieee.org/wp-content/uploads/sites/7/IEEE-Editorial-Style-Manual-for-Authors.pdf",
+   "authority": "publisher_rule"
+  },
+  {
+   "id": "elsevier-ai-2026",
+   "title": "Elsevier updated generative AI policies for journals (2026-08-18)",
+   "url": "https://www.elsevier.com/connect/updated-generative-ai-policies-for-journals-supporting-responsible-use-while-protecting-trust",
+   "authority": "policy"
+  },
+  {
+   "id": "springer-nature-ai",
+   "title": "Springer Nature guidance on AI use in publishing",
+   "url": "https://www.springernature.com/gp/group/guidance-for-researchers-on-use-of-ai-in-publishing/27826146",
+   "authority": "policy"
+  },
+  {
+   "id": "nature-geoscience-ai",
+   "title": "Nature Geoscience editorial 'Adapting to AI' (2024-06-12), doi:10.1038/s41561-024-01475-5",
+   "url": "https://doi.org/10.1038/s41561-024-01475-5",
+   "authority": "policy"
+  },
+  {
+   "id": "cyt171-2019",
+   "title": "CY/T 171—2019 学术出版规范 插图（推荐性行业标准）",
+   "url": "https://xuebaobangong.jmu.edu.cn/zkb/Upload/Park/ad686063-0a10-4281-8382-7d0c6fa43290.pdf",
+   "authority": "standard"
+  },
+  {
+   "id": "cyt170-2019",
+   "title": "CY/T 170—2019 学术出版规范 表格",
+   "url": "http://www.fyxzz.cn/fileup/1004-5619/ITEM/20230403110345.pdf",
+   "authority": "standard"
+  },
+  {
+   "id": "gbt7713-2-2022",
+   "title": "GB/T 7713.2—2022 学术论文编写规则",
+   "url": "http://zgbjyx.alljournal.net.cn/download_upload_file.aspx?file_name=/uploadfile/news_images/zgbjyxzz/2024-02-29/%e5%ad%a6%e6%9c%af%e8%ae%ba%e6%96%87%e7%bc%96%e5%86%99%e8%a7%84%e5%88%99+(1).pdf",
+   "note": "清华 lib.tsinghua.edu.cn 链接实测 404；此为 G_research §7.1 的下载镜像，引用前回原文核页。",
+   "authority": "standard"
+  },
+  {
+   "id": "plos-tsrs",
+   "title": "Rougier, Droettboom, Bourne (2014) Ten Simple Rules for Better Figures, PLoS Comput Biol, doi:10.1371/journal.pcbi.1003833",
+   "url": "https://doi.org/10.1371/journal.pcbi.1003833",
+   "authority": "guideline"
+  },
+  {
+   "id": "ukaf-charts",
+   "title": "UK Government Analysis Function — Data visualisation: charts",
+   "url": "https://analysisfunction.civilservice.gov.uk/policy-store/data-visualisation-charts",
+   "authority": "guideline"
+  },
+  {
+   "id": "elsevier-permissions",
+   "title": "Elsevier journal page — permission letter and figure legend acknowledgement example",
+   "url": "https://www.elsevier.com/journals/journal-of-clinical-epidemiology/0895-4356?generatepdf=true",
+   "authority": "policy"
+  },
+  {
+   "id": "wiley-adaptation",
+   "title": "Wiley Advanced Materials author guidelines — adaptation/CC BY attribution",
+   "url": "https://advanced.onlinelibrary.wiley.com/hub/journal/15214095/author-guidelines?tabActivePane=DataReportingChecklists",
+   "authority": "policy"
+  },
+  {
+   "id": "nature-data-code-2025",
+   "title": "Nature Climate Change editorial on data/code availability statements (2025)",
+   "url": "https://www.nature.com/articles/s41558-025-02406-x",
+   "authority": "policy"
+  },
+  {
+   "id": "plos-code-availability",
+   "title": "PLOS Computational Biology — Code Availability policy",
+   "url": "https://journals.plos.org/ploscompbiol/s/code-availability",
+   "authority": "policy"
+  },
+  {
+   "id": "icc-2025",
+   "title": "IEEE ICC 2025 author information — 150–300 dpi, labels ≥4pt (conference-specific)",
+   "url": "https://icc2025.ieee-icc.org/authors/information-authors",
+   "authority": "guideline"
+  },
+  {
+   "id": "g-feedback",
+   "title": "G 对 F 16 条疑惑的外部核查（含 Nature 报告规范、CY/T 171 原文要点、AI 政策、许可等）",
+   "url": "local:_work/learn/G_feedback_F.md",
+   "authority": "local_note"
+  },
+  {
+   "id": "g-research",
+   "title": "G 知识汇总（CSDN 与官方原文摘录）",
+   "url": "local:_work/learn/G_research.md",
+   "authority": "local_note"
+  },
+  {
+   "id": "dedupe-note",
+   "title": "重复文件说明（107 快照：md5 3 组 + 同题 4 对 = 7 对；145/183 快照 md5 仍 3 组）",
+   "url": "local:_work/learn/F_tmp/dedup2.py",
+   "authority": "local_note"
+  },
+  {
+   "id": "drawio-desktop",
+   "title": "draw.io desktop GitHub README — GPL v3, Windows packages, CLI -x",
+   "url": "https://github.com/jgraph/drawio-desktop",
+   "authority": "publisher_rule"
+  },
+  {
+   "id": "inkscape-cli",
+   "title": "Inkscape CLI manpage (1.4)",
+   "url": "https://manpages.debian.org/trixie/inkscape/inkscape.1.en.html",
+   "authority": "guideline"
+  },
+  {
+   "id": "inkscape-release",
+   "title": "Inkscape 1.4.4 release",
+   "url": "https://inkscape.org/release/inkscape-1.4.4/",
+   "authority": "publisher_rule"
+  },
+  {
+   "id": "graphviz-download",
+   "title": "Graphviz download",
+   "url": "https://graphviz.org/download/",
+   "authority": "publisher_rule"
+  },
+  {
+   "id": "graphviz-license",
+   "title": "Graphviz license (EPL-2.0)",
+   "url": "https://graphviz.org/license/",
+   "authority": "standard"
+  },
+  {
+   "id": "biorender-pricing",
+   "title": "BioRender pricing (Free no publication; Academic Individual $35/mo; Lab $99/mo)",
+   "url": "https://www.biorender.com/pricing",
+   "authority": "policy"
+  },
+  {
+   "id": "bioicons",
+   "title": "BioIcons — per-icon licenses (CC0/CC BY/CC BY-SA/MIT/BSD-3)",
+   "url": "https://bioicons.com/",
+   "authority": "policy"
+  },
+  {
+   "id": "scidraw-license",
+   "title": "SciDraw licensing — CC-BY 4.0 or CC0",
+   "url": "https://scidraw.io/licensing",
+   "authority": "policy"
+  },
+  {
+   "id": "fontawesome-license",
+   "title": "Font Awesome Free license — icons CC BY 4.0; fonts SIL OFL 1.1",
+   "url": "https://fontawesome.com/license/free",
+   "authority": "policy"
+  },
+  {
+   "id": "flaticon-pricing",
+   "title": "Flaticon pricing — free requires attribution/link; premium paid",
+   "url": "https://www.flaticon.com/pricing",
+   "authority": "policy"
+  },
+  {
+   "id": "nounproject-license",
+   "title": "The Noun Project License and Usage Agreement (eff. 2026-03-25)",
+   "url": "https://nounproject.io/legal/License-and-Usage-Agreement",
+   "authority": "policy"
+  },
+  {
+   "id": "wikimedia-licensing",
+   "title": "Wikimedia Commons Licensing",
+   "url": "https://commons.wikimedia.org/wiki/Commons:Licensing",
+   "authority": "policy"
+  },
+  {
+   "id": "unsplash-license",
+   "title": "Unsplash Help — use for personal/commercial projects",
+   "url": "https://help.unsplash.com/en/articles/2612315-can-i-use-unsplash-images-for-personal-or-commercial-projects",
+   "authority": "policy"
+  },
+  {
+   "id": "tabler-lucide",
+   "title": "Tabler Icons MIT / Lucide ISC (attribution table excerpt)",
+   "url": "https://raw.githubusercontent.com/uniweb/icons/HEAD/ATTRIBUTION.md",
+   "authority": "policy"
+  }
+ ],
+ "chart_type_selection": [
+  {
+   "id": "chart.trend_line",
+   "rule": "连续自变量/时间趋势用折线图；多序列优先小倍数或面板 (a)(b)；点数少时可加 marker 区分序列。",
+   "evidence_type": "规范",
+   "basis": "PLOS Ten Simple Rules Rule 6/5（颜色/默认设置）；UK AF 多序列可读性建议；匹配 F 语料实例：PID 图3/图4、MPC 图3–5、HRDRL 图4、LSTM Fig.4、ViT Fig.6。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "chart.category_bar",
+   "rule": "类别间数量比较用柱状图/条形图；柱状图 y 轴从 0 起；组内多条留白；类别名长用横向条形。",
+   "evidence_type": "规范",
+   "basis": "PLOS TSRS Rule 7（pie/3-D 比较数量是 wrong by design）；UK AF bar chart y 轴从 0 起；语料实例：Digital 图1、SA 图3.2、Chat2VIS Fig.5–10。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "chart.distribution_box",
+   "rule": "分布用箱线图/直方图/小提琴/散点抖动；箱线图必须在图注定义箱、须、中位与分位数；禁止只有均值的柱状图代替分布。",
+   "evidence_type": "规范",
+   "basis": "Nature Portfolio 报告规范（箱线图定义 min/max/center/box bounds/whiskers/percentiles）；语料实例：LSTM Fig.3（200 trials，boxes 25–75%）、SA 图2.4–2.9（水平箱线）。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "chart.relation_scatter",
+   "rule": "两变量关系用散点图（可加拟合线与相关/回归指标）；分组用不同 marker/颜色并在图例或图注说明；避免过度拟合线。",
+   "evidence_type": "经验",
+   "basis": "本机 skill 图型决策；PLOS TSRS Rule 8 避免 chartjunk；语料实例：SA 图2.2/图4.8、CNNs 图5、Chat2VIS Fig.5/6。"
+  },
+  {
+   "id": "chart.composition",
+   "rule": "构成/占比用堆叠柱（或点图）；饼图慎用，尤其不能用饼图比较数量；分类超过 5 块不用饼图。",
+   "evidence_type": "规范",
+   "basis": "PLOS TSRS Rule 7 明确 pie 用于比较数量是 wrong by design；本机 skill 禁 >5 块；语料反例：LSTM Fig.5 用 6 类饼图（说明顶刊也会用，但规则上不照抄）。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "chart.uncertainty",
+   "rule": "有变异/不确定性时用误差棒、置信区间或阴影带，并在图注定义误差棒含义（SD/SEM/CI）与 n。",
+   "evidence_type": "规范",
+   "basis": "Nature Portfolio 统计报告要求；语料实例：HRDRL 图4（5 次独立训练 mean±std）、LSTM Fig.4（std 带）。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "chart.matrix_heatmap",
+   "rule": "多维矩阵/影像/强度用热图或云图；按数据选 sequential/diverging/qualitative 色标，避免 jet/rainbow；必须配 colorbar 与量纲。",
+   "evidence_type": "规范",
+   "basis": "PLOS TSRS Rule 6；Nature figure guide（避免 rainbow/红绿）；语料实例：HRDRL 图3/图6（colorbar 0–1）、BRATS Fig.2/3/10、SA 图4.6。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "chart.flow_schematic",
+   "rule": "流程/结构/层级/网络用矢量示意图（TikZ 或 matplotlib patches；可复现），不把位图拼贴当正式主图；节点名用正文已定义的方法名/缩写。",
+   "evidence_type": "规范",
+   "basis": "Nature 主图要求 vector（.ai/.eps/.pdf，可 .svg），不接受 png/jpeg/tiff 作为主图；语料实例：Faster R-CNN Fig.2、SegNet Fig.2、Endo 图3–7、PEFT 图1–9、Embodied 图3。",
+   "authority_kind": "standard"
+  },
+  {
+   "id": "chart.avoid_dual_axis",
+   "rule": "不默认双 y 轴；确需共享 x 轴且量纲差异极大时才用，并明确标注两轴含义与单位或改分面板。",
+   "evidence_type": "规范",
+   "basis": "UK AF「generally do not recommend dual axis charts」；语料反例：BRATS Fig.1、SA 图4.3 使用双 y 轴——属于「顶刊出现也不照搬」的条目。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "chart.avoid_3d_chartjunk",
+   "rule": "不用 3D 柱/3D 饼比较数量；避免装饰、阴影、花哨背景、多余标签与背景格线。",
+   "evidence_type": "规范",
+   "basis": "PLOS TSRS Rule 7/8；Nature figure guide（避免背景网格线/多余图标/阴影/图案）。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "chart.in_cell_bar",
+   "rule": "表格化条形图（in-cell bar）默认禁用；仅当目的为「列内趋势」、每列归一化基准写明、格内给数字、图注明示不可跨列比较、不作关键结论唯一呈现时才允许；否则用共同尺度/小倍数/普通柱图。",
+   "evidence_type": "规范",
+   "basis": "PLOS TSRS Rule 7 反对 pie/3D/面积夸张、UK AF 反误导（无明文禁 in-cell）；语料 Digital 图2 原刊：条长按各技术自身最大值标准化 + 图注明「不同数字技术的条形图不可相互比较」（G 复核原 PDF）；G 二轮回传 #21。"
+  }
+ ],
+ "caption": [
+  {
+   "id": "caption.position_below_figure",
+   "rule": "图题在图的正下方（图在上，图题紧接着在图下）。",
+   "evidence_type": "实测",
+   "basis": "F 42 篇清洗快照：281 对可配对图中 277 对（98.6%）图题在图下，4 对噪声配对；D 独立快照（135 文件全配对含残差，G 复核）：1014 对中 939 对（92.6%）caption 在图下、75 对残差；两套口径不同不可并列。"
+  },
+  {
+   "id": "caption.position_standard",
+   "rule": "规范口径：图号+图题居中置于图的正下方；表号+表题置于表上方；图元注在图号图题上方，整图注在图号图题下方。",
+   "evidence_type": "规范",
+   "basis": "CY/T 171—2019 7.2.1.1 / 7.2.2；GB/T 7713.2—2022 5.4.3 / 5.5.3；IEEE 图题在下方、TABLE I 在表上方；CY/T 170—2019 表号表题在顶线上方。",
+   "authority_kind": "standard"
+  },
+  {
+   "id": "caption.length_zh",
+   "rule": "中文图题宜短：中位 19 字，四分位 14–26 字；长题仅用于带分图/条件/样本说明。",
+   "evidence_type": "实测",
+   "basis": "145 篇快照：中文图题 n=188，中位 19，p25=14，p75=26，max=97（最短 7）。范例：图1 控制系统结构图（10 字符）；图 2.5 各类代理模型在不同耦合程度下的平均 RMAE (N : 样本个数)。"
+  },
+  {
+   "id": "caption.length_en",
+   "rule": "英文图题从简短标题句起，可按需接 1–3 句说明（条件/分图/统计）；最多可到 600+ 字符的长图注，但不要无信息冗余。",
+   "evidence_type": "实测",
+   "basis": "145 篇快照：英文图题 n=1302，中位 96 字符，p25=56，p75=219，max=697；长尾为 LSTM/BRATS 多句统计图注。"
+  },
+  {
+   "id": "caption.format_zh",
+   "rule": "中文前缀 `图N 标题` 或 `图 N 标题`（编号与题文间留 1 个空格/一字空）；编号后无标点，图题不用句号结尾。",
+   "evidence_type": "实测",
+   "basis": "145 篇快照：`图N` 106 条、`图 N` 82 条；句号结尾 0/188；规范同向：CY/T 171 7.2.1.2 图号与图题间留一字空；GB/T 7713.2 5.4.3。"
+  },
+  {
+   "id": "caption.format_en",
+   "rule": "英文前缀 `Fig. N. Title.`（IEEE 风格），也见 `FIGURE N. Title.`（IEEE Access 风格）；句点收尾；首词大写；不以 A/An/The 开头；句首也用 `Fig.`。",
+   "evidence_type": "实测",
+   "basis": "145 篇快照：`Fig. N.` 879、`Fig.N.` 49、`FIGURE N.` 372、`Figure N.` 2；英文图题以句点结尾 87.9%；IEEE 规则见 IEEE Style Manual p14–15（G_feedback_F §9）。"
+  },
+  {
+   "id": "caption.subfigure",
+   "rule": "多面板用 (a)(b)(c) 小写标注；图内只留字母/短标签，图题中逐项解释各面板；正文引用 `图3(a)` 或 `Fig. 1(a)`。",
+   "evidence_type": "规范",
+   "basis": "IEEE（分图 (a)(b) 标注在 caption 各项前，G §9）；实测：英文 162/1302 条图题含 (a)，中文 4/188；语料实例：Endo 图1/图2/图10、CT 图6、Faster R-CNN Fig.1、SA 图2.4–2.9。",
+   "authority_kind": "standard"
+  },
+  {
+   "id": "caption.bilingual",
+   "rule": "双语图题不是国标强制：中文期刊常见中文一行 + 英文一行（同号）；按目标期刊要求决定是否双语，双语需语义对应。",
+   "evidence_type": "实测",
+   "basis": "145 篇快照：10 篇中文期刊出现同号中英双语对（80 对）；CY/T 171/GB/T 7713.2 未强制双语；期刊实例：《电讯技术》要求中英双语（G §3）。范例：具身智能 图1 基于大模型的具身智能工作概览 / Fig. 1 Overview of embodied intelligence work based on large models。"
+  },
+  {
+   "id": "caption.stats_reporting",
+   "rule": "有统计/误差棒/箱线/显著性时，图注写：每组精确 n（数字非范围）、误差棒定义（SD/SEM）、中心量（mean/median）；箱线图定义 min/max/center/box bounds/whiskers/percentiles；n<3 的误差棒/统计须移除；技术重复一般不做误差棒除非有理由；n≤5 建议画个体点。写在 figure legend / 图注，必要时 Methods；不是只放图内。",
+   "evidence_type": "规范",
+   "basis": "Nature Portfolio Reporting Summary / 统计报告要求（G_feedback_F §4 及所引 PDF）；语料实测图注极少有统计信息（145 快照：standard deviation 5、200 trials 1、样本 11 等）——语料实践弱于外部规范，按规范做。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "caption.source_and_license_note",
+   "rule": "自绘示意图可标「作者自绘」/按刊；复用或改编他人图：若非 CC/OA 须取得许可并写 `Reprinted with permission from [ref]`（改编用 `Adapted with permission from [ref]` / `Adapted from [ref]`）；CC BY 需署名+许可+是否修改；只在 caption 写 `[n]` 不能代替许可；IEEE 内复用需向 IEEE Xplore 申请并在 caption 末加被引文献编号。",
+   "evidence_type": "规范",
+   "basis": "Elsevier 期刊指南（permission letter + 'Reprinted with permission'）、Wiley Advanced Materials 指南、IEEE Manual p15（G_feedback_F §6）。",
+   "authority_kind": "mixed"
+  },
+  {
+   "id": "caption.corpus_source_markers",
+   "rule": "语料中图注带 `[n]` 常见（多指图中方法的原始文献，不是转载许可）；复现图常见 `(image from [n])`；颜色印刷提示用 `(电子版为彩图)`。",
+   "evidence_type": "实测",
+   "basis": "145 篇快照：图注含 `[n]` 英文 239/1302（18.4%）、中文 13/188（6.9%）；ViT 图2/3/5/8 用 `(image from [9]/[15]/[16])`；STGCN 图2–11 末尾 [n]；PLMKG 图6 `(电子版为彩图)` 1 例；未检出 'Reprinted' 字样。"
+  },
+  {
+   "id": "caption.font_size",
+   "rule": "图题字号宜小于正文（实测图注中位 8.0pt，正文中位 10.0pt，约 0.80 倍）。",
+   "evidence_type": "实测",
+   "basis": "145 篇快照：图注中位 8.0、正文 10.0、比值中位 0.80（IQR 0.70–0.84，n=140 篇）；规范同向：CY/T 171 7.2.1.4「图题字号宜小于正文」。"
+  },
+  {
+   "id": "caption.figure_title_not_inside",
+   "rule": "图内不放图号/图题（标题归图题）；图内只放必要的轴标签、图例与面板标签。",
+   "evidence_type": "经验",
+   "basis": "本机 skill Word 落版规则（图内不放图题）；语料抽取的图均为无图内题；paper_figure.py 默认不画 --title。"
+  },
+  {
+   "id": "caption.notes_placement",
+   "rule": "中文期刊可在图题下方写「注：…」（整图注），图注字号宜小于图题或字体轻于图题；表注在表下方。",
+   "evidence_type": "实测",
+   "basis": "语料实例：Digital 图2 下方「注：…条形图不可相互比较」；规范：CY/T 171 7.2.2（图元注在图号图题上方、整图注在图号图题下方，7.2.2.1；图注字号小于图题）。"
+  },
+  {
+   "id": "caption.length_limit",
+   "rule": "图注/图题不设统一硬上限、不截断；Nature 有 <250 words 与 ≤100 words 两种文档说法（不同文档/语境）；生成/检查器可配置 caption_max_words 仅警告（默认 null；Nature 可设 250 warn），按 venue 配置。",
+   "evidence_type": "规范",
+   "basis": "Nature brief guide / formatting 文档（G_feedback_F §9/§17）；CY/T 171 5.2.3.2 只要求准确简明；IEEE Manual 未给字数上限；G 二轮回传 #18。"
+  }
+ ],
+ "typography": [
+  {
+   "id": "typo.font_size_ieee-tran",
+   "rule": "IEEE Transactions/Journals：图中字体按最终印刷尺寸 8pt；字体用 Times New Roman / Helvetica / Arial / Cambria / Symbol。",
+   "evidence_type": "规范",
+   "basis": "IEEE Graphics FAQ / IEEE Author Guidelines（G_feedback_F §2；最终印刷 8pt、字体嵌入）。",
+   "authority_kind": "standard"
+  },
+  {
+   "id": "typo.font_size_ieee-access",
+   "rule": "IEEE Access 是**双栏**（不是单栏）：D 实测 37 篇 Access PDF 全 2-col（page 576×782.93pt、栏距 19.7pt、栏宽 241.2pt≈8.51cm、版心≈17.71cm、正文 9.96pt）；官方模板未取到。脚本 ieee-access 预设 single≈8.51cm / double≈17.71cm；图件字号 8pt 按 IEEE 图件指导保留（正文 9.96pt 注记）。",
+   "evidence_type": "实测",
+   "basis": "D_journal_profiles 实测 37 篇 Access（D 记录 columns 2-col 37；页 576×782.93pt；栏距 19.7pt；栏宽 241.2pt）；G 二轮复核对齐；IEEE 图件最终 8pt 见 IEEE Graphics FAQ（规范参考）。"
+  },
+  {
+   "id": "typo.font_size_nature",
+   "rule": "Nature 系列：图内文字 5–7pt、面板标签 8pt 粗体正体小写 a/b/c；字体 Arial 或 Helvetica；不要转曲、不要彩色文字。",
+   "evidence_type": "规范",
+   "basis": "Nature research figure guide（全文，G_feedback_F §2）。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "typo.font_size_zh-journal",
+   "rule": "中文期刊：图中文字常见 ≥6 号（约 7.5pt），个别要求约 8 磅；无全国统一硬规定，须按目标刊；脚本 zh-journal 预设 8pt 为本地默认。",
+   "evidence_type": "经验",
+   "basis": "CY/T 171 没有图内字号下限/分辨率规定（G §17）；G 语料/期刊实例（6 号≈7.5pt、个别约 8 磅）；本脚本默认 8pt。"
+  },
+  {
+   "id": "typo.font_family",
+   "rule": "英文：Nature→Arial/Helvetica；IEEE→Times New Roman/Helvetica/Arial/Cambria/Symbol。中文：常见宋体/黑体。脚本本地默认：英文 Times New Roman、中文 SimSun（缺失回退 SimHei/微软雅黑）。",
+   "evidence_type": "规范",
+   "basis": "Nature figure guide；IEEE TQE 模板（G_feedback_F §7）；GB/T 7713.2 附录 B 中文用宋体/黑体/楷体/仿宋（G §7）；实测本机 C:\\Windows\\Fonts 有 simsun/simhei/times/arial，matplotlib 可用。",
+   "authority_kind": "mixed"
+  },
+  {
+   "id": "typo.font_embed",
+   "rule": "矢量 PDF/EPS 嵌入 TrueType（Type 42 优先），不转曲；SVG 保留文字为文字；交付前用 pdffonts 查 emb=yes、PyMuPDF get_text 验证可提取。；字体嵌入/再分发许可因字体/出版商而异，投稿前按目标刊确认（SimSun/Times 为 Windows 字体）。",
+   "evidence_type": "规范",
+   "basis": "Nature 明示 Matplotlib.rcParams['pdf.fonttype']=42，嵌入 TrueType 2/42、不要转曲（G §7/§15）；脚本 apply_rc 设 pdf.fonttype=42、ps.fonttype=42、svg.fonttype='none'；实测 4 个示例 PDF：SimSun/TimesNewRomanPSMT 均 CID TrueType、emb=yes、uni=yes。；G #20：未找到 SimSun/Times 全球通用嵌入许可结论（G 非法律意见）；开源发布用 Fandol/Noto/TeX Gyre/Liberation。",
+   "authority_kind": "standard"
+  },
+  {
+   "id": "typo.line_width",
+   "rule": "数据线约 1.0–1.5pt，坐标轴/边框约 0.6–0.8pt；误差棒线宽与数据线协调（脚本默认 1.2pt 数据线 / 0.8pt 轴与误差棒）。",
+   "evidence_type": "经验",
+   "basis": "本机 Origin 风格技能（线条 1.0–1.5pt）；CSDN 问答给 0.5–0.7pt 线宽（G_research §6，非规范）；本脚本采用折中：数据线 1.2、轴/误差棒 0.8。"
+  },
+  {
+   "id": "typo.color_palette",
+   "rule": "色盲友好配色：默认 Okabe-Ito 8 色（#0072B2 #E69F00 #009E73 #CC79A7 #56B4E9 #D55E00 #F0E442 #000000）；避免红绿同用、避免 rainbow/jet；同一变量全文同色；建议 ≤6 色；灰度打印可辨。",
+   "evidence_type": "规范",
+   "basis": "Nature figure guide 推荐 Wong 2011（doi:10.1038/nmeth.1618）；PLOS TSRS Rule 6 不用默认 jet/rainbow；脚本 PALETTE 按 Okabe-Ito 顺序取色。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "typo.markers_linestyles",
+   "rule": "不要只用颜色区分序列：叠加 marker 形状（脚本循环 o/s/^/D/v/p/*/X）或线型；Origin 风格空心标记（白底彩边）；marker 约 4pt。",
+   "evidence_type": "经验",
+   "basis": "本机 Origin 风格（空心标记点、线宽）；Nature「keylines/keys 代替颜色描述」；脚本 line 默认 marker on、空心 marker、scatter 空心 marker。"
+  },
+  {
+   "id": "typo.axes_labels_units",
+   "rule": "坐标轴必须有轴线、刻度、轴名与单位（量/单位 或 量 (单位)）；无量纲指标写指标名或 %；图注/轴标签单位与正文/公式一致。",
+   "evidence_type": "规范",
+   "basis": "CY/T 171 6.5（标目/标值完整规范；量与单位形式）；Nature figure guide（axis names and units）；语料实例：t / s、时间/拍、Distance/pixel、Accuracy (%)、Recall、IoU、RAAE。",
+   "authority_kind": "mixed"
+  },
+  {
+   "id": "typo.ticks",
+   "rule": "刻度等距、线朝向统一（Origin 风格默认朝内）；默认关闭次刻度；对数轴只用 10^n 主刻度并关次刻度（不等距对数标值禁止）或按技能用断轴。",
+   "evidence_type": "经验",
+   "basis": "本机技能刻度等距硬规则（拿尺子量相邻主刻度像素距离必须相同 ±1px；对数轴用 10^n 且 minorticks_off）；脚本 tick_dir=in 默认、--logx/--logy 用 NullLocator 关次刻度。"
+  },
+  {
+   "id": "typo.spines_grid",
+   "rule": "默认无上/右边框（--spines open 可改 box）；默认无背景网格（--grid on 可开浅色虚线）；避免网格线/阴影/装饰（Nature 指南）。",
+   "evidence_type": "规范",
+   "basis": "Nature figure guide「avoid background gridlines...」；语料中 PID 图3/4 用虚线网格、ViT Fig.6 浅网格为旧习惯，不作为默认；脚本默认 spines=open、grid=off。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "typo.legend",
+   "rule": "多序列必须有图例（图内或图注说明）；图例无边框；图例不压数据；颜色/线型/标记语义一致。单序列可省图例。",
+   "evidence_type": "规范",
+   "basis": "PLOS TSRS Rule 4（captions are not optional）；Nature「keys/keylines 说明颜色」；语料实例：MPC 图3–5 图例 关系y_i/控制y_i、Faster R-CNN Fig.4、ViT Fig.6；脚本 legend frameon=False，auto=多序列显示。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "typo.dpi_formats",
+   "rule": "主图优先矢量 PDF/EPS/SVG（Nature 主图要矢量；不接受 png/jpeg/tiff 作 Nature 主图）；位图仅作预览/必要时：PNG 300dpi 只作预览，不承诺满足所有刊；IEEE 线图/含表 raster ≥600dpi、照片/彩色/灰阶≥300dpi；Elsevier halftone 300/组合500/线图1000dpi（按刊）；脚本 --formats 可选 pdf,png,eps,svg,tif（默认 pdf,png），按目标刊用 --dpi 设 300/600。",
+   "evidence_type": "规范",
+   "basis": "Nature figure guide；IEEE Graphics FAQ；Elsevier artwork（G_feedback_F §2）；脚本默认输出矢量 PDF + 300dpi PNG（--dpi 可 600），另出 CSV + meta。；G 二轮回传 #22：主图 PDF 矢量优先、PNG300 仅预览、IEEE raster 线图 600dpi；脚本增加 --formats（pdf,png,eps,svg,tif）。",
+   "authority_kind": "mixed"
+  },
+  {
+   "id": "typo.white_bg_rgb",
+   "rule": "RGB、白底、不透明（除非期刊要求透明）；文字不用彩色；对比度足够。",
+   "evidence_type": "规范",
+   "basis": "Nature figure guide（RGB、黑/白文字）；脚本 figure.facecolor/axes.facecolor white。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "typo.no_title_inside",
+   "rule": "论文图中不放图号/图题（由 caption 承担）；默认不画图内标题。",
+   "evidence_type": "经验",
+   "basis": "本机 skill Word 落版（图内不放图题）；语料图内无编号题；脚本 --title 默认为空。"
+  },
+  {
+   "id": "typo.final_size_contract",
+   "rule": "先按目标栏宽设物理尺寸（cm/mm），字号按最终印刷尺寸设定；脚本 savefig 不 tight 裁切（bbox_inches=None）保证 PDF 页面=配置宽×高，meta 记录实测 PDF 页面尺寸。",
+   "evidence_type": "规范",
+   "basis": "Nature figure guide 要求按最终尺寸设字体 5–7pt 且保留最终尺寸决定权；G 审计指出 tight bbox 会改变实际宽度；脚本已改 bbox_inches=None 并把实测尺寸写 meta（实测 line 8.0×5.8cm、bar 8.89×5.5cm 等精确）。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "typo.font_fallback",
+   "rule": "跨机/缺字体回退链：中文 SimSun→FandolSong→Noto Serif SC→SimHei→FandolHei→Noto Sans SC→Microsoft YaHei→DejaVu Sans；英文 Times New Roman→TeX Gyre Termes→Liberation Serif→Arial→Liberation Sans→Helvetica→DejaVu Sans；meta 记录 font_requested/font_fallback/fallback_from；投稿按目标刊字体，跨机/CI 用开源 fallback。",
+   "evidence_type": "经验",
+   "basis": "G 二轮回传 #20 实测 TeX Live 有 FandolSong/FandolHei-Regular.otf、texgyretermes-regular.otf，C:\\Windows\\Fonts 有 NotoSerifSC-VF/NotoSansSC-VF；脚本 _register_fallback_fonts + pick_font 实现，实测 --font NoSuchFontXYZ → SimSun（font_fallback=true, fallback_from=NoSuchFontXYZ）。"
+  },
+  {
+   "id": "typo.font_license",
+   "rule": "SimSun/Times New Roman 跨机可能缺失、嵌入/再分发许可因字体与出版商而异：投稿按目标刊字体并在许可上确认；开源发布/跨机复现用 Fandol/Noto/TeX Gyre/Liberation 等开源字体；本机 fallback 仅作兼容，不代表目标刊接受该字体。",
+   "evidence_type": "经验",
+   "basis": "G 二轮回传 #20（G 非法律意见）。"
+  }
+ ],
+ "error_bars_and_sample_size": [
+  {
+   "id": "err.when_required",
+   "rule": "有重复测量/统计推断的图必须画并定义误差棒；没有统计就不画、不编造。",
+   "evidence_type": "规范",
+   "basis": "Nature Portfolio 报告规范（G_feedback_F §4）；语料大量仿真图为单次确定性仿真无误差棒（PID、MPC、SA 柱），需以图注写明「仿真结果」。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "err.deterministic_simulation",
+   "rule": "单次确定性仿真可不画误差棒，但图注需写明「仿真/单次」；不得因要「显得完整」而造误差棒。",
+   "evidence_type": "经验",
+   "basis": "语料实例：PID 图3/4「解耦前后…阶跃响应」、MPC 图3–5「标称/增益失配/严重增益失配仿真结果」；无 n 声明；规范底线（不得编造数据）。"
+  },
+  {
+   "id": "err.definition_in_caption",
+   "rule": "误差棒定义写在 figure legend/图注：n（每组精确数字，不写范围）、误差棒是 SD 还是 SEM、中心量 mean/median、箱线图须定义 min/max/center/box/whiskers/percentiles；n<3 不推导统计量并删除误差棒；技术重复除非有理由不画误差棒；n≤5 建议画个体点。",
+   "evidence_type": "规范",
+   "basis": "Nature Portfolio 统计报告要求（G_feedback_F §4；URL 示例见 G_research）；语料实测图注里这类信息稀少（145 快照 standard deviation 5 条、200 trials 1 条、样本 11 条）——属语料不足而非规范放宽。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "err.csv_convention",
+   "rule": "误差列约定：对称误差 `<y>_sd / _sem / _ci95 / _err` 为 ± 半宽（y ± 值；_ci95 给 95%CI 半宽）；非对称 `<y>_errlo / _errhi` 为相对 y 的下/上误差量（**不是绝对上下界**，对应 matplotlib yerr=[lo,hi]）；同一 y 同时有对称与非对称 → 优先非对称并警告；只给一侧 → 警告并跳过该序列误差棒；meta 记录 error_mode（symmetric/asymmetric/one_sided_ignored/none）与 error_cols。",
+   "evidence_type": "经验",
+   "basis": "G 二轮回传 #19 建议扩展；paper_figure.py 的 resolve_err/build_yerr 已实现并实测 fig_asym_en（error_mode=asymmetric, cols=[y_errlo,y_errhi]）；单侧警告跳过。"
+  },
+  {
+   "id": "err.visual_style",
+   "rule": "误差棒 capsize 约 3pt、线宽约 0.8pt、与数据线同色（柱状图黑色）；误差棒不遮挡数据点。",
+   "evidence_type": "经验",
+   "basis": "脚本默认 errorbar capsize=3/elinewidth=0.8/capthick=0.8；Origin 风格细线；示例 fig_line_zh 可读。"
+  },
+  {
+   "id": "err.sample_size_display",
+   "rule": "n 与误差棒定义可写在图内小字，也必须在图注中可查到；样本量标签如 `n=5`、`N : 样本个数` 写清楚。",
+   "evidence_type": "规范",
+   "basis": "Nature Portfolio「written in figure legend」；语料实例：SA 图3.5 图题含 (N : 样本个数)、HRDRL 图4「5次独立训练」；G §4。",
+   "authority_kind": "guideline"
+  }
+ ],
+ "layout_and_width": [
+  {
+   "id": "layout.place_after_first_mention",
+   "rule": "插图宜随文编排，放在第一次提及图号的正文之后（先见文字后见图），不截断正文自然段、不跨章节；没有固定距离要求。",
+   "evidence_type": "规范",
+   "basis": "GB/T 7713.2—2022 5.4.5；CY/T 171—2019 7.1.1（G_feedback_F §8）。",
+   "authority_kind": "standard"
+  },
+  {
+   "id": "layout.place_corpus_evidence",
+   "rule": "语料实测：绝大多数图在正文被引用；文先图后的紧邻证据在 Word 转换件里约 1/3～1/2。",
+   "evidence_type": "实测",
+   "basis": "145 快照：1386 个唯一图中 1296 个（93.5%）正文至少引用一次；Word 144 个唯一图题块：紧邻前段 49（34.0%）、前 4 个非空段内 65（45.1%）、79（54.9%）前 4 段内无引用（可能引用更早或转换拆段；数字以 extras2.py 为准，stats_master.json 旧 docx_ref 152/54/79 已标旧）。"
+  },
+  {
+   "id": "layout.cross_column_rule",
+   "rule": "双栏：图宽 ≤ 版心 1/2 宜串文（单栏）；> 1/2 宜通栏（跨栏）；Word 跨栏用分节/跨栏段落/表格，LaTeX 用 figure*。",
+   "evidence_type": "规范",
+   "basis": "CY/T 171 7.3.1.1/2（G_feedback_F §8）；IEEE/Journals 按模板跨栏；G 提醒 Word 环绕方式是排版技术非期刊规范。",
+   "authority_kind": "standard"
+  },
+  {
+   "id": "layout.width_stats",
+   "rule": "语料宽/跨栏比例（raster 口径，供默认值参考）：双栏页约 31% 图跨两栏；跨栏图宽中位约 0.82 版心宽；单栏图宽中位约 0.40 版心宽；单栏版式页图宽中位约 0.77。",
+   "evidence_type": "实测",
+   "basis": "145 快照（只覆盖能配到整块 raster+图注清洗的 1143/1386 图，矢量图未纳入，不可外推）：双栏可配图 1045 张，跨两栏 324（31.0%）；跨栏宽中位 0.817（IQR 0.692–0.905）；单栏图 721 张宽中位 0.401（IQR 0.256–0.453）；单栏版式页 98 张宽中位 0.773（IQR 0.604–0.863）。"
+  },
+  {
+   "id": "layout.width_venues",
+   "rule": "目标刊宽优先：Nature 单栏 89mm / 双栏 183mm / 最大高 170mm；Elsevier 栏宽按 90/190mm；IEEEtran 单栏 21pc≈88.9mm、图形上限 7.16×8.8in（182×220mm）；IEEE Access 实测 单栏 8.51cm / 版心 17.71cm（D 37 篇，官方模板未取到）。这些是外部规范/实测，不是本机默认。",
+   "evidence_type": "规范",
+   "basis": "Nature figure guide；IEEE Graphics FAQ（7.16×8.8in）；G_feedback_F §2（Elsevier 90/190mm、IEEEtran 21pc）。；IEEE Access 更正：D_journal_profiles 37 篇全 2-col（576×782.93pt、栏距 19.7pt、栏宽 241.2pt、版心 502.1pt）。",
+   "authority_kind": "mixed"
+  },
+  {
+   "id": "layout.width_local_presets",
+   "rule": "脚本本地预设：zh-journal 单栏 8.0cm / 跨栏 16.0cm；ieee-tran 单栏 8.89cm(21pc) / 跨栏 18.2cm；ieee-access **双栏** 单栏 8.51cm / 跨栏 17.71cm（D 实测 37 篇 Access）；none 单栏 8.6cm；可用 --layout single|double 选宽度、--width-cm 精确覆盖。",
+   "evidence_type": "经验",
+   "basis": "本脚本 VENUE 表；G 二轮更正：IEEE Access 是双栏不是单栏（D 实测 37 篇 2-col：栏宽 241.2pt≈8.51cm、版心 17.71cm、正文 9.96pt；官方模板未取到）；zh-journal 8.0/16.0/8pt 仍为本地默认（非 CY/T/GB 原文）。"
+  },
+  {
+   "id": "layout.word_insertion",
+   "rule": "Word 落版：图片用上下型环绕（wdWrapTopBottom=4）、独占一个段落、图前留空段、图注紧接图片后；最终以导出 PDF 版式核对。",
+   "evidence_type": "经验",
+   "basis": "本机 skill Word 落版规则；G 补充这是 Word 排版技术不是期刊规范；docx 扫描显示图图片段多数默认对齐、图题紧随（间隔中位 1 段）。"
+  },
+  {
+   "id": "layout.figure_numbering_standard",
+   "rule": "图、表、公式分别用阿拉伯数字独立连续编号；图号与正文引用一致；期刊论文全文依序编号；学位论文可分章（图2.1/图4.3）；IEEE 表号用罗马数字 TABLE I。",
+   "evidence_type": "规范",
+   "basis": "GB/T 7713.2；CY/T 171 5.2.2.2/3（期刊宜全文连续，图书可分章）；IEEE Style Manual p15（TABLE I；题末一般不加句号）。",
+   "authority_kind": "standard"
+  },
+  {
+   "id": "layout.word_wrap_pdf_exact",
+   "rule": "脚本用 bbox_inches=None 保持精确物理宽度，并在 meta 记录实测 PDF 页面尺寸/PNG 像素；投稿前逐图核对目标栏宽。",
+   "evidence_type": "经验",
+   "basis": "G 审计实测 tight bbox 会把 8.0cm 变 7.97cm、8.89cm 变 8.85cm；已改为 bbox_inches=None 并实测 PDF=8.0×5.8cm、8.89×5.5cm、8.89×5.2cm、8.0×5.4cm。"
+  }
+ ],
+ "numbering_and_citation": [
+  {
+   "id": "num.figure_table_separate",
+   "rule": "图与表独立编号（图1/表1；Fig. 1/Table I）；编号按正文首次出现顺序连续；正文引用用同一编号。",
+   "evidence_type": "规范",
+   "basis": "GB/T 7713.2（图、表、数学式分别连续编号）；CY/T 171 5.2.2.1/2；IEEE 首次引用按编号顺序、正文用 `Fig.` 缩写（G §8）。",
+   "authority_kind": "standard"
+  },
+  {
+   "id": "num.intext_patterns_zh",
+   "rule": "中文正文引用常见：`如图X所示`、`图X所示/中/给出`、`见图X`、子图 `图X(a)`。",
+   "evidence_type": "实测",
+   "basis": "145 快照全文计数：图X所示/中/给出 110、如图X所示 80、见图X 7、图X(a) 44（正则含少量误命中，作量级参考）。"
+  },
+  {
+   "id": "num.intext_patterns_en",
+   "rule": "英文正文引用常见：`as shown in Fig. X`、`In/From/See Fig. X`、`Fig. X shows/illustrates…`；句首也用缩写 Fig.；分图 Fig. 1(a)。",
+   "evidence_type": "实测",
+   "basis": "145 快照全文计数：In/From/See Fig X 1165、as shown in Fig X 454、Fig X shows/illustrates 337；IEEE Manual p14（G §8）。"
+  },
+  {
+   "id": "num.panel_refs",
+   "rule": "引用具体面板用 `图3(a)` / `Fig. 1(a)`；图题中对 (a)(b) 逐项解释；面板字母与图内标注一致。",
+   "evidence_type": "规范",
+   "basis": "IEEE Manual（分图标注 (a)(b) 且在 caption 中说明，G §9）；语料实测 `图X(a)` 44 次。",
+   "authority_kind": "standard"
+  },
+  {
+   "id": "num.caption_prefix_counts",
+   "rule": "前缀实测分布用于格式校验：中文 `图N` 106 / `图 N` 82；英文 `Fig. N.` 879 / `Fig.N.` 49 / `FIGURE N.` 372 / `Figure N.` 2。",
+   "evidence_type": "实测",
+   "basis": "145 篇 PDF 快照图题正则统计（stats_master_r2.log）；`FIGURE N.` 主要来自 IEEE Access 风格期刊；`Fig.` 与编号间按目标刊模板。"
+  },
+  {
+   "id": "num.text_punctuation",
+   "rule": "中文图题不以句号结尾；英文图题大多以句点结尾；表题（IEEE）题末一般不加句号。",
+   "evidence_type": "实测",
+   "basis": "145 快照：中文句号结尾 0/188；英文句点结尾 87.9%（1302 条）；IEEE Style Manual p15 表题规则（G §9）。"
+  },
+  {
+   "id": "num.first_citation_order",
+   "rule": "正文首次引用图/表按编号顺序出现；不要先引图5 再引图3（除非投稿模板明确允许）；图号变更后同步正文全部引用。",
+   "evidence_type": "规范",
+   "basis": "IEEE Manual p14（all first citations of figures and tables must be in numerical order）；GB/T/CY/T 编号依序原则。",
+   "authority_kind": "standard"
+  }
+ ],
+ "source_license_and_ai": [
+  {
+   "id": "src.self_drawn",
+   "rule": "自绘示意图可按刊标「作者自绘」或不标；若基于他人数据/图/结构改编，必须引源并按许可要求致谢。",
+   "evidence_type": "经验",
+   "basis": "G_feedback_F §6（自绘可标注或按刊；改编需引源）；外部许可规则见下一行。"
+  },
+  {
+   "id": "src.reuse_permission",
+   "rule": "复用/改编受版权保护的图（非 CC/OA）：需取得许可（permission letter 随稿）并在图注写 `Reprinted with permission from [ref]`；改编写 `Adapted with permission from [ref]` 或 `Adapted from [ref]`；CC BY 无需许可但须署名+许可+标改动；仅 `[n]` 不能代替许可；IEEE 内复用需向 IEEE Xplore 申请并在 caption 末加被引文献编号。",
+   "evidence_type": "规范",
+   "basis": "Elsevier 期刊指南、Wiley Advanced Materials 指南、IEEE Manual p15（G_feedback_F §6）；语料中图注 `[n]` 常见（英文 239/1302、中文 13/188）但没有 permission 字样样本——不能把 `[n]` 当许可。",
+   "authority_kind": "mixed"
+  },
+  {
+   "id": "src.corpus_markers",
+   "rule": "语料中复现图注明 `(image from [n])` 或题末 `[n]`；颜色印刷说明用 `(电子版为彩图)`；未检出 Reprinted 字样。",
+   "evidence_type": "实测",
+   "basis": "145 快照：英文图注含 [n] 239/1302（18.4%）、中文 13/188（6.9%）；ViT 图2/3/5/8 `(image from [9]/[15]/[16])`；STGCN 图2–11；PLMKG 图6 `(电子版为彩图)`；Reprinted/Adapted 搜索 0。"
+  },
+  {
+   "id": "ai.policy",
+   "rule": "生成式 AI 图像政策：Elsevier 2026-08-18 允许 AI 辅助解释性图（flow chart/decision tree/timeline/schematic/experimental workflow）且须 AI 声明+图注披露；数据图严格（不得编造/改数据；可视化须直接由数据推导、可复现报告）；原始研究图像（显微/组织/印迹/影像/患者影像）严禁 AI 创建/编辑；通用生成式 AI 不得做 graphical abstract；Springer Nature「Generally no」有限例外且须标注；Nature Geoscience 不允许 AI 生成图像/视频。披露≠允许。",
+   "evidence_type": "规范",
+   "basis": "Elsevier 2026-08-18 更新政策；Springer Nature guidance；Nature Geoscience 社论 doi:10.1038/s41561-024-01475-5（G_feedback_F §5；arXiv 2603.16159 预印本说法与官方冲突，不引用）。",
+   "authority_kind": "policy"
+  },
+  {
+   "id": "ai.data_figures_only_code",
+   "rule": "本任务进入论文的图默认只走代码/矢量：数据图由原始数据经脚本生成（matplotlib/TikZ），是标准数据可视化、不是 AI-generated image；数据图绝不用扩散模型；生成式生图只做草稿/参考，或目标刊明文允许的解释性示意图并完成披露与人工核验；每投一刊先查最新 AI 政策。",
+   "evidence_type": "规范",
+   "basis": "Elsevier 政策区分数据可视化（直接由数据推导/可复现）与生成式图像；Nature/Springer 政策（G_feedback_F §5）；G 结论同。",
+   "authority_kind": "policy"
+  },
+  {
+   "id": "ai.caption_disclosure",
+   "rule": "若图由 AI 创建/编辑（限目标刊允许场景），须在图注披露并在稿件 AI 声明中说明；披露措辞按刊方，不自行发明官方模板。",
+   "evidence_type": "规范",
+   "basis": "Elsevier：AI 声明+若 AI 创建/编辑图像在图注披露（G_feedback_F §5）；示例措辞为 G 拟非官方模板。",
+   "authority_kind": "policy"
+  },
+  {
+   "id": "data_code_availability",
+   "rule": "对外规则按目标刊 Data/Code Availability 政策（Nature 要求 data availability + code availability statement；PLOS 有 Data/Code Availability 政策）；「图+CSV+脚本」是本任务自设可复现规范，不是所有期刊硬要求。",
+   "evidence_type": "规范",
+   "basis": "Nature Climate Change 2025 社论（data/code availability）；PLOS Computational Biology Code Availability；G_feedback_F §11；本脚本输出 CSV+meta 属本机自设。",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "src.csv_provenance",
+   "rule": "脚本 meta 记录 source_csv 路径与 sha256、series/n/error_type、实测 PDF 页面尺寸与 PNG 像素，便于图—数据—脚本溯源。",
+   "evidence_type": "经验",
+   "basis": "G 审计建议；本脚本已实现（meta 含 source_csv/source_csv_sha256/measurements）。"
+  },
+  {
+   "id": "src.no_fake_citation",
+   "rule": "不得编造引用/出处/许可；图注中的来源必须能对应真实文献或真实授权说明。",
+   "evidence_type": "经验",
+   "basis": "科研数据真实性底线（不许编造）；G 政策核查。"
+  },
+  {
+   "id": "src.metadata_fields",
+   "rule": "meta 支持可选来源/AI 声明字段：source.type∈{self_data,self_drawn,adapted,reprinted}（默认 self_data）；adapted/reprinted 建议给 license_ref 或 permission_ref + original_ref（缺失仅警告、不阻塞生成），有 original_ref 时给 credit_line 提示（Reprinted/Adapted with permission from [ref] 或 Adapted from [ref]）；ai_assisted/ai_generated 用于数据图按政策拒绝（exit≠0）；asserted_by=author——值为作者声明、非机器验证，由独立检查器统一查。",
+   "evidence_type": "经验",
+   "basis": "G 二轮回传 #23 建议；paper_figure.py 参数 --source-type/--license-ref/--permission-ref/--original-ref/--ai-disclosure/--asserted-by 实现并实测（adapted+permission_ref → credit_line \"Adapted with permission from [12]\"；ai_assisted 报错拒绝；ai_disclosure 字段写入 meta）。"
+  }
+ ],
+ "must_include": [
+  {
+   "id": "must.axis_labels_units",
+   "item": "坐标轴线、刻度、轴名与单位（量/单位）",
+   "evidence_type": "规范",
+   "basis": "CY/T 171 6.5；Nature figure guide",
+   "authority_kind": "mixed"
+  },
+  {
+   "id": "must.legend",
+   "item": "多序列图例（颜色/线型/标记含义）",
+   "evidence_type": "规范",
+   "basis": "PLOS TSRS Rule 4；Nature 指南",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "must.n_and_error_def",
+   "item": "有统计时的 n、误差棒定义（SD/SEM/CI）与中心量（图注）",
+   "evidence_type": "规范",
+   "basis": "Nature Portfolio 报告规范（G §4）",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "must.panel_labels",
+   "item": "面板标签 (a)(b)(c) 及图注逐项说明",
+   "evidence_type": "规范",
+   "basis": "IEEE Style Manual；语料实例 Endo 图1 等",
+   "authority_kind": "standard"
+  },
+  {
+   "id": "must.color_semantics",
+   "item": "颜色/线型语义（图例或图注说明）",
+   "evidence_type": "规范",
+   "basis": "Nature figure guide（keys/keylines）；PLOS TSRS",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "must.caption_below",
+   "item": "图题（图号+标题）在图下方；表题在表上方",
+   "evidence_type": "规范",
+   "basis": "CY/T 171 7.2.1.1；GB/T 7713.2 5.4.3/5.5.3",
+   "authority_kind": "standard"
+  },
+  {
+   "id": "must.source_note",
+   "item": "复用/改编图的来源与许可说明；AI 辅助示意图的披露（按刊）",
+   "evidence_type": "规范",
+   "basis": "Elsevier/Wiley/IEEE 许可要求；Elsevier AI 政策（G §5/§6）",
+   "authority_kind": "policy"
+  },
+  {
+   "id": "must.data_provenance",
+   "item": "原始数据/脚本可复现（本任务自设：PDF+PNG+CSV+meta）",
+   "evidence_type": "经验",
+   "basis": "本机可复现规范；Nature/PLOS 数据/代码可用性声明"
+  },
+  {
+   "id": "must.numbering_order",
+   "item": "图/表按正文首次引用顺序连续编号，引用一致",
+   "evidence_type": "规范",
+   "basis": "IEEE Manual p14；GB/T 7713.2；CY/T 171",
+   "authority_kind": "standard"
+  }
+ ],
+ "must_not_include": [
+  {
+   "id": "no.fabricated_data",
+   "item": "编造数据点/曲线/误差棒/样本量/显著性",
+   "evidence_type": "规范",
+   "basis": "科研数据真实性底线；Elsevier 数据图政策",
+   "authority_kind": "policy"
+  },
+  {
+   "id": "no.ai_data_image",
+   "item": "用扩散/生成式模型生成或修改数据图、显微/影像/原始研究照片",
+   "evidence_type": "规范",
+   "basis": "Elsevier（原始研究图像严禁 AI 创建/编辑）；Nature/Springer 政策",
+   "authority_kind": "policy"
+  },
+  {
+   "id": "no.fake_names_units",
+   "item": "自造方法名/模块名/单位；图与正文/表格/公式矛盾",
+   "evidence_type": "经验",
+   "basis": "科研诚信；语料图内名与正文一致（Faster R-CNN/SegNet 等）"
+  },
+  {
+   "id": "no.reuse_without_permission",
+   "item": "只用 [n] 引用而未获许可复用他人图",
+   "evidence_type": "规范",
+   "basis": "Elsevier/Wiley/IEEE（G §6）",
+   "authority_kind": "policy"
+  },
+  {
+   "id": "no.rainbow_redgreen",
+   "item": "rainbow/jet 色标、红绿同用、彩色文字、背景格线/阴影装饰",
+   "evidence_type": "规范",
+   "basis": "Nature figure guide；PLOS TSRS Rule 6/8",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "no.bad_chart",
+   "item": "3D 柱/饼图比较数量、柱图 y 轴截断/不从 0 起、面积/体积夸大",
+   "evidence_type": "规范",
+   "basis": "PLOS TSRS Rule 7；UK AF（bar from 0）",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "no.overlap_clip",
+   "item": "文字重叠、被边框/图例切断、缩到版心后字号不可读",
+   "evidence_type": "经验",
+   "basis": "Nature 指南「文字不重叠」；本机技能缩到 8cm 自检；脚本 tight_layout"
+  },
+  {
+   "id": "no.lowres_or_screenshot",
+   "item": "低清截图/位图当主图（Nature 不接受 png/jpeg/tiff 主图）",
+   "evidence_type": "规范",
+   "basis": "Nature figure guide（主图 vector）",
+   "authority_kind": "guideline"
+  },
+  {
+   "id": "no.fake_claim_origin",
+   "item": "把 matplotlib 仿 Origin 版式说成 Origin 导出；伪造软件/数据来源",
+   "evidence_type": "经验",
+   "basis": "本机 skill（origin_style.py 是仿版式）；科研诚信"
+  },
+  {
+   "id": "no.dual_axis_default",
+   "item": "默认双 y 轴（易误读）",
+   "evidence_type": "规范",
+   "basis": "UK AF 不推荐；语料有反例不盲从",
+   "authority_kind": "guideline"
+  }
+ ],
+ "figure_types_13": [
+  {
+   "id": "type1",
+   "name_zh": "架构图/框架图/模型结构图",
+   "name_en": "architecture/framework diagram",
+   "what": "方框/3D 块/箭头表示模块与数据流；模块名=正文方法名/缩写；可配操作图例；可复现标 (image from [n])",
+   "instances": [
+    "SegNet Fig.2 p4",
+    "Faster R-CNN Fig.2 p3",
+    "ViT 图5/图8 p6/p9",
+    "Endo 图3–7 p4–6",
+    "PEFT 图4–7 p6–9",
+    "Embodied 图3 p7",
+    "Power 图3–6 p4–7",
+    "CT 图1–2 p4–5"
+   ],
+   "evidence_type": "实测",
+   "basis": "语料 contact sheet 01–23 视觉抽看 + 图题统计（145 快照）"
+  },
+  {
+   "id": "type2",
+   "name_zh": "流程图/原理流程图",
+   "name_en": "flowchart",
+   "what": "矩形步骤框+分支+回环；步骤动词短语；黑白/浅色；图注 …流程图/Generic flow diagram",
+   "instances": [
+    "SA 图1.1 p15",
+    "BRATS Fig.11 p23",
+    "Endo 图4 p5",
+    "CT 图1 p4",
+    "Edu 图4 p7",
+    "Unify Fig.6 p6"
+   ],
+   "evidence_type": "实测",
+   "basis": "同上"
+  },
+  {
+   "id": "type3",
+   "name_zh": "分类树/分类图/路线图",
+   "name_en": "taxonomy/roadmap tree",
+   "what": "层级方框/括号树；根→类→子类→模型/文献；浅色分组；常宽可跨栏",
+   "instances": [
+    "PEFT 图1 p2",
+    "Embodied 图1 p3",
+    "STGCN 图1 p3",
+    "PLMKG 图1 p2",
+    "Unify Fig.7/8 p6–7",
+    "CNNs 图4 p2",
+    "OD20 Fig.2 p3"
+   ],
+   "evidence_type": "实测",
+   "basis": "同上"
+  },
+  {
+   "id": "type4",
+   "name_zh": "时间线/历程图",
+   "name_en": "timeline",
+   "what": "年份轴+事件/模型节点；可多泳道/符号图例（实心=开源等）；用颜色标注本文关注类",
+   "instances": [
+    "Chat2VIS Fig.1 p3",
+    "Unify Fig.2 p3",
+    "PEFT 图2 p3",
+    "ViT 图1 p3",
+    "OD20 Fig.2 p3, Fig.5–8 p7–10"
+   ],
+   "evidence_type": "实测",
+   "basis": "同上"
+  },
+  {
+   "id": "type5",
+   "name_zh": "结果曲线图",
+   "name_en": "result curves (line/CI/dual-y)",
+   "what": "轴名+单位；多序列图例；子面板 (a)(b)(c)；少量误差带/双 y 轴",
+   "instances": [
+    "PID 图3/4 p3–4",
+    "MPC 图3–5 p6–8",
+    "CT 图4 p10",
+    "LSTM Fig.4 p7",
+    "Faster R-CNN Fig.4 p9",
+    "ViT Fig.6 p8",
+    "LeNet Fig.5/6 p11–12",
+    "BRATS Fig.1 p2",
+    "OD20 Fig.3 p3"
+   ],
+   "evidence_type": "实测",
+   "basis": "同上"
+  },
+  {
+   "id": "type6",
+   "name_zh": "柱状图/条形图/表格化条形图",
+   "name_en": "bar / in-cell bar",
+   "what": "分组柱（黑白/斜线纹理）；y 轴从 0；图例/样本量；表格化条形图须注标准化与不可比较",
+   "instances": [
+    "Digital 图1 p9, 图2 p11（表格化条形图+注）",
+    "SA 图3.2/3.5 p52–54",
+    "Chat2VIS Fig.5–10 p8–11"
+   ],
+   "evidence_type": "实测",
+   "basis": "同上；图2 经原 PDF 回渲确认是 in-cell bars 非表格（更正记录）"
+  },
+  {
+   "id": "type7",
+   "name_zh": "散点图",
+   "name_en": "scatter",
+   "what": "点+拟合/标注；分组 marker/颜色；坐标指标/单位",
+   "instances": [
+    "SA 图2.2 p29, 图4.8 p66",
+    "CNNs 图5 p3",
+    "Chat2VIS Fig.5/6 p8"
+   ],
+   "evidence_type": "实测",
+   "basis": "同上"
+  },
+  {
+   "id": "type8",
+   "name_zh": "箱线图/分布图",
+   "name_en": "boxplot/distribution",
+   "what": "箱+须+中位；多面板；图注定义分位/须线/中位；样本量 n",
+   "instances": [
+    "LSTM Fig.3 p6",
+    "SA 图2.4–2.9 p35–37"
+   ],
+   "evidence_type": "实测",
+   "basis": "同上"
+  },
+  {
+   "id": "type9",
+   "name_zh": "热力图/云图/色标影像",
+   "name_en": "heatmap/contour/colorbar image",
+   "what": "连续色标+colorbar+单位；色盲友好；灰阶可辨；原始影像须真实",
+   "instances": [
+    "CT Fig.3/6 p8/p14–15",
+    "BRATS Fig.2/3/10 p7/8/21",
+    "SA 图4.6 p65",
+    "CNNs 图2/3 p2"
+   ],
+   "evidence_type": "实测",
+   "basis": "同上"
+  },
+  {
+   "id": "type10",
+   "name_zh": "示例图/示意插图",
+   "name_en": "illustration/schematic",
+   "what": "概念/关系/prompt/定义；非数据；术语与正文一致；复用标来源",
+   "instances": [
+    "Unify Fig.1/4/5 p2–4",
+    "Embodied 图2/4 p4/p8",
+    "PLMKG 图2/3 p3/p5",
+    "Edu 图1/2 p4/p6",
+    "BRATS Fig.4 p9",
+    "LSTM Fig.1 p2",
+    "MTL Fig.1–3 p2–5"
+   ],
+   "evidence_type": "实测",
+   "basis": "同上"
+  },
+  {
+   "id": "type11",
+   "name_zh": "照片/影像/实验结果图",
+   "name_en": "photo/imaging/results grid",
+   "what": "网格排列，行列标法/样本；子图标 (a)(b)；可加框/掩膜/色条；真实影像+300dpi",
+   "instances": [
+    "SegNet Fig.1/4 p2/p10",
+    "Faster R-CNN Fig.3/5/6 p4/p9/p11",
+    "Endo 图1/8–10 p2/p8–11",
+    "BRATS Fig.2/3/10 p7/8/21",
+    "LeNet Fig.3/4/7/8 p9–12"
+   ],
+   "evidence_type": "实测",
+   "basis": "同上"
+  },
+  {
+   "id": "type12",
+   "name_zh": "表格（三线表）",
+   "name_en": "three-line table",
+   "what": "顶线/表头线/底线；表题在上；表注在下；显著性/符号说明；表号独立",
+   "instances": [
+    "Digital 表1–4 p12–15",
+    "MPC 表1 p9",
+    "Faster R-CNN 多张 TABLE",
+    "基于大语言模型智能问答综述 26 表题"
+   ],
+   "evidence_type": "实测",
+   "basis": "语料表题统计 465 个/83 篇 + sheet 抽看"
+  },
+  {
+   "id": "type13",
+   "name_zh": "其他（截图/代码提示词/饼图/网络图/3D）",
+   "name_en": "screenshot/code/pie/network/3D",
+   "what": "截图/代码块（正式投稿应重绘）；饼图慎用；网络图需节点边图例；3D 需真实模型数据与坐标轴",
+   "instances": [
+    "Chat2VIS Fig.3/4 p6–7（UI 截图、Prompt/Code）",
+    "LSTM Fig.5 p7（6 类饼图）",
+    "Edu 图5 p10（认知网络）",
+    "STGCN 图6 p15",
+    "MTL Fig.2 p3",
+    "SA 图3.6/3.7 p55–56, 图4.4 p64"
+   ],
+   "evidence_type": "实测",
+   "basis": "同上"
+  }
+ ],
+ "script_contract": {
+  "script": "通用学术插件包/scripts/paper_figure.py",
+  "venue_presets": {
+   "zh-journal": {
+    "font_pt": 8.0,
+    "single_cm": 8.0,
+    "double_cm": 16.0,
+    "note": "本地默认，非 CY/T/GB 原文"
+   },
+   "ieee-tran": {
+    "font_pt": 8.0,
+    "single_cm": 8.89,
+    "double_cm": 18.2,
+    "note": "IEEEtran 单栏 21pc≈88.9mm；最终字号 8pt"
+   },
+   "ieee-access": {
+    "font_pt": 8.0,
+    "single_cm": 8.51,
+    "double_cm": 17.71,
+    "note": "双栏！D 实测 37 篇 Access（576×782.93pt，栏距 19.7pt，栏宽 241.2pt=8.51cm，版心 17.71cm，正文 9.96pt）；官方模板未取到；8pt 依图件指导"
+   },
+   "none": {
+    "font_pt": 8.0,
+    "single_cm": 8.6,
+    "double_cm": 17.0,
+    "note": "通用默认"
+   },
+   "ieee": {
+    "alias_of": "ieee-tran"
+   },
+   "nature": {
+    "alias_of": "none",
+    "note": "非 lead 三预设；仅参考 Nature figure guide，需手动 --font-size 7 --width-cm 8.9/18.3"
+   }
+  },
+  "error_suffixes": {
+   "_sd": "SD（对称 ±半宽）",
+   "_sem": "SEM（对称 ±半宽）",
+   "_ci95": "95% CI 半宽（对称）",
+   "_err": "通用对称误差",
+   "_errlo": "非对称下误差量（相对 y，非绝对界）",
+   "_errhi": "非对称上误差量（相对 y，非绝对界）"
+  },
+  "types": [
+   "line",
+   "bar",
+   "scatter",
+   "box"
+  ],
+  "outputs": [
+   "<stem>.pdf",
+   "<stem>.png",
+   "<stem>.csv",
+   "<stem>.meta.json"
+  ],
+  "defaults": {
+   "dpi": 300,
+   "spines": "open",
+   "grid": "off",
+   "tick_dir": "in",
+   "markers": "auto(on)",
+   "legend": "auto",
+   "bbox_inches": "none",
+   "formats": "pdf,png",
+   "error": "auto",
+   "source_type": "self_data"
+  },
+  "tested": {
+   "date": "2026-12-14",
+   "examples_dir": "_work/learn/F_tmp/fig_examples",
+   "examples": [
+    "fig_line_zh (zh-journal 8.0×5.8cm, SimSun)",
+    "fig_bar_en (ieee-tran 8.89×5.5cm, Times New Roman)",
+    "fig_scatter_en (ieee-tran 8.89×5.2cm)",
+    "fig_box_zh (zh-journal 8.0×5.4cm)",
+    "gtest_box (G test.csv, box)",
+    "fig_scatter_access (ieee-access --layout double 17.71×5.2cm)",
+    "fig_asym_en (errlo/errhi 非对称 → error_mode=asymmetric)",
+    "fig_formats_test (pdf,png,eps,svg,tif)",
+    "fig_fallback_test (--font NoSuchFontXYZ → SimSun fallback_from)",
+    "fig_adapted_test (adapted+permission → credit_line)"
+   ],
+   "pdf_fonts_check": "pdffonts: SimSun / TimesNewRomanPSMT / CID TrueType, emb=yes, sub=yes, uni=yes",
+   "pdf_text_extract": "PyMuPDF get_text 可取到轴标签/刻度（未转曲）",
+   "box_fix": "matplotlib 3.11.2 无 labels → tick_labels（旧版回退 labels），box exit=0",
+   "ai_refuse": "source-type ai_assisted 报错拒绝 exit=1",
+   "font_fallback": "实测 --font NoSuchFontXYZ → SimSun（font_fallback=true）"
+  },
+  "options_extra": {
+   "layout": "single|double（选 venue 宽档）",
+   "formats": "pdf,png,eps,svg,tif（默认 pdf,png）",
+   "source_fields": "source_type/license_ref/permission_ref/original_ref/ai_disclosure/asserted_by（可选，非阻塞；ai_assisted/ai_generated 数据图拒绝）",
+   "font_fallback": "SimSun→FandolSong→Noto Serif SC→…；Times New Roman→TeX Gyre Termes→Liberation Serif→…；meta 记 font_fallback/fallback_from"
+  }
+ },
+ "review_and_revision": {
+  "round2_audit_fixes": [
+   "stats_master.json 旧 docx_ref（152/54/79）标旧为 docx_ref_OLD_NOT_USED__see_extras2，采用 extras2 的 144/49/65/79",
+   "图题位置双口径：F 98.6%（277/281，42 篇清洗快照）vs D 当前 92.6%（939/1014，135 文件快照；早期 91.8% 已过时）",
+   "重复：md5 相同 3 组 + 同题不同字节 4 对 = 7 对；107 快照独立约 100 篇",
+   "pdfplumber 0.11.11 已装；TeX Live 2026 存在（lead_basics 旧说法已更正）",
+   "1011 vs 1109（现 1386 唯一图 vs 1490 图题行）双语口径已注明",
+   "paper_figure.py：box tick_labels 修复、venue 预设改为 ieee-tran/ieee-access/zh-journal/none、bbox_inches=None、meta 加 source_csv+sha256、实测 PDF 尺寸、pydeps 可由 PAPER_FIGURE_PYDEPS 覆盖、误差列对称半宽语义写明",
+   "G 第二轮审计（19:36 左右）：上述修复已回，待 G 复跑 box 复核"
+  ],
+  "g_round2_audit_fixes": [
+   "IEEE Access 更正为双栏（D 实测 37 篇：栏宽 8.51cm / 版心 17.71cm；脚本 VENUE 与 docstring/help 已改；不再「单栏」）",
+   "F_figures.md 主口径同步为 145 快照（188 中/1302 英图题、1386 唯一图、raster 1143、跨栏 31.0%、跨栏宽 0.817/单栏 0.401；旧 107 快照仅历史）",
+   "GB/T 7713.2 清华 URL 404 → 换 G_research §7.1 镜像并标注",
+   "evidence 分类：规范类加 authority_kind（standard/guideline/policy/mixed/local）+ sources.authority + authority_kind_legend，未改 lead 要求的三档 evidence_type",
+   "#18 图注不设硬上限/不截断，加 caption.length_limit（可配置 caption_max_words 仅警告）",
+   "#19 非对称误差：脚本实现 _errlo/_errhi（相对 y 误差量，非绝对界；yerr=[lo,hi]）；只给一侧警告跳过；同时存在优先非对称并警告；meta 记 error_mode",
+   "#20 字体 fallback：Fandol/Noto/TeX Gyre/Liberation 链 + meta font_fallback/fallback_from；加 typo.font_fallback/typo.font_license",
+   "#21 in-cell 标准化条：加 chart.in_cell_bar（默认禁用+有注例外，非一律禁止）",
+   "#22 主图矢量 PDF 优先、PNG300 仅预览、IEEE raster 600dpi；脚本加 --formats（pdf/png/eps/svg/tif）",
+   "#23 来源/AI 元数据字段（--source-type/--license-ref/--permission-ref/--original-ref/--ai-disclosure/--asserted-by）；adapted/reprinted 缺许可仅警告；ai_assisted/ai_generated 拒绝；加 src.metadata_fields",
+   "#24 13 类路由：加 figure_routing（关键词+多标签+兜底；其他拆 ui_screenshot/pie_ring/3d_surface/network）",
+   "脚本本轮实测：py_compile、4 类图 + access double + asym + formats + fallback + adapted + ai_refuse 全部通过"
+  ],
+  "status": "G 第二轮复验通过（figure_rules JSON 合法、paper_figure 四类图通过）；本轮按 G/lead 回改单完成，待 G 复核 Access 双栏与 F_figures 同步",
+  "round3_toolchain_research": {
+   "date": "2026-12-14",
+   "report": "_work/learn/F_figures_tech.md",
+   "changes": [
+    "新增 toolchain 规则组（13 条，含本机实测/官方文档/经验）",
+    "新增 script_boundaries（能/不能/P0-P2 路线）",
+    "记录本机软件/库/TeX 包/GPU 实测与 P0/P1 安装建议",
+    "新增 9 条疑惑（见 doubts_F.jsonl #25–#33）"
+   ]
+  },
+  "round4_p0_install": {
+   "date": "2026-12-14",
+   "lead_decisions": [
+    "批准 P0 安装 draw.io/Inkscape/Graphviz 到 E:\\academic-corpus\\安装的东西",
+    "TeX 缺包用 E 盘 TEXMFHOME + tlmgr --usermode，不改 D:\\texlive",
+    "draw.io 许可按官方 README GPLv3",
+    "商业软件不装",
+    "3 golden 基准",
+    "P1（Plotly+kaleido、Blender/PyVista/ParaView）先不装、命令入报告",
+    "胶片含义存疑",
+    "图标许可清单"
+   ],
+   "installed_and_verified": [
+    "draw.io 32.8.0 CLI（PDF/SVG/PNG）",
+    "Inkscape 1.4.4 CLI（SVG→PNG/PDF）",
+    "Graphviz 16.1.3 CLI（PDF/SVG/PNG）",
+    "TeX user tree pgfplots/standalone/forest/tcolorbox/makecell/multirow（xelatex 编译通过）"
+   ],
+   "golden": [
+    "fig1_architecture",
+    "fig2_results_multipanel",
+    "fig3_3d_schematic"
+   ],
+   "report": "_work/learn/F_figures_tech.md §1.4/§4.3–§4.6/§5.4/§8"
+  }
+ },
+ "authority_kind_legend": {
+  "standard": "国标/行业标准/期刊强制规范（GB/T 7713.2、CY/T 171/170、IEEE Manual/Graphics FAQ 等）",
+  "guideline": "权威指南/建议非强制（Nature figure guide、PLOS Ten Simple Rules、UK Analysis Function）",
+  "policy": "出版政策（AI、许可、数据可用性等）",
+  "mixed": "标准/期刊规范 + 权威指南混用",
+  "local": "本地默认/无外部依据"
+ },
+ "figure_routing": {
+  "note": "人工 checklist 可保留 13 类；自动路由建议 13 主类 + 关键词映射 + 允许多标签 + 低置信度兜底问人；「其他」类拆为 ui_screenshot / pie_ring / 3d_surface / network。",
+  "classes": {
+   "architecture": [
+    "架构",
+    "框架",
+    "结构图",
+    "模块",
+    "模型结构",
+    "encoder",
+    "decoder",
+    "architecture",
+    "framework",
+    "backbone"
+   ],
+   "flowchart": [
+    "流程",
+    "步骤",
+    "判定",
+    "流程示意图",
+    "flowchart",
+    "workflow",
+    "procedure",
+    "pipeline"
+   ],
+   "taxonomy": [
+    "分类",
+    "分类树",
+    "树",
+    "层级",
+    "taxonomy",
+    "hierarchy",
+    "roadmap"
+   ],
+   "timeline": [
+    "时间线",
+    "历程",
+    "里程碑",
+    "发展史",
+    "timeline",
+    "milestone",
+    "evolution"
+   ],
+   "result_curve": [
+    "曲线",
+    "变化",
+    "趋势",
+    "响应",
+    "收敛",
+    "loss",
+    "accuracy",
+    "curve",
+    "response",
+    "convergence"
+   ],
+   "bar": [
+    "柱状",
+    "条形",
+    "比较",
+    "对比",
+    "bar",
+    "column",
+    "comparison",
+    "in-cell",
+    "表格化条形"
+   ],
+   "scatter": [
+    "散点",
+    "相关",
+    "scatter",
+    "correlation"
+   ],
+   "box": [
+    "箱线",
+    "分布",
+    "箱线图",
+    "直方",
+    "boxplot",
+    "box plot",
+    "distribution",
+    "violin"
+   ],
+   "heatmap": [
+    "热图",
+    "云图",
+    "色标",
+    "heatmap",
+    "contour",
+    "colorbar",
+    "map",
+    "slice"
+   ],
+   "illustration": [
+    "示意",
+    "示例",
+    "概念",
+    "illustration",
+    "schematic",
+    "example",
+    "prompt",
+    "diagram"
+   ],
+   "photo": [
+    "照片",
+    "影像",
+    "重建结果",
+    "检测结果",
+    "视觉效果",
+    "photo",
+    "image",
+    "qualitative",
+    "reconstruction",
+    "visual results"
+   ],
+   "table": [
+    "表格",
+    "三线表",
+    "table",
+    "变量定义",
+    "回归结果"
+   ],
+   "ui_screenshot": [
+    "截图",
+    "界面",
+    "UI",
+    "Streamlit",
+    "screenshot"
+   ],
+   "pie_ring": [
+    "饼图",
+    "环形图",
+    "占比",
+    "pie",
+    "donut",
+    "ring"
+   ],
+   "3d_surface": [
+    "3d",
+    "3D",
+    "曲面",
+    "有限元",
+    "mesh",
+    "surface",
+    "云图3D"
+   ],
+   "network": [
+    "网络图",
+    "图结构",
+    "元路径",
+    "认知网络",
+    "network graph",
+    "graph",
+    "metapath"
+   ]
+  },
+  "multi_label": true,
+  "fallback": "低置信度/关键词冲突时兜底问人；先自验边界样本：架构 vs 网络、热图 vs 3D、UI 截图 vs 示意图、in-cell vs 柱状图。",
+  "evidence_type": "经验",
+  "basis": "G 二轮回传 #24 示例关键词表；F 按 13 类语料实例整理。"
+ },
+ "toolchain": {
+  "meta": {
+   "generated_at": "2026-12-14",
+   "research_file": "_work/learn/F_figures_tech.md",
+   "note": "工具链选择与本地安装建议；本地状态均为 2026-12-14 实测（命令/目录/库探针），价格/许可以官方页面 2026-12-14 抓取为参考，会变化；软件功能未装未实测的部分标「未验证」。",
+   "local_snapshot": {
+    "installed": [
+     "Microsoft Office Word/Excel/PowerPoint (Office16, COM ProgIDs OK)",
+     "WPS Office",
+     "TeX Live 2026 (pdflatex/xelatex/lualatex/pdftoppm/pdffonts/tlmgr; TikZ core works; missing pgfplots, standalone, forest, tcolorbox, tikz-cd, pgfplotstable, makecell, multirow...)",
+     "matplotlib 3.11.2 + seaborn 0.13.2 + numpy 2.5.4 + scipy 1.18.1 + Pillow 13.0.0 (pydeps)",
+     "plotly 6.7.0 (Anaconda only), sklearn/skimage/statsmodels/sympy/imageio/tifffile/networkx/win32com (Anaconda only)",
+     "python-pptx 1.0.2, python-docx, openpyxl, PyMuPDF/pdfplumber/pypdf, networkx (pylibs)",
+     "mermaid-cli + Edge",
+     "archify",
+     "node v24.21.0",
+     "winget v1.30.320",
+     "NVIDIA RTX 4060 Laptop 8GB GPU",
+     "pandoc",
+     "draw.io 32.8.0 desktop: E:\\academic-corpus\\安装的东西\\drawio\\draw.io\\draw.io.exe; CLI -x -f pdf/svg/png --disable-update verified exit 0",
+     "Inkscape 1.4.4 (dcaf3e7, 2026-05-05): E:\\academic-corpus\\安装的东西\\inkscape\\PFiles64\\Inkscape\\bin\\inkscape.com; --version OK; SVG->PNG/PDF exports exit 0",
+     "Graphviz 16.1.3 (20261206.1658): E:\\academic-corpus\\安装的东西\\graphviz\\Graphviz-16.1.3-win64\\bin\\dot.exe; -Tpdf/-Tsvg/-Tpng exit 0 with BOM-less UTF-8 .dot",
+     "TeX user tree E:\\academic-corpus\\安装的东西\\texmf (TEXMFHOME): tlmgr --usermode installed pgfplots (+pgfplotstable.sty), standalone, forest, tcolorbox, makecell, multirow; pgfplots/standalone/ctex xelatex compile OK; D:\\texlive untouched"
+    ],
+    "not_installed": [
+     "Origin/OriginPro",
+     "MATLAB",
+     "GraphPad Prism",
+     "Adobe Illustrator",
+     "Microsoft Visio",
+     "Blender",
+     "ParaView/pvpython/VTK/PyVista",
+     "Cytoscape/Gephi",
+     "PyMOL/ChimeraX/RDKit",
+     "GIMP",
+     "ImageMagick",
+     "LibreOffice",
+     "ImageJ/Fiji",
+     "Chrome (only Edge)",
+     "kaleido",
+     "git command",
+     "tectonic (only zip, unverified)",
+     "Origin/OriginPro",
+     "MATLAB",
+     "GraphPad Prism",
+     "Adobe Illustrator",
+     "Microsoft Visio",
+     "BioRender (web only)",
+     "Blender",
+     "ParaView/pvpython/VTK/PyVista",
+     "kaleido/Chrome (Edge only)",
+     "ImageJ/Fiji",
+     "PyMOL/ChimeraX/RDKit"
+    ]
+   },
+   "install_note": "2026-12-14 23:xx lead 批准 P0 安装：draw.io/Inkscape/Graphviz 到 E:\\academic-corpus\\安装的东西\\<tool>\\；TeX 缺包装 E 盘用户树（不动 D:\\texlive）；商业软件按裁决不装；P1 未装，命令见 F_figures_tech.md §4.5。"
+  },
+  "rules": [
+   {
+    "id": "toolchain.data_figures",
+    "rule": "数据图首选可复现的代码路线（matplotlib/seaborn；复杂/交互/3D 可加 plotly、PyVista/VTK）；需要 GUI 统计分析与交互探索时再用 Origin/GraphPad Prism/MATLAB；主图先用代码出，再用矢量编辑器（Inkscape/Illustrator）精修。",
+    "evidence_type": "经验",
+    "basis": "规范要求可复现/数据真实（本文件 data/ai 规则）；本机 matplotlib/seaborn 已实测；Origin/Prism/MATLAB 官方页面（价格/功能）见 F_figures_tech.md §3/§7；本机三者均未装。"
+   },
+   {
+    "id": "toolchain.schematics",
+    "rule": "架构/流程/分类/时间线终稿用矢量工具：draw.io 桌面（已装 32.8.0，CLI -x 导出 PDF/SVG/PNG 实测）、TikZ/LaTeX（texmf 用户树已补 pgfplots/standalone/forest/tcolorbox，xelatex 实测）、Inkscape（已装 1.4.4，CLI 转换实测）、PowerPoint/WPS；mermaid/archify 仅草稿。",
+    "evidence_type": "经验",
+    "basis": "Nature 主图需 vector；drawio README 官方 GPLv3 + CLI；Inkscape manpage CLI；本机 mermaid/archify 已装但仅草稿；draw.io/Inkscape/Illustrator 未装；TeX 基础 TikZ 实测可编译、缺包已列。；2026-12-14 第三轮已安装并实测（§1.4/§4.3 golden 1/3）。"
+   },
+   {
+    "id": "toolchain.networks",
+    "rule": "网络拓扑/图结构：自动布局用 Graphviz（已装 16.1.3，dot CLI 实测 PDF/SVG/PNG）或 networkx+matplotlib；大规模/生物网络用 Cytoscape（LGPL，py4cytoscape/CyREST）或 Gephi（GUI）；yEd 不允许自动化流程。",
+    "evidence_type": "经验",
+    "basis": "Graphviz 官方下载/许可页（EPL-2.0）；Cytoscape 手册 LGPL + py4cytoscape 教程；yEd 厂商答复不允许自动化（检索摘要）；本机 networkx+matplotlib 可用，Graphviz/Cytoscape/Gephi 未装。；Graphviz 16.1.3 已装并实测（dot -Tpdf/-Tsvg/-Tpng exit 0，BOM-less dot 文件）。"
+   },
+   {
+    "id": "toolchain.concept_icons",
+    "rule": "概念/图标/生医示意：BioRender（图标库丰富，网页，付费含出版权利、免费版 No commercial use or publication，无公开 CLI/API）或 Illustrator/Inkscape/PowerPoint/draw.io + 开放许可图标库（注意每个图标许可/署名）；TikZ 做数学/概念示意。",
+    "evidence_type": "规范",
+    "basis": "BioRender 官方 pricing 页（2026-12-14 抓取：Free 不可发表；Academic Individual $35/月起；Lab $99/月 5 席；学生 .edu 折扣）；无 CLI/API 为未查到；开放图标库许可需逐项核对。"
+   },
+   {
+    "id": "toolchain.real_images",
+    "rule": "真实照片/显微/影像只能来自真实数据；拼接/测量/伪彩用 ImageJ/Fiji 或 Pillow/OpenCV/scikit-image，组版用 Inkscape/Illustrator/PowerPoint；严禁生成式 AI 创建/修改原始研究图像。",
+    "evidence_type": "规范",
+    "basis": "Elsevier/Springer Nature/Nature Geoscience 的 AI 图像政策（本文件 ai 规则/G_feedback_F.md §5）；本机 Pillow/OpenCV/scikit-image 可用，ImageJ/Fiji 未装。"
+   },
+   {
+    "id": "toolchain.molecular",
+    "rule": "分子 2D/3D：RDKit（开源 Python，可 pip）；出版级 3D 分子用 PyMOL/ChimeraX 但须核对许可（Edu-PyMOL 免费限教育、发表属专业工作需付费许可；ChimeraX 学术免费/商业需商业许可）；ChemDraw/其他商业软件按机构许可。",
+    "evidence_type": "规范",
+    "basis": "PyMOL 官网及 Edu PyMOL FAQ；ChimeraX 官方邮件列表回复；RDKit 开源（本机未装）；本机均未安装。"
+   },
+   {
+    "id": "toolchain.scientific_3d",
+    "rule": "科学 3D（CFD/FEA 云图/等值面/体积/曲面）：ParaView（GUI+pvpython+pvbatch）/ VTK / PyVista；风格化 3D 插画/3D 图标/胶片感渲染：Blender（GPL，bpy，`-b -P` 后台；本机 RTX 4060 8GB 可支撑 GPU 渲染，待装后实测）；matplotlib mplot3d 仅作简单 3D。",
+    "evidence_type": "经验",
+    "basis": "ParaView 官方下载页列出 pvpython/pvbatch/pvserver；Blender GPL + 检索到的 CLI 用法（官方文档抓取 403 未核）；本机无这些软件，GPU/磁盘已实测。"
+   },
+   {
+    "id": "toolchain.composition",
+    "rule": "组合图/最终美化：Illustrator（行业默认）、Inkscape（免费替代）、PowerPoint/WPS（已有）、LaTeX（subcaption 可用，standalone 缺）；统一面板标签/字号/色板/对齐/留白，混合矢量+300dpi 图像时保留可编辑文字与字体嵌入；最终导出 PDF/EPS 并按目标刊检查。",
+    "evidence_type": "经验",
+    "basis": "语料组合图（CT Fig.6、Faster R-CNN Fig.4、BRATS、Endo 图2 等）视觉抽看；本机 PowerPoint/WPS、LaTeX subcaption、matplotlib 可用，缺 Inkscape/Illustrator/standalone。"
+   },
+   {
+    "id": "toolchain.local_install_priority",
+    "rule": "P0 已装并验收（2026-12-14）：draw.io 32.8.0 桌面、Inkscape 1.4.4、Graphviz 16.1.3、TeX 缺包（E 盘用户树）；P1 未装（lead 裁决）：Blender、PyVista/VTK/ParaView、plotly+kaleido、RDKit、ImageJ/Fiji；商业软件（Origin/MATLAB/Prism/Illustrator/Visio/BioRender）不装。",
+    "evidence_type": "实测",
+    "basis": "本机实测（§1.4 第三轮）：drawio -x PDF/SVG/PNG exit 0；inkscape --version 1.4.4 + SVG->PNG/PDF exit 0；dot -V 16.1.3 + pdf/svg/png exit 0；xelatex pgfplots exit 0；golden 3 张已产出（§4.3）。"
+   },
+   {
+    "id": "toolchain.automation_cli",
+    "rule": "Agent 可调用路径：matplotlib/seaborn（脚本）、draw.io（`drawio -x -f svg/pdf -o`）、Inkscape（`--export-type`/`--actions`/`--shell`）、Graphviz（`dot -T...`）、TikZ（pdflatex/xelatex）、Blender（`-b -P`，待测）、ParaView（pvpython/pvbatch）、Office（PowerShell/Anaconda win32com、python-pptx）、Origin（COM / originpro 包，需许可）、MATLAB（-batch，需许可）、Prism（`Prism.exe @script.pzc`，需 Windows+许可）、Illustrator（COM DoJavaScriptFile/JSX，需 Windows+订阅）；BioRender 未查到 CLI/API。 已实测：drawio -x -f pdf/svg/png --disable-update；inkscape --export-type=png/pdf；dot -Tpdf/-Tsvg/-Tpng；xelatex（E 盘 TEXMFHOME）。",
+    "evidence_type": "经验",
+    "basis": "drawio README/Inkscape manpage/Graphviz 文档/Origin externalpython 文档/Prism 用户指南/Illustrator 社区资料/本机 Office COM 实测；未装工具的自动化未在本机实测。；2026-12-14 第三轮本机实测通过（draw.io 32.8.0 / Inkscape 1.4.4 / Graphviz 16.1.3 / xelatex+pgfplots）。"
+   },
+   {
+    "id": "toolchain.tex_packages",
+    "rule": "本机 TeX Live 2026：TikZ 基础可编译（英文 pdflatex、中文 xelatex+ctex 实测通过）；已用 TEXMFHOME=E:\\academic-corpus\\安装的东西\\texmf + tlmgr --usermode 安装 pgfplots（含 pgfplotstable.sty）、standalone、forest、tcolorbox、makecell、multirow；缺包处理不改 D:\\texlive。",
+    "evidence_type": "实测",
+    "basis": "2026-12-14 第三轮：tlmgr --usermode init-usertree + install（pgfplotstable 提示 not present 但文件随 pgfplots 提供；--no-doc 非本版选项）；kpsewhich 命中；pgf_test.tex 与 golden 3（pgfplots 3D）xelatex exit 0。"
+   },
+   {
+    "id": "toolchain.plotly_kaleido",
+    "rule": "Plotly 静态导出（PNG/JPEG/WebP/SVG/PDF）需 Kaleido >=1.0.0 与 Chrome/Chromium（Kaleido 1.0 起不自带 Chrome；其他 Chromium 可设 BROWSER_PATH 尝试，未保证）；WebGL trace 导 SVG/PDF 含嵌入位图；本机 plotly 6.7.0 仅 Anaconda、无 kaleido、无 Chrome（仅 Edge）；印刷终稿仍优先 matplotlib/矢量。",
+    "evidence_type": "规范",
+    "basis": "plotly.py 官方静态导出文档（GitHub raw 2026-12-14 抓取）；本机库/浏览器实测（§1）。"
+   },
+   {
+    "id": "toolchain.licenses_pricing",
+    "rule": "商业软件（2026-12-14 核查参考）：Origin 学术商店需学校/院系购买与学术资格（OriginPro 2027 永久 $1,020；OriginPro 年订 $340；Origin 年订 $270）；GraphPad Prism 学术个人 $265/yr（学生 $142/yr）起；MATLAB 学生/家庭年订（地区价有差异）；Adobe 学生/教师折扣在 Creative Cloud Pro（单应用学生折扣未获官方确认）；Visio Plan 2 约 USD 15/用户/月（按年，地区价）；BioRender 付费学术 $35/月起、免费版不可发表；价格会变，购买前查官方。",
+    "evidence_type": "规范",
+    "basis": "OriginLab store / GraphPad how-to-buy / BioRender pricing 抓取；MATLAB/Adobe/Visio 为检索摘要/区域页；未在本地验证。"
+   },
+   {
+    "id": "toolchain.golden_benchmarks",
+    "rule": "已定 3 个 golden 验收基准：①架构图（draw.io 32.8.0 CLI，fig1_architecture）；②结果曲线多面板（matplotlib+gridspec 自定义脚本，Inkscape 1.4.4 导出验证，fig2_results_multipanel）；③3D/示意组合（TikZ+pgfplots+xelatex，fig3_3d_schematic）；均存 _work/learn/F_tmp/golden/。P0 工具能出「结构/数据/矢量 3D」骨架；样本级 3D 图标堆叠/插画/渲染质感仍需 P1（Blender/图标库）或付费工具。",
+    "evidence_type": "实测",
+    "basis": "golden 文件与命令实测（F_figures_tech.md §4.3/§8）；样本对比来自 F_figures.md §2 的 23 篇抽看。"
+   },
+   {
+    "id": "toolchain.icons_license",
+    "rule": "图标/模板来源须逐项核对许可：BioRender 免费版禁止发表/商用、付费版（Academic Individual $35/月起）含出版权利且无 CLI/API；BioIcons 每图标许可不同（CC BY/CC BY-SA/CC0/MIT/BSD-3，以 manifest 为准）；SciDraw 上传者选 CC-BY 4.0 或 CC0；Font Awesome Free 图标 CC BY 4.0（字体 SIL OFL 1.1）；Flaticon 免费需署名+外链、Premium 付费免署名；Noun Project 以当前资产条款为准；Tabler MIT / Lucide ISC 免署名；Wikimedia Commons 逐文件许可；Unsplash 免费商用/免署名但受条款限制；其余（Material Symbols/Icons8/Openclipart/draw.io 内置库/FontAwesome Pro/BioRender 模板条款）未核、不默认用。优先 CC0/MIT/ISC/BSD；CC BY 必署名（作者/URL/许可/改动）；CC BY-SA 慎用；仅教育/非商用不得用于发表。",
+    "evidence_type": "规范",
+    "basis": "F_figures_tech.md §4.4 与 §8 所列来源（2026-12-14 检索摘要/官方页）：BioRender pricing、BioIcons/bioicons.com、SciDraw licensing/terms、Font Awesome Free license、Flaticon pricing、Noun Project License 2026-03-25、Tabler/Lucide 许可、Commons Licensing、Unsplash help；未核项已标。"
+   },
+   {
+    "id": "toolchain.commercial_verdict",
+    "rule": "商业软件（Origin/MATLAB/GraphPad Prism/Adobe Illustrator/Visio/BioRender）按 lead 裁决不装；需机构授权/有成本；替代：Origin/Prism→matplotlib+seaborn+scipy/statsmodels；MATLAB→Python（numpy/scipy/matplotlib）；Illustrator→Inkscape；Visio→draw.io；BioRender→BioIcons/SciDraw/Inkscape（许可按上条，丰富度会下降）。",
+    "evidence_type": "经验",
+    "basis": "lead 第三轮裁决；价格/许可见 F_figures_tech.md §3/§4.6；替代工具已在本机实测。"
+   },
+   {
+    "id": "toolchain.film_ambiguous",
+    "rule": "「胶片」含义存疑（lead 已确认）：可能指①胶片/显微扫描影像（真实数据+ImageJ/Fiji+扫描）；②电影级/胶片感渲染（Blender Cycles+色彩管理/LUT）；③传统胶片拍摄。报告不擅自定论；若指②需 P1 装 Blender 并实测。",
+    "evidence_type": "经验",
+    "basis": "lead 裁决「含义不明，报告注明存疑即可」；F_figures_tech.md §2.6/§4.6。"
+   }
+  ],
+  "p1_commands_not_installed": [
+   "Plotly+kaleido: & D:\\anaconda3\\python.exe -m pip install --upgrade kaleido; set BROWSER_PATH to Edge or install Chrome; px.bar(...).write_image(...)",
+   "Blender portable: download from blender.org/download, extract to E:\\academic-corpus\\安装的东西\\blender\\; test blender.exe -b -P script.py (official docs fetch 403; measure after install)",
+   "PyVista/VTK: D:\\anaconda3\\python.exe -m venv E:\\...\\venvs\\pv; pip install numpy pyvista vtk; test pv.OFF_SCREEN=True",
+   "ParaView: paraview.org/download (GUI+pvpython+pvbatch+pvserver); extract/install to E; test pvpython (Windows headless unverified)",
+   "RDKit: pip install rdkit (light)",
+   "ImageJ/Fiji: download Fiji zip; ImageJ-win64.exe --headless macro"
+  ]
+ },
+ "script_boundaries": {
+  "script": "通用学术插件包/scripts/paper_figure.py",
+  "current_capabilities": [
+   "line",
+   "bar (grouped)",
+   "scatter",
+   "box (wide)",
+   "multi-series",
+   "symmetric error bars (_sd/_sem/_ci95/_err)",
+   "asymmetric error bars (_errlo/_errhi)",
+   "Okabe-Ito palette + markers",
+   "venue presets zh-journal/ieee-tran/ieee-access/none",
+   "layout single|double",
+   "font fallback (SimSun→FandolSong→Noto Serif SC→…; Times→TeX Gyre Termes→Liberation Serif→…)",
+   "bbox_inches=None exact PDF size",
+   "formats pdf,png,eps,svg,tif",
+   "source/license metadata (--source-type/--license-ref/--permission-ref/--original-ref/--ai-disclosure/--asserted-by)",
+   "meta with source_csv+sha256, measurements, error_mode, fallback"
+  ],
+  "missing_capabilities": [
+   "heatmap/colorbar",
+   "radar/polar",
+   "3D (surface/mesh/contour/volume)",
+   "pie/donut/stacked/area",
+   "hist/violin/density",
+   "multi-panel/GridSpec/(a)(b)(c)/shared axes",
+   "annotations/arrows/text boxes/inset/zoom",
+   "twinx/secondary axis",
+   "images/photo grids/PDF embedding",
+   "schematics/architectures/flows/networks/icons",
+   "composition/vector editing",
+   "title style presets/QC overlap detection",
+   "tables/in-cell bars",
+   "molecular/3D render"
+  ],
+  "upgrade_roadmap": {
+   "P0": "extend plot types (heatmap/hist/violin/pie/stacked/area/radar/3d), panels(GRID), annotations/arrows/inset/colorbar/twinx(warn)/image embedding; unify templates",
+   "P1": "toolchain pipeline: draw.io templates + Inkscape export/compose, DOT→Graphviz, TikZ→XeLaTeX, PDF composition, preflight checks, icon library",
+   "P2": "3D: Blender script/PyVista/ParaView; molecular RDKit/PyMOL; real images ImageJ path"
+  },
+  "reality_check": "Script alone can reach sample-level DATA figures, but sample-level architecture/flow/3D/photo composition requires the external toolchain (draw.io/Inkscape/TikZ/PowerPoint/PyVista/Blender/Office images); no free one-click tool reproduces BioRender/Illustrator-level icon library/illustration; prioritize P0/P1 per lead.",
+  "evidence_type": "经验",
+  "basis": "实测脚本功能与 G 审计；样本类型边界来自 F_figures.md §2（23 篇/150 图块）+ F_figures_tech.md §2/§5。",
+  "third_round_findings": {
+   "golden2_requires_beyond_current": [
+    "multi-panel GridSpec + panel labels",
+    "shared legend",
+    "fill_between CI band",
+    "grouped bar + error bars",
+    "scatter + regression line",
+    "boxplots with consistent palette"
+   ],
+   "current_positioning": "单面板简单数据图规范化生成器（line/bar/scatter/box）；样本级组合图需 P0 扩展或外部脚本/工具链",
+   "p0_acceptance": "能用配置/模板复现 golden_results_multipanel（输出 PDF+PNG+CSV+meta 且通过 preflight）",
+   "p1_pipeline": "drawio XML 生成 + CLI 导出；Inkscape 导出/组合；DOT→Graphviz；TikZ 模板→xelatex（TEXMFHOME 已配）；PDF 拼版（PyMuPDF/LaTeX standalone）；preflight（pdffonts/pdfinfo/PyMuPDF 文本）",
+   "golden_gap": "架构/3D/插画的美术级质感需 P1 Blender/图标库或付费 Illustrator/BioRender",
+   "evidence_type": "经验",
+   "basis": "golden 1–3 实测与 F_figures_tech.md §4.3/§5.4"
+  }
+ },
+ "golden_benchmarks": {
+  "note": "第三轮 3 个样本级图型验收基准；文件在 _work/learn/F_tmp/golden/；均实测产出（数据为合成演示，脚本/图内注明，不冒充真实论文结果）。",
+  "benchmarks": [
+   {
+    "id": "golden_architecture",
+    "type": "架构图",
+    "files": [
+     "fig1_architecture.drawio",
+     "fig1_architecture.pdf",
+     "fig1_architecture.svg",
+     "fig1_architecture.png"
+    ],
+    "toolchain": "draw.io 32.8.0 CLI + 脚本生成的 .drawio XML (make_fig1_drawio.py)",
+    "achieved": "四阶段分组、9 个语义色圆角模块、正交箭头+标签、图例、中文；PDF 870.96×517.92pt、SVG、PNG 2255×1279",
+    "gap": "无 3D 特征图块/图标/插画；精修与样本级仍有差距（需 Blender/图标库/Illustrator/BioRender）",
+    "evidence_type": "实测",
+    "basis": "2026-12-14 实测 drawio -x -f pdf/svg/png exit 0"
+   },
+   {
+    "id": "golden_results_multipanel",
+    "type": "结果曲线多面板",
+    "files": [
+     "fig2_results_multipanel.py",
+     "fig2_results_multipanel.pdf",
+     "fig2_results_multipanel.png",
+     "fig2_results_multipanel.svg",
+     "fig2_results_multipanel_data.csv",
+     "fig2_results_multipanel_inkscape.pdf",
+     "fig2_results_multipanel_inkscape.png"
+    ],
+    "toolchain": "matplotlib 3.11.2 + gridspec 自定义脚本（非 paper_figure.py）；Inkscape 1.4.4 CLI 导出验证",
+    "achieved": "2×2 面板 (a)-(d)、共享图例、95%CI 带、分组柱+误差棒、散点+回归、箱线、统一色板、300dpi+矢量",
+    "gap": "演示数据非真实实验；无 annotations/inset；需 P0 扩展 paper_figure.py 才能常规化",
+    "evidence_type": "实测",
+    "basis": "脚本 exit 0；inkscape --export-type=pdf/png exit 0"
+   },
+   {
+    "id": "golden_3d_schematic",
+    "type": "3D/示意组合",
+    "files": [
+     "fig3_3d_schematic.tex",
+     "fig3_3d_schematic.pdf",
+     "fig3_3d_schematic.png"
+    ],
+    "toolchain": "TeX Live 2026 + E 盘 TEXMFHOME（pgfplots/standalone/ctex）+ xelatex",
+    "achieved": "(a) TikZ 流程示意 4 模块+箭头+分组+色例；(b) pgfplots 3D 曲面+viridis colorbar+轴标签；矢量、中文；PDF 595.28×238.11pt",
+    "gap": "3D 为函数演示，非物理仿真/渲染；无 3D 图标/渲染质感；pgfplots 默认观感偏数学",
+    "evidence_type": "实测",
+    "basis": "xelatex exit 0（3 次修版，无重叠）；pdftoppm 出 PNG"
+   }
+  ]
+ }
+}

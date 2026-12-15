@@ -21,6 +21,12 @@
 - **字体**：中文图默认用 `msyh`（微软雅黑），英文用 Times New Roman / SimSun 等（由 `--lang` / `--font` 指定）；缺字体时按脚本回退。
 - **LaTeX**：`templates/paper-ieee.tex` 用 `pdflatex` 编译；需要 `article`、`geometry`、`times`、`amsmath`、`amssymb`、`graphicx`、`booktabs`、`fancyhdr`、`caption`、`hyperref` 等宏包（TeX Live / MiKTeX 均可）。
 
+### 专业成图软件（MATLAB / Origin / Blender 等）
+本包**不内置** MATLAB、Origin、Blender 等专业成图软件，也不提供安装包或授权。若要使用它们成图，须：
+1. **自行安装并授权**对应软件及其依赖（如 MATLAB 运行环境、Origin、Blender 等）；
+2. **给 DSH 提供可调用接口**（例如 CLI / Python 脚本 / MCP / DSH 插件桥接），使 DSH 能调用该软件并取回产物路径；
+3. 本包只提供论文规范与衔接约定；**未安装软件或未提供接口时，默认走 Python 路线**（`matplotlib` / `Pillow` / `scripts/paper_figure.py` 或 `origin_style.py` 的版式等价实现）。Pillow 画示意图、matplotlib 画数据图；Origin 软件本体需另行安装并接入，`origin_style.py` 只是 matplotlib 仿 Origin 版式，不是 Origin 本体。
+
 ### 出图相关 skills / 插件
 | 名称 | 作用 |
 |---|---|
@@ -90,6 +96,13 @@ Apache-2.0，见 `LICENSE`。Copyright 2026 dania-love。
 ### Dependencies & figure skills
 - Python packages: `numpy`, `matplotlib`, `Pillow` for `paper_figure.py`; `python-docx` for `paper_docx.py`.
 - LaTeX (TeX Live / MiKTeX) for `templates/paper-ieee.tex`.
+
+### Professional figure software (MATLAB / Origin / Blender, etc.)
+This package does **not** bundle MATLAB, Origin, Blender or other professional plotting/figure software, nor their installers or licences. To use them you must:
+1. **Install and license them yourself**, together with their dependencies (MATLAB runtime, Origin, Blender, etc.);
+2. **Provide a callable interface to DSH** (CLI / Python script / MCP / DSH plugin bridge) so DSH can invoke the software and retrieve output paths;
+3. Without the software or an interface, the default path is Python only (`matplotlib` / `Pillow` / `scripts/paper_figure.py`, or `origin_style.py` which emulates Origin styling with matplotlib — it is not Origin itself).
+
 - Companion figure skills: `whale-girl-academic-figures`, `chart-type-chooser`, `nature-figure-production`, `whale-girl-block-diagram`, `standard-flowchart`, `flowchart-draw`, plus `office*` for document layout. `paper_figure.py` itself needs only Python + numpy/matplotlib/Pillow, no DSH plugin.
 
 ### Supported figure styles (`paper_figure.py`)

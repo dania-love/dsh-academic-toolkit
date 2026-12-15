@@ -1,7 +1,7 @@
 {
  "name": "dsh-academic-toolkit",
  "version": "1.0.0",
- "built_at": "2026-12-15 18:12:51",
+ "built_at": "2026-12-15 18:15:19",
  "root": ".",
  "file_count": 72,
  "files": [
@@ -17,8 +17,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 10334,
-   "sha256": "e6f92b2e04f76a8d"
+   "bytes": 11896,
+   "sha256": "5303d92f0a492004"
   },
   {
    "path": "SKILL.md",
@@ -237,8 +237,8 @@
   },
   {
    "path": "skills/whale-girl-academic-figures/SKILL.md",
-   "bytes": 12944,
-   "sha256": "4e1d7c0644a2af8a"
+   "bytes": 13382,
+   "sha256": "e7fc8744c33424d4"
   },
   {
    "path": "skills/whale-girl-block-diagram/SKILL.md",

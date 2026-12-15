@@ -5,6 +5,8 @@ description: 学术论文的数据图默认按通用学术插件包的 specs/fig
 
 # 学术成图规范（数据图 + 示意图）
 
+> **专业软件声明**：MATLAB、Origin、Blender 等专业成图软件不在本包内。如要使用，需自行安装对应软件及依赖并取得授权，且必须在 DSH 侧提供可调用接口（CLI / Python 脚本 / MCP / DSH 插件桥接）后才能被调用；未安装或未接入时，默认走 Python（matplotlib / Pillow）路线。本包的 `origin_style.py` 是 matplotlib 仿 Origin 版式，不是 Origin 本体。
+
 ## 本机渲染环境（matplotlib 装在 D 盘，解释器用 C 盘那个）
 
 ```bash

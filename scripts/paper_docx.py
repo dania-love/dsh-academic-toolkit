@@ -7,7 +7,7 @@ paper_docx.py — 样式驱动的中文/英文论文 docx 生成器（python-doc
   * 所有段落格式来自命名段落样式：正文、标题1/2/3、摘要、关键词、图题、表题、参考文献…
     （word/styles.xml 里定义；段落只用 pStyle，不写直接字体/字号/间距/缩进）。
   * 页面：A4（zh-journal）或 letter（ieee-tran）、页边距来自
-    D:\\dsh-local\\skills\\通用学术插件包\\specs\\format_presets.json。
+    <包根>/specs/format_presets.json。
   * 分节双栏：第 1 节单栏（题名/作者/摘要/关键词），连续分节符后的第 2 节双栏正文。
   * 标题编号：numbering.xml 多级列表绑定到 标题1/2/3 样式的 numPr（不是手打「1.」「1.1」）。
   * 图表题注：SEQ 域编号（图1/表1 或 Fig./TABLE），正文 [[fig:label]] / [[tab:label]]
@@ -71,7 +71,8 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Pt
 
-DEFAULT_PRESETS = r"D:\dsh-local\skills\通用学术插件包\specs\format_presets.json"
+_ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+DEFAULT_PRESETS = os.path.join(_ROOT_DIR, "specs", "format_presets.json")
 
 PARA_STYLE_NAMES = [
     "题名", "作者", "单位", "英文摘要", "英文关键词", "摘要", "关键词",

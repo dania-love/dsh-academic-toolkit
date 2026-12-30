@@ -1,5 +1,25 @@
 # Changelog
 
+## [1.2.0] - 2026-12-30
+
+### Added
+- **MCP server `mcp/server.py`** (pure Python stdlib, MCP over stdio): 5 tools — `academic_engines_status`, `academic_figure_matlab`, `academic_figure_origin`, `academic_figure_similarity`, `academic_docx`.
+- Structured tool metadata: `title`, `annotations`, `outputSchema`, `structuredContent`, and server `instructions` with engine routing (MATLAB/Origin first; matplotlib fallback only when engines are unavailable or the user asks for it).
+- Figure tools return a **PNG preview image block** by default (`include_preview`), so the model can inspect the produced figure.
+- `mcp/test_mcp.py` protocol-level self-test and `mcp/README.md` (parameters, environment variables, client/DSH bundle snippets, measured timings).
+
+### Fixed
+- `scripts/paper_docx.py`: `DEFAULT_PRESETS` now resolves `<package>/specs/format_presets.json` relative to the script instead of an author-local `D:\dsh-local\...` path.
+
+### Verified (author environment, 2026-12-30)
+- `mcp/test_mcp.py`: 11 PASS (includes newer-protocol-version fallback to 2025-06-18).
+- MATLAB figure (sample_data.csv, line, acad, ieee-tran, 300 dpi): 27.2 s, PDF 10708 B, PNG 38419 B, `.m` 1119 B, meta 1026 B.
+- Origin COM figure (sample_data.csv, line, acad): 16.0 s, PDF 19745 B, PNG 56535 B, meta 1072 B.
+- Figure similarity: 0.6 s (composite 0.4471 across MATLAB vs Origin renders); `academic_docx`: 0.2 s, 74722 B.
+
+### Changed
+- `manifest.json` regenerated for version 1.2.0.
+
 ## [1.1.0] - 2026-12-30
 
 ### Added (synced from the 2026-12-23/24 toolkit updates)

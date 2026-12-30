@@ -1,9 +1,9 @@
 {
  "name": "dsh-academic-toolkit",
- "version": "1.1.0",
- "built_at": "2026-12-30 22:49:09",
+ "version": "1.2.0",
+ "built_at": "2026-12-30 23:16:46",
  "root": ".",
- "file_count": 92,
+ "file_count": 95,
  "files": [
   {
    "path": "AGENT_BOOTSTRAP.md",
@@ -12,8 +12,8 @@
   },
   {
    "path": "CHANGELOG.md",
-   "bytes": 2287,
-   "sha256": "8635e6a19e80a057"
+   "bytes": 3762,
+   "sha256": "55d85a05840ab5e1"
   },
   {
    "path": "LICENSE",
@@ -62,8 +62,8 @@
   },
   {
    "path": "README.md",
-   "bytes": 15724,
-   "sha256": "be93ed4a5aeac8df"
+   "bytes": 17315,
+   "sha256": "686d362c94460762"
   },
   {
    "path": "SKILL.md",
@@ -126,6 +126,21 @@
    "sha256": "0333259019fb7fa0"
   },
   {
+   "path": "mcp/README.md",
+   "bytes": 6675,
+   "sha256": "e948dd77d871bf00"
+  },
+  {
+   "path": "mcp/server.py",
+   "bytes": 32353,
+   "sha256": "d6fd2ee04ba9663c"
+  },
+  {
+   "path": "mcp/test_mcp.py",
+   "bytes": 4630,
+   "sha256": "29aff3b13d3a10bf"
+  },
+  {
    "path": "origin使用/README.md",
    "bytes": 7505,
    "sha256": "d737feffdddcb22e"
@@ -142,8 +157,8 @@
   },
   {
    "path": "scripts/paper_docx.py",
-   "bytes": 42509,
-   "sha256": "63b46411276aa35b"
+   "bytes": 42528,
+   "sha256": "c3ebf75b4d69fe7e"
   },
   {
    "path": "scripts/paper_figure.py",

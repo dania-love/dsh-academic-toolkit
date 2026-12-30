@@ -10,6 +10,7 @@
 - **机读规则 `specs/`**：`format_presets.json`（zh-journal / ieee-tran / ieee-access 三套排版预设）、`journal_profiles.json`（期刊画像）、`writing_rules.json`（题目/摘要/引言/方法/实验/结论可执行规则，含创新点与研究逻辑总则）、`figure_rules.json`（13 类图型、图题、字号、误差棒、版面、来源与许可）。
 - **模板 `templates/`**：`paper-ieee.tex`（可编译 LaTeX 模板）、`paper-zh.md`（中文期刊 Word 骨架）、`prompt-pack.md`、`figure-caption-guide.md`。
 - **可执行脚本 `scripts/`**：`paper_figure.py`（CSV → 出版级数据图：PDF/PNG/CSV/meta）、`paper_docx.py`（JSON → docx 样式驱动排版）、`paper_figure_origin.py`（Origin 2026 COM 出图）、`paper_figure_matlab.py`（MATLAB R2025b -batch 出图）。
+- **MCP server `mcp/`**：`mcp/server.py`（纯 Python 标准库，MCP over stdio），把 MATLAB/Origin 出图、相似度度量、论文 docx 生成封装成 5 个结构化工具，供任何支持 MCP 的客户端调用；详见 `mcp/README.md`。
 - **学术 skills 分支 `skills/`**（25 本）：论文母树干、检索、引用、精读、排版、成图、流程图、框图、OCR、写作等（含 2026-12-24 新增的 `origin-matlab-figure-craft`）。
 
 > 本地语料索引 `datasets/`、实验收尾记录 `experiments-summary/` 为作者机器上的本地资料，不随公开仓库分发；语料统计结论保留在 `knowledge/` 与 `specs/` 中。
@@ -78,6 +79,10 @@ python scripts/paper_docx.py --help
 pdflatex templates/paper-ieee.tex
 ```
 
+### MCP（dsh-academic-mcp）
+
+`mcp/server.py` 是零第三方依赖的 MCP over stdio 服务器，提供 5 个工具：`academic_engines_status`（引擎可用性预检）、`academic_figure_matlab`（MATLAB 结构化出图，默认返回 PNG 预览图片块）、`academic_figure_origin`（Origin COM 出图）、`academic_figure_similarity`（两图复合相似度）、`academic_docx`（JSON → 论文 docx）。协议级自测：`python mcp/test_mcp.py`。工具参数、环境变量、MCP 客户端配置片段（含 DSH 配置型 bundle 写法）与作者环境实测耗时见 `mcp/README.md`。
+
 ## 六、自检与依据
 
 - `specs/writing_rules.json` 的每条规则带 `id`、`severity`、`evidence.kind`（实测快照 / 规范条款 / 经验归纳）。
@@ -96,7 +101,7 @@ Apache-2.0，见 `LICENSE`。Copyright 2026 dania-love。
 **Academic writing toolkit** — a platform-neutral knowledge package for AI agents that write, format, illustrate and self-check academic papers. Works as a skill or as plain docs + scripts.
 
 ### Contents
-`knowledge/` (11 documents), `specs/` (machine-readable rules: `format_presets.json`, `journal_profiles.json`, `writing_rules.json`, `figure_rules.json`), `templates/` (LaTeX, Word, prompts, figure-caption guide), `scripts/` (`paper_figure.py`, `paper_docx.py`, plus thin compatibility shims for the MATLAB/Origin entry points; real implementations live in `MATLAB使用/` and `origin使用/`), and 25 academic skills under `skills/`.
+`knowledge/` (11 documents), `specs/` (machine-readable rules: `format_presets.json`, `journal_profiles.json`, `writing_rules.json`, `figure_rules.json`), `templates/` (LaTeX, Word, prompts, figure-caption guide), `scripts/` (`paper_figure.py`, `paper_docx.py`, plus thin compatibility shims for the MATLAB/Origin entry points; real implementations live in `MATLAB使用/` and `origin使用/`), `mcp/` (`server.py`, a stdlib-only MCP over stdio server with 5 tools, plus `test_mcp.py` self-test and README), and 25 academic skills under `skills/`.
 
 ### Dependencies & figure skills
 - Python packages: `numpy`, `matplotlib`, `Pillow` for `paper_figure.py`; `python-docx` for `paper_docx.py`.
@@ -133,6 +138,9 @@ python scripts/paper_figure.py --csv data.csv --venue ieee-tran --type line --fo
 python scripts/paper_docx.py --help
 pdflatex templates/paper-ieee.tex
 ```
+
+### MCP server (`dsh-academic-mcp`)
+`mcp/server.py` exposes 5 tools over MCP stdio with no third-party Python dependencies: `academic_engines_status` (engine availability check), `academic_figure_matlab` (structured MATLAB figures; returns a PNG preview image block by default), `academic_figure_origin` (Origin COM figures), `academic_figure_similarity` (composite figure similarity), and `academic_docx` (JSON → paper docx). Run the protocol self-test with `python mcp/test_mcp.py`. See `mcp/README.md` for parameters, environment variables, client/DSH bundle snippets, and measured timings on the author environment.
 
 ### License
 Apache-2.0. See `LICENSE`. Copyright 2026 dania-love.

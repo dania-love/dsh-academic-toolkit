@@ -66,12 +66,12 @@ description: 中文学术论文排版与结构规范（期刊/课程论文/毕�
 ## 六、实现层：本机 docx_kit 工具箱（2026-11-04 新增）
 
 > 只写"应该怎样"不够：中文 Word 里不设 `w:eastAsia`，中文字体不会生效；手写 python-docx 极易漏项。
-> 本机统一用 `D:\academic-tools\tools\docx_kit.py` 生成，禁止再逐段手写字号与缩进。
+> 本机统一用 `D:\art-lab\tools\docx_kit.py` 生成，禁止再逐段手写字号与缩进。
 
 ### 快速用法
 
 ```python
-import sys; sys.path.insert(0, r"D:\academic-tools\tools")
+import sys; sys.path.insert(0, r"D:\art-lab\tools")
 from docx_kit import Doc
 
 d = Doc(title="题名", subtitle="英文题名")
@@ -81,7 +81,7 @@ d.h1("0 引言"); d.h2("1.1 小节"); d.p("正文……"); d.bullet("要点…�
 d.table("表 1 说明", ["列1", "列2"], [["a", "b"]], widths=[3, 6])
 d.figure(r"D:\path\fig.png", "图 1 说明", width_cm=12.5)
 d.references(["[1] 作者. 题名[J]. 刊名, 年, 卷(期): 页码."])
-d.save(r"D:\academic-tools\spec\xxx.docx")
+d.save(r"D:\art-lab\spec\xxx.docx")
 ```
 
 ### 已封装的规格（不要再手改）
@@ -108,7 +108,7 @@ d.save(r"D:\academic-tools\spec\xxx.docx")
 
 ```python
 # 关键三项：中文字体是否写入、字号是否正确、页边距是否符合
-# 检查脚本示例见 D:\academic-tools\tools\build_docs_v2.py 末尾的验证逻辑
+# 检查脚本示例见 D:\art-lab\tools\build_docs_v2.py 末尾的验证逻辑
 ```
 
 - 每个 run 都有 `w:eastAsia`；

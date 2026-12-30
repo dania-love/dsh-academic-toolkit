@@ -1,6 +1,6 @@
 # 学术 skills 分支索引
 
-> 从「技能调度-学术」合并进来的学术 skill：academic（学术）域 22 本 + paper（学术-论文规范·母树干）域独有 2 本，共 24 本。
+> 从「技能调度-学术」合并进来的学术 skill：旧 academic/paper 共 24 本 + 2026-12-24 新增 `origin-matlab-figure-craft`，本包 `skills/` 合计 **25 本**。原生 `office*` 仍由 DSH 提供，包内保留副本。运行时统一由 D:\dsh-local\skills 与 skill-domains.json 调度。
 > 每条来自该 skill `SKILL.md` 的 frontmatter（name / description），非人工改写。
 
 ## 怎么用
@@ -9,7 +9,7 @@
 - 各 skill 的脚本/参考资料都在自己目录里（如 `standard-flowchart/mermaid-rules.md`、`whale-girl-block-diagram/scripts/`、`nature-figure-production/assets/`）。
 - 4 个 `office*` 来自 DSH 插件自带（`@deepseek-ai/dsh-skill-office`），这里保存的是它们的 SKILL.md 副本。
 
-## 目录（24 本）
+## 目录（25 本）
 
 ### chart-type-chooser  `chart-type-chooser`
 
@@ -57,7 +57,11 @@ Read, create, edit, and validate Excel workbooks, data, and formulas (.xlsx).
 
 ### whale-girl-academic-figures  `whale-girl-academic-figures`
 
-学术论文的数据图默认用 Origin 形式（本机无 Origin 时用 origin_style.py 出等价版式并导出 CSV 供复现），示意图另有规范；当主人说「论文配图、生成图表、数据可视化、画科研图」时用它：按数据类型选图型（趋势/比较/分布/构成/关系），强制坐标轴量纲、误差棒、样本量、色盲友好配色与 300 dpi 输出，要求原始数据落盘且图可由脚本复现；本机用 matplotlib（%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe）画数据图、Pillow 画示意图，中文字体用 msyh。
+学术论文/科研数据图：运行环境已接入 MATLAB/Origin 时默认优先它们（MATLAB 首选）（`MATLAB使用/paper_figure_matlab.py`），要 Origin 版式/模板/工程文件时用 Origin 2026 COM（`origin使用/paper_figure_origin.py`）；只有用户明确点名 matplotlib/Python，或两引擎都不可用时才回落 `scripts/paper_figure.py` 并写明原因。按数据类型选图型（趋势/比较/分布/构成/关系），强制坐标轴量纲、误差棒、样本量、色盲友好配色与 300 dpi 输出，要求原始数据落盘且图可由脚本复现。
+
+### origin-matlab-figure-craft  `origin-matlab-figure-craft`
+
+科研/学术成图的引擎路由与精修工艺：环境已接入时 MATLAB 首选，Origin COM 用于其版式/模板/工程；matplotlib 回落。覆盖数据→图→度量→交付、像素校准、防骗分与两引擎实测坑；配套 `knowledge/08`、`MATLAB使用/`、`origin使用/`。
 
 ### whale-girl-block-diagram  `whale-girl-block-diagram`
 
@@ -107,3 +111,9 @@ Read, create, edit, and validate Excel workbooks, data, and formulas (.xlsx).
 
 复杂题与画图回答：几何/受力/电路/框图/流程图/函数图像/表格这类光靠文字讲不清的，识别后必须配图——用 Pillow 出 PNG 存进数据目录 qq-out，回答里单独一行写 [图] 文件名.png，QQ 桥会把它发出去；不只靠文字硬讲、不画错数值、画不出来要说明白。
 
+
+## 2026-12-23 新增
+
+| skill | 说明 |
+| --- | --- |
+| `origin-matlab-figure-craft` | 用少量提示词调度 Origin 2026 / MATLAB R2025b（环境需已安装并接入） 画精确、复杂、严谨的学术数据图；配套 `knowledge/08-Origin-MATLAB-学术绘图通法与原理.md` 与 `MATLAB使用/`、`origin使用/` 两个引擎目录。 |

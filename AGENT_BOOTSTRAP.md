@@ -10,7 +10,9 @@
    - 题目/摘要/段落写法：`knowledge/03-题目与写法逻辑.md`
    - 插图与生图：`knowledge/04-生图与插图.md`
    - 外部检索参考：`knowledge/05-外部检索与CSDN.md`
-3. 需要结构化参数时读 `specs/`；需要骨架时读 `templates/`；生成数据图用 `scripts/paper_figure.py`（包内无 docx 生成器，docx 按 `templates/paper-zh.md` 说明落地）。
+   - Origin/MATLAB 学术绘图：`knowledge/08-Origin-MATLAB-学术绘图通法与原理.md`（v2026-12-23：原理+少提示词模板）；skill：`skills/origin-matlab-figure-craft/SKILL.md`
+   - 进阶：`knowledge/10-Origin-MATLAB进阶成图-外部检索与实测.md`（v2026-12-24：CSDN/官方经验 + 实测记录的断轴充分条件、y2.type 陷阱、print/exportgraphics 差异、EPS/PDF）
+3. 需要结构化参数时读 `specs/`；需要骨架时读 `templates/`；**生成科研/学术数据图**：运行环境已安装并接入 MATLAB/Origin 时默认优先 `MATLAB使用/paper_figure_matlab.py`（MATLAB `-batch`，`MATLAB_EXE` 指定可执行文件）或 `origin使用/paper_figure_origin.py`（Origin COM，需带 pywin32 的 Python / `WIN32_PY`）；用户点名 matplotlib/Python 或两引擎不可用/未接入时回落 `scripts/paper_figure.py` 并在交付说明。生成 docx 用 `scripts/paper_docx.py`（JSON 输入，样式驱动）。
 
 ## 硬约束
 

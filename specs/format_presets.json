@@ -16,7 +16,7 @@
         "all_ok": true,
         "mtime": "2026-12-14 19:33:18"
       },
-      "D_journal_profiles.json": "同包 ../specs/journal_profiles.json（按期刊 ≥3 篇画像；源证据在本机 _work/learn）",
+      "D_journal_profiles.json": "同包 ../specs/journal_profiles.json（按期刊 ≥3 篇画像；源证据在本机 D:/dsh-local/data/academic/learn（原 _work/learn））",
       "note": "语料扫描期间仍在增长（19:37 已达 157 PDF）；本预设所有全量统计以 144-PDF 快照为准。",
       "external_sources": [
         "G_feedback_D.md（G 对 10 条疑惑的规范原文回传，2026-12-14）",

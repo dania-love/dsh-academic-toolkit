@@ -1,49 +1,94 @@
 {
  "name": "dsh-academic-toolkit",
- "version": "1.0.0",
- "built_at": "2026-12-15 18:15:19",
+ "version": "1.1.0",
+ "built_at": "2026-12-30 22:49:09",
  "root": ".",
- "file_count": 72,
+ "file_count": 92,
  "files": [
   {
    "path": "AGENT_BOOTSTRAP.md",
-   "bytes": 2389,
-   "sha256": "35a196376fad098b"
+   "bytes": 3153,
+   "sha256": "8444094827334e8b"
+  },
+  {
+   "path": "CHANGELOG.md",
+   "bytes": 2287,
+   "sha256": "8635e6a19e80a057"
   },
   {
    "path": "LICENSE",
-   "bytes": 11340,
-   "sha256": "f3c9488016d4ab08"
+   "bytes": 11541,
+   "sha256": "287647ef832e8a2e"
+  },
+  {
+   "path": "MATLAB使用/README.md",
+   "bytes": 20974,
+   "sha256": "2d30aeee75aef82b"
+  },
+  {
+   "path": "MATLAB使用/auto_redraw.py",
+   "bytes": 35975,
+   "sha256": "fe059c4363c5f1ba"
+  },
+  {
+   "path": "MATLAB使用/examples/auto168_best_params.json",
+   "bytes": 55643,
+   "sha256": "e4f6cf4ab7688660"
+  },
+  {
+   "path": "MATLAB使用/examples/auto168_best_params.meta.json",
+   "bytes": 373,
+   "sha256": "0868b60cc1c52ff8"
+  },
+  {
+   "path": "MATLAB使用/examples/sample_data.csv",
+   "bytes": 78,
+   "sha256": "d5c063674a1232ee"
+  },
+  {
+   "path": "MATLAB使用/examples/sample_spec.json",
+   "bytes": 1021,
+   "sha256": "43e4d567de1f2d69"
+  },
+  {
+   "path": "MATLAB使用/figure_similarity.py",
+   "bytes": 9035,
+   "sha256": "f73f3627fec7fde4"
+  },
+  {
+   "path": "MATLAB使用/paper_figure_matlab.py",
+   "bytes": 21990,
+   "sha256": "11ccd1604ea7e8f7"
   },
   {
    "path": "README.md",
-   "bytes": 11896,
-   "sha256": "5303d92f0a492004"
+   "bytes": 15724,
+   "sha256": "be93ed4a5aeac8df"
   },
   {
    "path": "SKILL.md",
-   "bytes": 2649,
-   "sha256": "9b3aa397d47452b4"
+   "bytes": 4587,
+   "sha256": "b4fb205dc4eae4f3"
   },
   {
    "path": "knowledge/01-软件与格式总览.md",
-   "bytes": 5552,
-   "sha256": "8053a9bd4679b807"
+   "bytes": 7118,
+   "sha256": "b6762fcf316d3e47"
   },
   {
    "path": "knowledge/02-论文排布格式.md",
-   "bytes": 95862,
-   "sha256": "d612333367a51048"
+   "bytes": 97418,
+   "sha256": "1223cc1d685801f1"
   },
   {
    "path": "knowledge/03-题目与写法逻辑.md",
-   "bytes": 248525,
-   "sha256": "3976148cd43a49bb"
+   "bytes": 250874,
+   "sha256": "66ad5cd7e7b7fe92"
   },
   {
    "path": "knowledge/04-生图与插图.md",
-   "bytes": 76316,
-   "sha256": "4f49feafebafeb32"
+   "bytes": 78458,
+   "sha256": "6766a59dff2e1bbf"
   },
   {
    "path": "knowledge/05-外部检索与CSDN.md",
@@ -52,28 +97,73 @@
   },
   {
    "path": "knowledge/06-审计记录.md",
-   "bytes": 46540,
-   "sha256": "ae04072d60735588"
+   "bytes": 47760,
+   "sha256": "940e94a1d76539f1"
   },
   {
    "path": "knowledge/07-生图技术与工具链.md",
-   "bytes": 72924,
-   "sha256": "dccbb6e2cdd5fb16"
+   "bytes": 79182,
+   "sha256": "ca3ff5c695e7d47d"
+  },
+  {
+   "path": "knowledge/08-Origin-MATLAB-学术绘图通法与原理.md",
+   "bytes": 51574,
+   "sha256": "9c9a18a6cc1a755e"
+  },
+  {
+   "path": "knowledge/09-熟练度实验记录-Origin-MATLAB.md",
+   "bytes": 152097,
+   "sha256": "a7bb4545eb29a601"
+  },
+  {
+   "path": "knowledge/10-Origin-MATLAB进阶成图-外部检索与实测.md",
+   "bytes": 11445,
+   "sha256": "899c1e10d502615a"
+  },
+  {
+   "path": "knowledge/11-MATLAB与Origin学术制图权威规范学习.md",
+   "bytes": 27265,
+   "sha256": "0333259019fb7fa0"
+  },
+  {
+   "path": "origin使用/README.md",
+   "bytes": 7505,
+   "sha256": "d737feffdddcb22e"
+  },
+  {
+   "path": "origin使用/examples/sample_data.csv",
+   "bytes": 78,
+   "sha256": "d5c063674a1232ee"
+  },
+  {
+   "path": "origin使用/paper_figure_origin.py",
+   "bytes": 9764,
+   "sha256": "7982b850c2c83d56"
   },
   {
    "path": "scripts/paper_docx.py",
-   "bytes": 42506,
-   "sha256": "7c8403f42b86adc1"
+   "bytes": 42509,
+   "sha256": "63b46411276aa35b"
   },
   {
    "path": "scripts/paper_figure.py",
-   "bytes": 33066,
-   "sha256": "df48ec43c235d7e2"
+   "bytes": 33050,
+   "sha256": "0bbb52599ee42f4f"
+  },
+  {
+   "path": "scripts/paper_figure_matlab.py",
+   "bytes": 647,
+   "sha256": "952f97d6b0592ffe"
+  },
+  {
+   "path": "scripts/paper_figure_origin.py",
+   "bytes": 647,
+   "sha256": "9d6ba79adad5cf5b"
   },
   {
    "path": "skills/README.md",
-   "bytes": 10903,
-   "sha256": "464473eeda79d259"
+   "bytes": 11726,
+   "sha256": "79f5277057bb9b6e"
   },
   {
    "path": "skills/chart-type-chooser/SKILL.md",
@@ -107,8 +197,8 @@
   },
   {
    "path": "skills/flowchart-draw/SKILL.md",
-   "bytes": 6848,
-   "sha256": "6ad41d66f8ca65b3"
+   "bytes": 6979,
+   "sha256": "952273b5567146b9"
   },
   {
    "path": "skills/nature-figure-production/SKILL.md",
@@ -206,19 +296,29 @@
    "sha256": "62489e93485b8633"
   },
   {
+   "path": "skills/origin-matlab-figure-craft/SKILL.md",
+   "bytes": 26481,
+   "sha256": "d4c263fdab365f1e"
+  },
+  {
+   "path": "skills/origin-matlab-figure-craft/references/cheatsheet.md",
+   "bytes": 7826,
+   "sha256": "795f7e0d13525aa2"
+  },
+  {
    "path": "skills/paper-search/SKILL.md",
    "bytes": 3112,
    "sha256": "fba559a1e84bdd6f"
   },
   {
    "path": "skills/paper-spec-hub/SKILL.md",
-   "bytes": 12483,
-   "sha256": "8593062aad699d34"
+   "bytes": 12466,
+   "sha256": "83db2ec498a01448"
   },
   {
    "path": "skills/standard-flowchart/SKILL.md",
-   "bytes": 8200,
-   "sha256": "821763084dd2e519"
+   "bytes": 8324,
+   "sha256": "6d4ae84493dc9d3c"
   },
   {
    "path": "skills/standard-flowchart/mermaid-rules.md",
@@ -237,13 +337,13 @@
   },
   {
    "path": "skills/whale-girl-academic-figures/SKILL.md",
-   "bytes": 13382,
-   "sha256": "e7fc8744c33424d4"
+   "bytes": 16434,
+   "sha256": "e5daa0b010eefeea"
   },
   {
    "path": "skills/whale-girl-block-diagram/SKILL.md",
-   "bytes": 9409,
-   "sha256": "44496265dbca62df"
+   "bytes": 9567,
+   "sha256": "ba4397e614bc4f3e"
   },
   {
    "path": "skills/whale-girl-block-diagram/scripts/blockdiagram.py",
@@ -302,8 +402,8 @@
   },
   {
    "path": "skills/whale-girl-paper-format/SKILL.md",
-   "bytes": 17767,
-   "sha256": "ae1e35ab27c231b9"
+   "bytes": 17739,
+   "sha256": "47910953d949bdae"
   },
   {
    "path": "skills/whale-girl-paper-reading/SKILL.md",
@@ -322,18 +422,18 @@
   },
   {
    "path": "skills/whale-girl-visual-answer/SKILL.md",
-   "bytes": 6657,
-   "sha256": "32a661db8be16ecb"
+   "bytes": 6823,
+   "sha256": "2d968fa570c6f80e"
   },
   {
    "path": "specs/figure_rules.json",
-   "bytes": 90724,
-   "sha256": "1d09f6c1c111907a"
+   "bytes": 99290,
+   "sha256": "3c1e7bdf2b9ddc0e"
   },
   {
    "path": "specs/format_presets.json",
-   "bytes": 45458,
-   "sha256": "a3e57cd832e4cf47"
+   "bytes": 45500,
+   "sha256": "61340825d78e943f"
   },
   {
    "path": "specs/journal_profiles.json",
@@ -342,13 +442,13 @@
   },
   {
    "path": "specs/writing_rules.json",
-   "bytes": 108469,
-   "sha256": "60d5573dc0615977"
+   "bytes": 108472,
+   "sha256": "8c05780eb9e31675"
   },
   {
    "path": "templates/figure-caption-guide.md",
-   "bytes": 27049,
-   "sha256": "b7be38e4de3a6593"
+   "bytes": 28322,
+   "sha256": "3212683d6e7a4028"
   },
   {
    "path": "templates/paper-ieee.tex",
@@ -357,8 +457,8 @@
   },
   {
    "path": "templates/paper-zh.md",
-   "bytes": 22690,
-   "sha256": "fc9e98850f1b21be"
+   "bytes": 22898,
+   "sha256": "b2829ee71102209c"
   },
   {
    "path": "templates/prompt-pack.md",

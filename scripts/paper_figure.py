@@ -264,7 +264,7 @@ def measure_outputs(pdf_path, png_path=None, tif_path=None):
     m = {}
     if pdf_path is not None:
         try:
-            _lib = r"E:\academic-corpus\安装的东西\pylibs"
+            _lib = r"D:\dsh-local\tools\pylibs"
             if os.path.isdir(_lib) and _lib not in sys.path:
                 sys.path.insert(0, _lib)
             from pypdf import PdfReader

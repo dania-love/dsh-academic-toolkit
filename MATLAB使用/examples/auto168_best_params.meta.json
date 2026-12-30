@@ -1,0 +1,11 @@
+{
+ "generated": "2026-12-24",
+ "based_on": "pilot_sim_final55.json (v55; canvas ref size ±1, text color, glyph FaceAlpha)",
+ "n": 168,
+ "nonempty_params": 119,
+ "source": {
+  "direct": "gen 路径变体名",
+  "v46-v49": "calib44/45/46/47 扫描变体",
+  "v50-v55": "calib48/49/50/51/52 局部变体（含 minus1/fa070/colored/g25/n_cw055_ts097/grid_lw）"
+ }
+}

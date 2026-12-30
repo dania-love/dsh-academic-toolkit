@@ -54,7 +54,7 @@ paper-spec-hub（母｜规范与路由）
 | arXiv MCP | `mcp__arxiv__*`（19 个工具，**2026-11-30 已配好并实测**） | 缓存目录已指到 `D:\dsh-local\data\papers` |
 | 格式转换 | `D:\tools\pandoc\pandoc-3.14\pandoc.exe` | docx↔md↔tex↔pdf（pdf 需 LaTeX 引擎） |
 | 引用样式 | `D:\dsh-local\data\csl\`（nature / ieee / apa / gb-t-7714-2015-numeric） | 自 Zotero 官方样式库，CC BY-SA 3.0 |
-| 绘图 Python | 两条：`D:\anaconda3\python.exe`（3.14，全）或 `C 运行时 + PYTHONPATH=D:\dsh-local\tools\pydeps`（3.12，matplotlib 3.11.2 + **scipy 1.18.1 + seaborn 0.13.2**） | 两条都能做统计；DSH 自带解释器直接跑不带 matplotlib |
+| 绘图 Python | 两条：`python`（3.14，全）或 `C 运行时 + PYTHONPATH=D:\dsh-local\tools\pydeps`（3.12，matplotlib 3.11.2 + **scipy 1.18.1 + seaborn 0.13.2**） | 两条都能做统计；DSH 自带解释器直接跑不带 matplotlib |
 | 地图 | pydeps 的 cartopy 0.26 + geopandas 1.2 | 脚本里必须 `cartopy.config['data_dir'] = r'D:\dsh-local\data\cartopy'`，否则自然地球数据会下到 `C:\Users\YOUR_NAME\.local\share\cartopy` |
 | 弦图 | `conda run -p D:\dsh-local\envs\r Rscript 图.R` | R 4.5.3 + circlize 0.4.18（conda-forge 独立环境，不写注册表）；直接调 `envs\r\Scripts\Rscript.exe` 会缺 DLL |
 | PDF 读改/压缩 | pydeps 的 pikepdf 10.18 | `compress_streams=True` 实测可压；不依赖 Ghostscript |

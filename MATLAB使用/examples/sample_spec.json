@@ -1,0 +1,13 @@
+{
+  "figsize_in": [7.0, 2.8],
+  "panels": [
+    {"position": [0.09, 0.22, 0.36, 0.68],
+     "x": [1,2,3,4,5,6], "series": [{"name":"Proposed","y":[0.62,0.74,0.81,0.86,0.89,0.91],"ls":"-","marker":"o","color":[0.0,0.447,0.741]},
+                                    {"name":"Baseline","y":[0.55,0.66,0.72,0.77,0.80,0.82],"ls":"--","marker":"s","color":[0.85,0.325,0.098]}],
+     "xlabel":"Epoch", "ylabel":"Accuracy", "title":"(a) Training progression", "xlim":[0.8,6.2], "ylim":[0.5,1.0],
+     "legend":["Proposed","Baseline"], "legend_loc":"southeast", "grid": true},
+    {"position": [0.60, 0.22, 0.36, 0.68], "x":[1,2,3,4], "series":[{"name":"Method A","y":[0.71,0.78,0.84,0.66],"type":"bar","color":[0.466,0.674,0.188]},
+                                                                 {"name":"Method B","y":[0.68,0.73,0.79,0.61],"type":"bar","color":[0.494,0.184,0.556]}],
+     "xlabel":"Dataset", "ylabel":"Score", "title":"(b) Dataset comparison", "legend":["Method A","Method B"], "legend_loc":"northeast"}
+  ]
+}

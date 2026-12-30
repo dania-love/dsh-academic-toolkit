@@ -1,5 +1,9 @@
 # 论文图题模板与 13 类配图 Checklist（figure-caption-guide）
 
+
+> **路径迁移说明（2026-12-24）**：本文中出现的 `E:\academic-corpus\...` 多为实验期间的历史路径。主人 2026-12-24 确认：E 盘该目录只删除 `_scratch`、`_work`、`pdf`、`安装的东西` 四个子目录；`论文材料PDF版`、`论文材料Word版`（各 995 篇）保留作后续训练语料，`通用学术插件包` 备份镜像保留。因此文中指向 `_work/...`、`安装的东西/...`、`pdf/...` 的路径删除后不再可用（对应材料已迁到 D，见下），指向 `论文材料PDF版`/`论文材料Word版` 的路径仍有效。D 盘全局位置：**`D:\dsh-local\data\academic\`**（proficiency 数据集/交付/deliverables/geom26/best168/FINAL、learn 学习源、probe_smoke、corpus-meta）、**`D:\dsh-local\tools\pylibs`**（PyMuPDF 等 Python 库）、**`D:\dsh-local\tools\academic\`**（drawio/inkscape/graphviz/texmf）。查实验数字可看包内 `knowledge/09` 或 `D:\dsh-local\data\academic\proficiency\FINAL-熟练度实验收口.md`。
+
+
 > 版本：v1.0 · 2026-12-14 · 作者：agent-f（F）
 > 依据：`通用学术插件包/specs/figure_rules.json`（机读规则，104 条，每条带 evidence_type=实测/规范/经验）、`_work/learn/F_figures.md`（语料学习报告）、`_work/learn/G_feedback_F.md`（外部官方核查）。
 > 语料快照：145 篇 PDF（140 篇有编号图题，1386 个唯一图）、26 篇 docx；统计脚本在 `_work/learn/F_tmp/`。
@@ -230,8 +234,8 @@ Fig. N. <Title sentence>.
 ---
 
 ## 四、配套文件
-- 机读规则：`E:\academic-corpus\通用学术插件包\specs\figure_rules.json`（**109 条**，每条含 evidence_type（实测/规范/经验）+ basis；规范类另有 authority_kind（standard/guideline/policy/mixed）区分标准与权威指南；含 `figure_routing`（13 类关键词+多标签+兜底）与 `script_contract`；与 `paper_figure.py` 对应）
-- 绘图脚本：`E:\academic-corpus\通用学术插件包\scripts\paper_figure.py`（line/bar/scatter/box；`--venue zh-journal|ieee-tran|ieee-access|none`，ieee-access 为**双栏** 8.51/17.71cm；`--layout single|double`；`--formats pdf,png,eps,svg,tif`；误差列 `_sd/_sem/_ci95/_err` 对称半宽 + `_errlo/_errhi` 非对称误差量；字体 fallback+meta 溯源；`--source-type/--license-ref/--permission-ref/--original-ref/--ai-disclosure/--asserted-by`；meta 含 source_csv+sha256、实测 PDF 页面尺寸、font_fallback、source 等）
+- 机读规则：`D:\dsh-local\skills\通用学术插件包\specs\figure_rules.json`（**109 条**，每条含 evidence_type（实测/规范/经验）+ basis；规范类另有 authority_kind（standard/guideline/policy/mixed）区分标准与权威指南；含 `figure_routing`（13 类关键词+多标签+兜底）与 `script_contract`；与 `paper_figure.py` 对应）
+- 绘图脚本：`D:\dsh-local\skills\通用学术插件包\scripts\paper_figure.py`（line/bar/scatter/box；`--venue zh-journal|ieee-tran|ieee-access|none`，ieee-access 为**双栏** 8.51/17.71cm；`--layout single|double`；`--formats pdf,png,eps,svg,tif`；误差列 `_sd/_sem/_ci95/_err` 对称半宽 + `_errlo/_errhi` 非对称误差量；字体 fallback+meta 溯源；`--source-type/--license-ref/--permission-ref/--original-ref/--ai-disclosure/--asserted-by`；meta 含 source_csv+sha256、实测 PDF 页面尺寸、font_fallback、source 等）
 - 示例产物：`E:\academic-corpus\_work\learn\F_tmp\fig_examples\fig_line_zh.{pdf,png,csv,meta.json}`、`fig_bar_en.*`、`fig_scatter_en.*`、`fig_box_zh.*`、`gtest_box.*`、`fig_scatter_access.*`（Access 双栏）、`fig_asym_en.*`（非对称误差）、`fig_formats_test.*`（pdf/png/eps/svg/tif）、`fig_fallback_test.*`（字体 fallback）、`fig_adapted_test.*`（来源声明）
 - 学习报告与证据：`E:\academic-corpus\_work\learn\F_figures.md`（§0–§9 已同步 145 主快照；§11/§12 历史记录）、`G_feedback_F.md`（第一轮 16 条 + 第二轮回传）、`G_research.md`；语料统计 `_work\learn\F_tmp\*.json`
 

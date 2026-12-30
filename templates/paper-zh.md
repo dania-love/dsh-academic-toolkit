@@ -1,7 +1,7 @@
 # paper-zh.md — 中文论文 `.docx` 骨架说明（zh-journal / 中文科技期刊通用）
 
 > 用途：给 AI/人照着生成一篇中文科技期刊论文的 Word（`.docx`）骨架。
-> 参数来源：机读预设 `..\specs\format_presets.json`（预设 `zh-journal`）、期刊画像 `..\specs\journal_profiles.json`、说明 `..\knowledge\02-论文排布格式.md`（学习报告与测量脚本在本机 `_work\learn\`，属包外证据，不作依赖）。
+> 参数来源：机读预设 `..\specs\format_presets.json`（预设 `zh-journal`）、期刊画像 `..\specs\journal_profiles.json`、说明 `..\knowledge\02-论文排布格式.md`（学习报告与测量脚本在本机 `D:\dsh-local\data\academic\learn\`，属包外证据，不作依赖）。
 > **统一快照**：D_measure_all.json 2026-12-14 **19:33:18** 重扫 **144 个 PDF**（144/144 ok；D_format.md §11）；本文件与 ..\specs\format_presets.json、..\specs\journal_profiles.json、templates/paper-ieee.tex 同一快照时间。
 > 口径：中文科技期刊默认 **2 栏**（实测 28 个中文名 PDF 中 24 个双栏；G_feedback_D §1 外部证据：中文科技期刊双栏常见；1 栏反例：软件学报_刘泽垣、企业数字化转型_金星晔）。各刊差异大，**投稿前必须按目标刊模板替换参数**。
 > 注：GB/T 7713.2—2022 附录 B 是**资料性**（参考）字号表；实测各刊字号/字体/行距有差异。带「实测/规范/未验证」标注见 `..\specs\format_presets.json`。
@@ -138,7 +138,7 @@
 ## 5. 可执行生成器 paper_docx.py 与「人改不崩」规则（2026-12-14 新增）
 
 > 可执行生成器：..\scripts\paper_docx.py（python-docx 1.2.0，CLI+API；读取 ..\specs\format_presets.json 的 zh-journal，可选 ieee-tran）。
-> 样例与验收：..\..\_work\learn\D_docx_gen\sample-zh.json、sample-zh.docx、sample-zh.pdf（WPS kwpsconvert.exe word2pdf 转出）、D_verify_docx.py。
+> 样例与验收：D:\dsh-local\data\academic\learn\D_docx_gen\sample-zh.json、sample-zh.docx、sample-zh.pdf（WPS kwpsconvert.exe word2pdf 转出）、D_verify_docx.py。
 > 调用：
 > & C:\Users\YOUR_NAME\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe ..\scripts\paper_docx.py --input sample-zh.json --output sample-zh.docx --preset zh-journal
 > 输入 JSON 结构见脚本头部 docstring（title/authors/affiliations/abstract/keywords/sections 章节树/figures/tables/references；正文用 [[fig:label]]、[[tab:label]] 交叉引用）。

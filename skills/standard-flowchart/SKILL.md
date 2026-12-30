@@ -126,6 +126,6 @@ fontSize | 16px | 统一字号
 **archify 用法**：
 ```bat
 "%NODE%" D:\tools\archify-main\archify\bin\archify.mjs render <type> 图.json 输出.html
-python D:\academic-tools\tools\shot_archify.py   :: 截图
+python D:\art-lab\tools\shot_archify.py   :: 截图
 ```
 11 种图型：architecture / workflow / sequence / dataflow / lifecycle / erd / tree / class / timeline / waterfall / explainer

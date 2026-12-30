@@ -1,24 +1,23 @@
 ---
 name: whale-girl-academic-figures
-description: 学术论文的数据图默认按通用学术插件包的 specs/figure_rules.json + scripts/paper_figure.py 出图（Origin 版式仅为可选；本机无 Origin 时也可用 origin_style.py 出等价版式并导出 CSV），示意图另有规范；当主人说「论文配图、生成图表、数据可视化、画科研图」时用它：按数据类型选图型（趋势/比较/分布/构成/关系），强制坐标轴量纲、误差棒、样本量、色盲友好配色与 300 dpi 输出，要求原始数据落盘且图可由脚本复现；本机用 matplotlib（%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe）画数据图、Pillow 画示意图，中文字体用 msyh。
+description: 学术论文/科研数据图：运行环境提供 MATLAB R2025b 或 Origin 2026 接口时，无特殊命令默认优先它们出图（按 knowledge/08 的选型表：精确校准/多面板/热图箱线直方走 MATLAB；Origin 版式/工程文件/模板走 Origin）；用户明确点名 matplotlib/Python、软件不可用或未接入时回落 paper_figure.py。按数据类型选图型（趋势/比较/分布/构成/关系），强制坐标轴量纲、误差棒、样本量、色盲友好配色与 300 dpi 输出，要求原始数据落盘且图可由脚本复现；配套 knowledge/08-Origin-MATLAB-学术绘图通法与原理.md 与 skills/origin-matlab-figure-craft/SKILL.md。
 ---
 
 # 学术成图规范（数据图 + 示意图）
 
-> **专业软件声明**：MATLAB、Origin、Blender 等专业成图软件不在本包内。如要使用，需自行安装对应软件及依赖并取得授权，且必须在 DSH 侧提供可调用接口（CLI / Python 脚本 / MCP / DSH 插件桥接）后才能被调用；未安装或未接入时，默认走 Python（matplotlib / Pillow）路线。本包的 `origin_style.py` 是 matplotlib 仿 Origin 版式，不是 Origin 本体。
+> **权威规范与「去 AI 味」**：见 `通用学术插件包/knowledge/11-MATLAB与Origin学术制图权威规范学习.md`（2026-12-24 广查：MATLAB/Origin 默认参数、Elsevier/Nature 数字、GB/T 7713.2、CY/T 171、博士/卓越工程师做法）。
+>
+> **引擎优先级（环境决定）**：本包不内置 MATLAB/Origin；如果运行环境已安装并接入它们（自带桥接脚本且可调用），科研/学术成图在用户无特殊命令时默认优先 **MATLAB R2025b** 或 **Origin 2026**（走本 skill + `knowledge/08` + `skills/origin-matlab-figure-craft/SKILL.md` 的选型表）；未安装、未接入或调用失败时回落 `scripts/paper_figure.py`（matplotlib）并在交付中写明原因：
+> - **MATLAB**（首选，需已安装 + 可执行文件路径可由 `MATLAB_EXE` 或 `--matlab` 指定；Windows `-batch` 可用）：精确校准、多面板 `--spec`、误差棒、热图/箱线/直方/面积/针图、对数轴 —— `MATLAB使用/paper_figure_matlab.py`（参数见其 README；`--style acad|default|origin`、`--venue`/`--layout` 等）。
+> - **Origin**：要 Origin 默认版式/模板/工程文件、或用户点名 Origin —— `origin使用/paper_figure_origin.py`（COM；需带 `pywin32` 的 Python，可用 `WIN32_PY` 指定；图例多行用 `||`）。
+> - **只在以下情况才回落 matplotlib（`paper_figure.py`）**：① 用户明确点名 matplotlib/Python；② MATLAB 与 Origin 都不可用/未接入；③ 只需一张极简占位图。回落时在交付里写明「因 X 用 matplotlib」。
+> - 旧文本里的 `origin_style.py` / `origin_style` 是 matplotlib 仿 Origin 版式，**不是 Origin 本体**，不能再说「默认用它」。
 
-## 本机渲染环境（matplotlib 装在 D 盘，解释器用 C 盘那个）
+## 运行环境（Python 路线）
 
-```bash
-export PYTHONPATH="D:\dsh-local\tools\pydeps"
-"C:/Users/YOUR_NAME/.dsh/dsh-runtimes/dsh-primary-runtime/dependencies/python/python.exe" 你的脚本.py
-# PowerShell：$env:PYTHONPATH="D:\dsh-local\tools\pydeps"
-```
-
-matplotlib 3.11.2 + numpy + pillow 都装在 `D:\dsh-local\tools\pydeps`，**解释器复用 C 盘 DSH 运行时**，C 盘不新增包。
-**注意**：2026-11-30 已把 scipy 1.18.1 + seaborn 0.13.2 补进 pydeps，两条解释器都能做统计；`D:\anaconda3\python.exe` 仍是全家桶备份。
-中文字体 `plt.rcParams['font.sans-serif']=['Microsoft YaHei','SimHei']`，负号 `axes.unicode_minus=False`，输出 dpi=300。
-实测样张：`D:\dsh-local\data\shots\figure-demo\png\demo_panel.png`（2026-11-30 实测存在）。
+- Python 3.10+，需 `numpy`、`matplotlib`、`Pillow`（`paper_figure.py`）或 `python-docx`（`paper_docx.py`）。缺包就装到当前环境（或用 `PAPER_FIGURE_PYDEPS` 指向一个额外的包目录）。
+- 中文字体 `plt.rcParams['font.sans-serif']=['Microsoft YaHei','SimHei']`，负号 `axes.unicode_minus=False`，输出 dpi=300；缺字体时用 `--font` 指定本机可用字体。
+- MATLAB / Origin 路线另见 `MATLAB使用/README.md`、`origin使用/README.md`；作者环境里的额外库/字体位置不需要复刻，按本机实际情况配置即可。
 
 ## 一、先定图型（选错图型比画得丑更致命）
 
@@ -57,17 +56,17 @@ Fig.1  Five-layer architecture of the system
 Fig.3  Latency of the voice pipeline vs. text length (n=3, error bars: SD)
 ```
 
-## 四、本机实现
+## 四、Python 实现（示例）
 
-- 数据图：`%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe`（**本身不带 matplotlib**；必须先 `PYTHONPATH=D:\dsh-local\tools\pydeps`，实测这样才 import 到 3.11.2）。
+- 数据图：用装有 `numpy` / `matplotlib` / `Pillow` 的 Python；若包装在额外目录，用 `PAPER_FIGURE_PYDEPS` 或 `PYTHONPATH` 指过去。
   ```python
   import matplotlib
   matplotlib.use("Agg")
   import matplotlib.pyplot as plt
-  plt.rcParams["font.sans-serif"] = ["Microsoft YaHei"]
+  plt.rcParams["font.sans-serif"] = ["Microsoft YaHei", "SimHei"]
   plt.rcParams["axes.unicode_minus"] = False
   ```
-- 示意图：Pillow + `C:\Windows\Fonts\msyh.ttc`，正交连线（水平/垂直），线贴边框。
+- 示意图：Pillow + 系统中文字体（Windows 可用 `msyh.ttc`；其它系统用 `--font` 或脚本里的字体回退），正交连线（水平/垂直），线贴边框。
 - 输出目录与论文同级 `figs/`；文件名 `fig<序号>-<短名>.png`。
 
 ## 五、出图前自检
@@ -80,25 +79,38 @@ Fig.3  Latency of the voice pipeline vs. text length (n=3, error bars: SD)
 - [ ] 图注中英对照，正文有引用
 - [ ] 原始数据与脚本已归档，能一键重画
 
-## 默认形式：通用学术插件包的 figure_rules + paper_figure.py（Origin 仅为可选）
+## 默认形式：有 MATLAB / Origin 接口时优先它们，否则回落 `paper_figure.py`
 
-- **默认**：论文/报告里的数据图（折线、散点、柱状、误差棒）按通用学术插件包 `specs/figure_rules.json` 的期刊版式预设 + `scripts/paper_figure.py` 出图（可复现、带 CSV + meta）；目标期刊有明确版式要求的以期刊为准；
-- **仅当目标期刊或使用者明确要求 Origin 版式时**，再用下面的 `origin_style.py` 等价实现；
-- Origin 版式要点：白底、细黑边框、刻度朝内、无网格、图例无边框、字体 Times New Roman / 微软雅黑、
-  输出 300 dpi、线条 1.0~1.5 pt、空心标记点。
+> 适配论文的图先看 `knowledge/08-Origin-MATLAB-学术绘图通法与原理.md`（为什么这样采数据/定坐标/选色彩/选图型、对照·枚举·递进排版、去噪、图内严谨度、少提示词模板）与 `skills/origin-matlab-figure-craft/SKILL.md`（两引擎用法与坑）。
 
-### 可选：Origin 版式（未安装 Origin 时的等价实现）
+### 选型表（无特殊命令时）
 
-仅当目标期刊或使用者要求 Origin 版式时用它。本机没有 OriginLab（已确认），因此用 `D:\academic-tools\tools\origin_style.py` 生成 **Origin 风格**图：
+| 场景 | 默认引擎 | 入口 |
+|---|---|---|
+| 折线/散点/柱/误差棒/箱线/直方/热图/面积/针图；多面板对照/枚举/递进排版；对数轴；需逐项精调字号线宽 | **MATLAB R2025b**（首选） | `MATLAB使用/paper_figure_matlab.py`（`--data`/`--spec`；README 有全参数） |
+| 要 Origin 默认版式/模板/工程文件；用户点名 Origin | **Origin 2026** | `origin使用/paper_figure_origin.py`（COM，需带 pywin32 的 Python；用 `WIN32_PY` 或当前解释器） |
+| 用户明确点名 matplotlib/Python；或两者不可用（并在交付中写明原因） | 回落 matplotlib | `scripts/paper_figure.py` |
+
+### 快速用法
 
 ```bash
-PY="D:\ComfyUI\venv\Scripts\python.exe"
-"$PY" D:\academic-tools\tools\origin_style.py --csv data.csv --x step --y loss acc \
-  --out fig.png --xlabel "训练步数" --ylabel "数值" --title "loss 与 acc"
+# MATLAB（已安装 MATLAB 时；MATLAB_EXE 指向 matlab 可执行文件，或放进 PATH）
+python MATLAB使用/paper_figure_matlab.py --data data.csv --x step --y loss,acc --type line \
+  --xlabel "Training step" --ylabel "Value" --legend "Loss,Accuracy" \
+  --style acad --venue ieee-tran --layout single --outdir out --stem fig_loss --formats pdf,png --dpi 300
+
+# Origin（用户点名或要 Origin 版式；需要带 pywin32 的 Python）
+python origin使用/paper_figure_origin.py --csv data.csv --type line --x step --y loss,acc \
+  --xlabel "Training step" --ylabel "Value" --legend "\\l(1) Loss||\\l(2) Accuracy" \
+  --outdir out --stem fig_loss --formats pdf,png
+
+# 回落路线（无 MATLAB/Origin 或用户点名 matplotlib）
+python scripts/paper_figure.py --csv data.csv --venue ieee-tran --type line --formats pdf,png
 ```
 
-同时**必须导出 CSV**（与图同目录），主人若装了 Origin 可一键复现：
-Origin 菜单 `File → Import → CSV`，X 列设为 step，Y 列设 loss/acc，再套 Origin 默认主题即可。
+- 两引擎都会留 `<stem>_paper_figure_matlab.m` / `<stem>.matlab.meta.json`（或 `.origin.meta.json`）作可复现证据；交付时把数据 CSV + 脚本 + meta 一起给。
+- 实测坑（详见 `knowledge/08` §6 与 `skills/origin-matlab-figure-craft`）：`exportgraphics` 会 tight 裁白边 → 要留白用 `print(fig,'x.png','-dpng','-r300')`；Origin `page.width=12` 会导出 6×5 px 废图（脚本不发送）；图例换行用 `||`；`set %C` 线宽单位 pts×500。
+- 需要与参考图逐像素校准 → 走 `knowledge/08` §3 的「像素校准迭代法」（10 轮从 54.78→90.7 的实测）。
 
 ## 刻度线与条间距硬规则（2026-12-11 主人定，出图前必过）
 
@@ -163,22 +175,20 @@ Origin 菜单 `File → Import → CSV`，X 列设为 step，Y 列设 loss/acc�
 
 > 底稿：`D:\工程蓝图与概览\学术写作强化-20261211.md`
 
-| 软件 | 适用 | 优势 | 本机 |
+| 软件 | 适用 | 优势 | 环境要求 |
 | --- | --- | --- | --- |
-| **Origin** | 通用科研数据图 | 导入 / 作图 / 分析一体，点选式，批量操作 | ❌ 未装 |
-| **GraphPad Prism** | 生物医学 / 药学 / 生命科学 | 统计与绘图结合紧密：t 检验 / ANOVA / 回归 / 生存分析 | ❌ 未装 |
-| **Python Matplotlib + Seaborn** | 任何领域，需可复现 | 免费、可编程、**脚本能重跑出同一张图**、精确控制 | ✅ 已装 |
+| **MATLAB R2025b** | 精确校准/多面板/误差棒/热图箱线直方/对数轴 | 脚本化、`--spec` 多面板、矢量导出、可复现 | 自行安装并授权；用 `MATLAB_EXE`/`--matlab` 指定（`MATLAB使用/paper_figure_matlab.py`） |
+| **Origin 2026** | 通用科研数据图/Origin 版式/模板/工程文件 | 导入 / 作图 / 分析一体，点选式，批量操作 | 自行安装并授权；需带 pywin32 的 Python（`origin使用/paper_figure_origin.py`） |
+| **GraphPad Prism** | 生物医学 / 药学 / 生命科学 | 统计与绘图结合紧密：t 检验 / ANOVA / 回归 / 生存分析 | 自行安装（本包不包含） |
+| **Python Matplotlib + Seaborn** | 任何领域，需可复现 | 免费、可编程、**脚本能重跑出同一张图**、精确控制 | 安装 numpy/matplotlib/Pillow 即可 |
 
 **取舍判据**：
 
-1. **论文必须能重跑出同一张图** → Matplotlib（脚本留档 + 导出 CSV），这是本机唯一可复现的路
+1. **论文必须能重跑出同一张图** → 若环境已接入 MATLAB/Origin，优先它们（MATLAB 留 `.m` + meta；Origin 版式用 COM）；两者都不可用或用户点名 Python 时才用 Matplotlib（`paper_figure.py`）
 2. 生医方向要「统计分析 + 图」一体、且有授权 → Prism
-3. 交互式快速探索 + 批量 → Origin
+3. Origin 版式/模板/工程文件/交互式精修 → Origin 2026
 
-**⚠️ 一个必须说清的事实**（2026-12-11 核实）：
-本机没有 OriginLab。`D:\academic-tools\tools\origin_style.py` 出的是 **Origin 风格**（matplotlib 仿版式），
-**不是 Origin 导出**。任何时候都不要说成"用 Origin 做的"。
-配套 `human_distribution_origin.py` 同理。
+**⚠️ 一个必须说清的事实**：`origin_style.py` 之类的脚本出的是 **Origin 风格**（matplotlib 仿版式），**不是 Origin 导出**——要说"用 Origin 做的"，必须走 `origin使用/paper_figure_origin.py`（Origin COM）并在 meta 里记录引擎；仿版式脚本永远只能称仿版式。
 
 **可复现的最低要求**：图旁边必须有同目录 CSV + 出图脚本路径 + 命令行，三样齐了才算这张图能重跑。
 
@@ -207,4 +217,4 @@ Origin 菜单 `File → Import → CSV`，X 列设为 step，Y 列设 loss/acc�
 1. 图 + CSV 一起给，不许只给 PNG；
 2. 图题按 `图 N 说明` 写在图下方（论文），或按报告要求；
 3. 坐标轴必须有量纲；多序列必须有图例；误差棒有则标样本量；
-4. 若主人明确要求"用 Origin 软件出图"，而我方无 Origin，**如实说明并给 CSV + 版式参数**，不假装是 Origin 导出。
+4. **无特殊命令时默认分配 MATLAB 或 Origin 出图**（选型表）；用哪条路线就在 meta 里记引擎：MATLAB 留 `*.matlab.meta.json`，Origin 留 `*.origin.meta.json`；不要用 `origin_style.py` 冒充 Origin 导出。只有用户点名 matplotlib 或两引擎不可用时才回落 `paper_figure.py`，并在交付里写明原因。
